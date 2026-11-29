@@ -1255,6 +1255,32 @@
         "mime_type": "image/jpeg",
         "size": 49064
       }
+    },
+    {
+      "slug": "sign-gradient-descent-geometry",
+      "title": "Conditioning of Non-Euclidean Gradient Descent",
+      "date": "2026-11-29",
+      "url": "https://www.gpeyre.com/blog/2026/11/29/sign-gradient-descent-geometry/",
+      "message": "Euclidean gradient descent is rotation invariant; scaled sign descent is not. The relevant condition number depends on the norm used for descent. https://www.gpeyre.com/blog/2026/11/29/sign-gradient-descent-geometry/",
+      "status": "prepared",
+      "source_sha256": "65f44d0e5b3f77f476dc713a78cccb4b40fbb4bbc796aeed03b55b550896fbef",
+      "base_commit": "2ad356ee9db03e140302723734aab2bd70b08c2a",
+      "files": [
+        "blog/_posts/2026-11-29-sign-gradient-descent-geometry.md",
+        "blog/preparations/sign-gradient-descent-geometry.html",
+        "blog/preparations/index.html",
+        "js/blog-search-index.js",
+        "blog/publication-log.json"
+      ],
+      "publication_commit": null,
+      "bluesky_uri": null,
+      "bluesky_cid": null,
+      "working_sha256": {
+        "blog/_posts/2026-11-29-sign-gradient-descent-geometry.md": "30cdfd11d4837c3ecdf61acd973fcbf7a1975c57b88c81c320da02cd0b9f0f5f",
+        "blog/preparations/sign-gradient-descent-geometry.html": "e016570b6ed3c801475ea9fe47c1c80bb8f3da7ad00975230ced559c21c05b15",
+        "blog/preparations/index.html": "ed65bfdb1d1c5ce55f66642df1e908885f3706888fe7fc6edf410e15ce81954a",
+        "js/blog-search-index.js": "0a97fd92cd202a4f7dffdc1302dcffdbd935c69a8a5cc5f4a105b26a768cc731"
+      }
     }
   ]
 }
