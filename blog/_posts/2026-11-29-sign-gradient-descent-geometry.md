@@ -39,7 +39,8 @@ embedded_experiment: true
 ---
 
 <p>Rotating a quadratic preserves every eigenvalue of its Hessian. It also preserves the behavior of ordinary gradient descent, provided we rotate the initial point along with the objective. A coordinatewise optimizer can behave very differently: taking signs is not invariant under a rotation.</p>
-<p>To measure conditioning, we first specify the descent rule. For steepest descent in a chosen vector norm, a condition number comes from the ratio of the two constants in its convergence bound. This viewpoint is useful in our work on balanced low-rank adaptation <a href="#ref-balora">[1]</a>, and belongs to the broader study of optimization geometry <a href="#ref-geometry">[2]</a>.</p>
+<p>To measure conditioning, we first specify the descent rule. For steepest descent in a chosen vector norm, a condition number comes from the ratio of the two constants in its convergence bound.</p>
+<p>I learned about this convergence analysis while working with Valérie Castin on our joint paper with Kimia Nadjahi and Pierre Ablin <a href="#ref-balora">[1]</a>. We were studying convergence rates for low-rank adaptation (LoRA), a parameter-efficient fine-tuning (PEFT) method. The underlying ideas come from the broader study of optimization geometry <a href="#ref-geometry">[2]</a>.</p>
 
 <!--more-->
 
