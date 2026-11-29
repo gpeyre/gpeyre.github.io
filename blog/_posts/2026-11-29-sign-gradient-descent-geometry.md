@@ -40,7 +40,7 @@ embedded_experiment: true
 
 <p>Rotating a quadratic preserves every eigenvalue of its Hessian. It also preserves the behavior of ordinary gradient descent, provided we rotate the initial point along with the objective. A coordinatewise optimizer can behave very differently: taking signs is not invariant under a rotation.</p>
 <p>To measure conditioning, we first specify the descent rule. For steepest descent in a chosen vector norm, a condition number comes from the ratio of the two constants in its convergence bound.</p>
-<p>I learned about this convergence analysis while working with Valérie Castin on our joint paper with Kimia Nadjahi and Pierre Ablin <a href="#ref-balora">[1]</a>. We were studying convergence rates for low-rank adaptation (LoRA), a parameter-efficient fine-tuning (PEFT) method. The underlying ideas come from the broader study of optimization geometry <a href="#ref-geometry">[2]</a>.</p>
+<p>I learned about this convergence analysis while working with Valérie Castin on our joint paper with Kimia Nadjahi and Pierre Ablin <a href="#ref-balora">[1]</a>. We were studying convergence rates for low-rank adaptation (LoRA), a parameter-efficient fine-tuning (PEFT) method.</p>
 
 <!--more-->
 
@@ -246,6 +246,7 @@ $$
 <h2>Dependence of conditioning on the optimizer</h2>
 <p>The relevant condition number depends on the optimizer. For Euclidean steepest descent it comes from the spectrum; for a coordinatewise method it also depends on the orientation of the objective. This is why the distinction between balanced and hyperbalanced representations in <a href="{{ '/blog/2026/11/21/balanced-low-rank-conditioning/' | relative_url }}">low-rank adaptation</a> becomes meaningful when the optimizer responds to coordinates <a href="#ref-balora">[1]</a>.</p>
 <p>Changing coordinates, changing the factorization, and changing the descent norm are three related but distinct operations. The companion post on <a href="{{ '/blog/2026/11/12/intrinsic-factor-training-dynamics/' | relative_url }}">intrinsic factor dynamics</a> describes how a redundant parameterization itself induces a non-Euclidean mobility. Here we fixed the represented quadratic and changed the optimizer's geometry.</p>
+<p>When the objective has several minimizers, the descent norm can also affect which one the algorithm reaches. Gunasekar et al. <a href="#ref-geometry">[2]</a> study this question of implicit bias for linear models.</p>
 
 <h2>Bibliography</h2><ol class="references">
 <li id="ref-balora">Valérie Castin, Kimia Nadjahi, Pierre Ablin, and Gabriel Peyré. <a href="https://arxiv.org/abs/2605.31484"><em>Balanced LoRA: removing parameter invariance to accelerate convergence.</em></a> ICML, 2026.</li>
