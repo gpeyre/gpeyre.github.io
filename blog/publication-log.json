@@ -1297,7 +1297,7 @@
       "date": "2026-11-30",
       "url": "https://www.gpeyre.com/blog/2026/11/30/central-limit-wasserstein-constants/",
       "message": "Coin flips and continuous uniform variables are both symmetric, but their normalized sums converge at different W1 rates: 1/√n and 1/n. The lattice explains the difference. https://www.gpeyre.com/blog/2026/11/30/central-limit-wasserstein-constants/",
-      "status": "prepared",
+      "status": "announced",
       "source_sha256": "dabb43938e239a0be7726b94e75edb1c4a3e02a1f573597195dfe2cd571b5cd1",
       "base_commit": "21b441edcf7f44a4b54c0748ca43b45c6dac240d",
       "files": [
@@ -1307,14 +1307,23 @@
         "js/blog-search-index.js",
         "blog/publication-log.json"
       ],
-      "publication_commit": null,
-      "bluesky_uri": null,
-      "bluesky_cid": null,
+      "publication_commit": "fe057c46dd2ae34029aaa7fd065a4e749a02363a",
+      "bluesky_uri": "at://did:plc:2ywwoi4lylknlhjcrlekq6za/app.bsky.feed.post/3n3igfokc22rq",
+      "bluesky_cid": "bafyreievsnvagube2kgsozc6gem4qpdqxcmekac5fg2iwhkvvhfqru46wy",
       "working_sha256": {
         "blog/_posts/2026-11-30-central-limit-wasserstein-constants.md": "eb8c6886012855fee4b7ee8e9db0ab16c24babca9e51b9d720a11e7018d7513c",
         "blog/preparations/central-limit-wasserstein-constants.html": "2a821f52741f89219dc0b9e8b570efa95d76da94a9252a9c4f200b6b72822f43",
         "blog/preparations/index.html": "2d32f462c51d6f1c0d8fcacb8eb461c8ab5110de3cf34d622645a35a7452fd96",
         "js/blog-search-index.js": "ff34a36f538bfe8fd773235b68723aa321673b2edadae9040153fbe3532f9c1b"
+      },
+      "announcement_image": {
+        "path": "/blog/imgs/summaries/central-limit-wasserstein-constants.jpg",
+        "alt": "Normalized Bernoulli sums in blue and continuous uniform sums in red, shown as probability-preserving bars against dashed standard Gaussian curves, above their Wasserstein and rescaled CDF errors.",
+        "width": 1200,
+        "height": 1000,
+        "sha256": "e041fd7a41177b4845948d5bab91d6f83b0cdf171bfabfb03aece034beb9abe4",
+        "mime_type": "image/jpeg",
+        "size": 94191
       }
     }
   ]
