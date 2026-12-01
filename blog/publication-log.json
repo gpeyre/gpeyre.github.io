@@ -1325,6 +1325,32 @@
         "mime_type": "image/jpeg",
         "size": 94191
       }
+    },
+    {
+      "slug": "c-transforms-and-averaging",
+      "title": "c-transform as a generalized Legendre transform",
+      "date": "2026-12-01",
+      "url": "https://www.gpeyre.com/blog/2026/12/01/c-transforms-and-averaging/",
+      "message": "Averages of transport potentials stay in the class for metric costs and quadratic Euclidean costs. Other power costs can fail, as a one-dimensional counterexample shows. https://www.gpeyre.com/blog/2026/12/01/c-transforms-and-averaging/",
+      "status": "prepared",
+      "source_sha256": "9a165133f528162165fbf891f7a82d4d20693002cfabd4658985c01380ead4cc",
+      "base_commit": "e9f1b52a1f70733775c0314dc79bf7208f77b2d5",
+      "files": [
+        "blog/_posts/2026-12-01-c-transforms-and-averaging.md",
+        "blog/preparations/c-transforms-and-averaging.html",
+        "blog/preparations/index.html",
+        "js/blog-search-index.js",
+        "blog/publication-log.json"
+      ],
+      "publication_commit": null,
+      "bluesky_uri": null,
+      "bluesky_cid": null,
+      "working_sha256": {
+        "blog/_posts/2026-12-01-c-transforms-and-averaging.md": "16d397c5d72c9f4e63a760d0a8518450636edc5f71d465533fd108a1eb9e4b53",
+        "blog/preparations/c-transforms-and-averaging.html": "7e671b07ba370fb609c183c6094f67b0417e128d5c86c20f0ad347130c2fde8f",
+        "blog/preparations/index.html": "89860520fa3a5b295c5995bfdaf5215f6786c6bcdacf337022a22282e68847ce",
+        "js/blog-search-index.js": "ba83f0d23a70e40a542f21aa87bdcde79fb35fc068dee7da881102a7ed85e5b7"
+      }
     }
   ]
 }
