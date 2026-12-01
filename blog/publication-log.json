@@ -1332,7 +1332,7 @@
       "date": "2026-12-01",
       "url": "https://www.gpeyre.com/blog/2026/12/01/c-transforms-and-averaging/",
       "message": "Averages of transport potentials stay in the class for metric costs and quadratic Euclidean costs. Other power costs can fail, as a one-dimensional counterexample shows. https://www.gpeyre.com/blog/2026/12/01/c-transforms-and-averaging/",
-      "status": "prepared",
+      "status": "announced",
       "source_sha256": "9a165133f528162165fbf891f7a82d4d20693002cfabd4658985c01380ead4cc",
       "base_commit": "e9f1b52a1f70733775c0314dc79bf7208f77b2d5",
       "files": [
@@ -1342,14 +1342,23 @@
         "js/blog-search-index.js",
         "blog/publication-log.json"
       ],
-      "publication_commit": null,
-      "bluesky_uri": null,
-      "bluesky_cid": null,
+      "publication_commit": "126ab3d8e2a1813a23e858cbc1ee9c5742d8b9b5",
+      "bluesky_uri": "at://did:plc:2ywwoi4lylknlhjcrlekq6za/app.bsky.feed.post/3n3kwulz222qe",
+      "bluesky_cid": "bafyreifv7fdu33zgc4dvz3imhvucr4xq7cph7gudqyx2oblntojzvjktci",
       "working_sha256": {
         "blog/_posts/2026-12-01-c-transforms-and-averaging.md": "16d397c5d72c9f4e63a760d0a8518450636edc5f71d465533fd108a1eb9e4b53",
         "blog/preparations/c-transforms-and-averaging.html": "7e671b07ba370fb609c183c6094f67b0417e128d5c86c20f0ad347130c2fde8f",
         "blog/preparations/index.html": "89860520fa3a5b295c5995bfdaf5215f6786c6bcdacf337022a22282e68847ce",
         "js/blog-search-index.js": "ba83f0d23a70e40a542f21aa87bdcde79fb35fc068dee7da881102a7ed85e5b7"
+      },
+      "announcement_image": {
+        "path": "/blog/imgs/summaries/c-transforms-and-averaging.jpg",
+        "alt": "Averaged cost profiles, their cost transform, and the nonzero gap to the double transform for a cubic cost.",
+        "width": 1200,
+        "height": 467,
+        "sha256": "ef3bc1c25443eeba29b2b11d766aad8a7d0c8a6b8865e7770dd1f7a188710cb0",
+        "mime_type": "image/jpeg",
+        "size": 44969
       }
     }
   ]
