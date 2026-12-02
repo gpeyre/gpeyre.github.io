@@ -1367,7 +1367,7 @@
       "date": "2026-12-02",
       "url": "https://www.gpeyre.com/blog/2026/12/02/wasserstein-distance-without-quantiles/",
       "message": "In 1D, quadratic Wasserstein distance can be computed directly from CDFs, without inverting them. A triangle-area argument gives the formula. https://www.gpeyre.com/blog/2026/12/02/wasserstein-distance-without-quantiles/",
-      "status": "prepared",
+      "status": "announced",
       "source_sha256": "987ccfb812fadd059ef1ee04f51056781847209641e68e03b756c205231a7fe6",
       "base_commit": "9a14f3788f89e1cb912042b062d65ce12e9bf3dc",
       "files": [
@@ -1377,14 +1377,23 @@
         "js/blog-search-index.js",
         "blog/publication-log.json"
       ],
-      "publication_commit": null,
-      "bluesky_uri": null,
-      "bluesky_cid": null,
+      "publication_commit": "5b75be184728b244203e39c00129dd2ab9177b0d",
+      "bluesky_uri": "at://did:plc:2ywwoi4lylknlhjcrlekq6za/app.bsky.feed.post/3n3nhdjhs22x6",
+      "bluesky_cid": "bafyreiamlu4owygr6j3y2kipnbzbmqqvvkzz75bsbomk77ulrgjqjrn7wi",
       "working_sha256": {
         "blog/_posts/2026-12-02-wasserstein-distance-without-quantiles.md": "717c0aa38af1d212cb44a7f147801fa0d56e5b6d1b6478134f344cb9f98b2caa",
         "blog/preparations/wasserstein-distance-without-quantiles.html": "5ba2fed139e4c3ab48af8909780e3a41d7f13d9d90e9d127bf22a85bda769844",
         "blog/preparations/index.html": "9905f93d961afe9b7e7822ea6e426fcaf043df090b3cd877d0e1fb39166bac28",
         "js/blog-search-index.js": "a702b3d1a35ddb5631befc227f717e7fad4dc541be6fbbf5140abf2c919e79e7"
+      },
+      "announcement_image": {
+        "path": "/blog/imgs/summaries/wasserstein-distance-without-quantiles.jpg",
+        "alt": "Red and blue sinusoidal probability densities, their cumulative functions, and the CDF integrand H(x,y) on the triangle x less than y.",
+        "width": 1200,
+        "height": 450,
+        "sha256": "d626cf87b100f1612e9a6912702a3064e22f1aeaa151cc0a892bfdfc5571f450",
+        "mime_type": "image/jpeg",
+        "size": 45609
       }
     }
   ]
