@@ -1402,7 +1402,7 @@
       "date": "2026-12-03",
       "url": "https://www.gpeyre.com/blog/2026/12/03/spectral-wasserstein-distances/",
       "message": "Spectral Wasserstein distances account for the directions of transport displacements. I explain their robust-cost and dynamic formulations, with a point-cloud experiment. https://www.gpeyre.com/blog/2026/12/03/spectral-wasserstein-distances/",
-      "status": "prepared",
+      "status": "announced",
       "source_sha256": "fdcb1f08deb5fb525b64bddc494de3661d41cd95f9311cb26afd5244b215bb1e",
       "base_commit": "29a7c6538b7db975e120403775176e0627216329",
       "files": [
@@ -1412,14 +1412,23 @@
         "js/blog-search-index.js",
         "blog/publication-log.json"
       ],
-      "publication_commit": null,
-      "bluesky_uri": null,
-      "bluesky_cid": null,
+      "publication_commit": "1f4ca8c8a02a050dbd2d97bff719ee900031a0e6",
+      "bluesky_uri": "at://did:plc:2ywwoi4lylknlhjcrlekq6za/app.bsky.feed.post/3n3pxsgwk22qi",
+      "bluesky_cid": "bafyreicqywqt75gaxf4lc6bqadhnerio7mw5rydd6dvmcza6uiqbpnbkde",
       "working_sha256": {
         "blog/_posts/2026-12-03-spectral-wasserstein-distances.md": "a81767d8acb908fc8fb137a4eddd2ecfc533f313ee9f31807d39957f4327ed13",
         "blog/preparations/spectral-wasserstein-distances.html": "dae39b86cb39e1ecaf78013cce367b39dac4f60a74f01d9ee8cb5a9b3ab4cb70",
         "blog/preparations/index.html": "8b9192020619278fbc0c12be2ff570596b5c5290b506b28a7a7e71737dad39dd",
         "js/blog-search-index.js": "ef0bf619531c66dfeee8d6232641ddff35e9555fe489b17acbc8ecd829c15672"
+      },
+      "announcement_image": {
+        "path": "/blog/imgs/summaries/spectral-wasserstein-distances.jpg",
+        "alt": "Spectral Wasserstein coupling between two irregular point clouds and the ellipse of their displacement second moment for Schatten exponent two.",
+        "width": 1200,
+        "height": 568,
+        "sha256": "6bca2ff3a0ddcee1d70f18b72ca9fa02d7dc1f6e581005824698f373839eec1f",
+        "mime_type": "image/jpeg",
+        "size": 46788
       }
     }
   ]
