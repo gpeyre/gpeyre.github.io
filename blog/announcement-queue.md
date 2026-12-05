@@ -87,3 +87,11 @@ Topic: Other topics
 - [x] Ready to publish
 
 > On a compact space, a separating real linear family containing constants is dense if its closure is stable under one fixed continuous non-affine operation. https://www.gpeyre.com/blog/preparations/universality-from-one-nonlinearity.html
+
+## 9. Stone–Weierstrass for measure-valued maps
+
+Topic: OT / Wasserstein geometry
+
+- [ ] Ready to publish
+
+> A Stone–Weierstrass theorem based on convex mixtures gives a simple model for continuous maps between probability measures: average token features, then predict an output law. https://www.gpeyre.com/blog/preparations/stone-weierstrass-measure-valued-maps.html

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="A vector-valued Stone–Weierstrass theorem based on convex multipliers, and a mean-pooling architecture for continuous maps between probability measures in Wasserstein distance.">
+  <meta name="keywords" content="vector-valued Stone–Weierstrass theorem, convex multipliers, normed spaces, uniform approximation, measure-to-measure operators, tagged probability kernels, common level sets, localization, tensor Bernstein polynomials, finite randomization, probability measures, weak convergence, Wasserstein continuity, total variation, Kantorovich–Rubinstein norm, signed measures, compact metric spaces, in-context universality, support-preserving maps, deterministic pushforward, stochastic pushforward, atom splitting, mean pooling, Deep Sets, zero-key attention, ReLU MLP, softmax, categorical sampling, stochastic deep networks, João Prolla, Samuel Navarro, Gwendoline De Bie, Marco Cuturi, Gabriel Peyré">
+  <title>Stone–Weierstrass for measure-valued maps — Alpha preview — Gabriel Peyré</title>
+  <link rel="canonical" href="https://www.gpeyre.com/blog/preparations/stone-weierstrass-measure-valued-maps.html">
+  <link rel="stylesheet" href="assets/drafts.css">
+  <script defer src="assets/drafts.js"></script>
+  <script defer src="../../js/site-analytics.js"></script>
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({messageStyle:'none',tex2jax:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},SVG:{linebreaks:{automatic:true,width:'container'}}});
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_SVG"></script>
+</head>
+<body>
+<header class="draft-header"><div class="wrap">
+  <a class="draft-back" href="index.html">← Forthcoming posts</a>
+  <p class="draft-status">Alpha preview · Work in progress</p>
+  <p class="draft-notice">An early version of a forthcoming blog post. The text, proofs, and examples may still evolve.</p>
+  <h1>Stone–Weierstrass for measure-valued maps</h1>
+  <p class="subtitle">Approximation in normed spaces by convex mixing, with an application to mean pooling.</p>
+  <p class="byline">Gabriel Peyré</p>
+</div></header>
+<main class="wrap"><article class="blog-prose">
+<p>Suppose a transformer takes a cloud of tokens and returns another cloud. If order is irrelevant, we can describe each cloud by its empirical measure. Which continuous maps from one probability measure to another can such a network approximate?</p>
+<p>I first worked on this question with Gwendoline De Bie and Marco Cuturi in <em>Stochastic Deep Networks</em> <a href="#ref-debie">[1]</a>. There are two parts to it: how the network reads the input law, and how it represents the output law. Even if the first part works perfectly, a deterministic update cannot turn a point mass into a two-point mixture.</p>
+<p>Here I take a different route to the output: use an MLP to predict the weights of a mixture on fixed sites. The proof uses a version of Stone–Weierstrass for maps into normed spaces. Its main operation is to mix two candidate outputs, with a weight that depends on the input. This also explains why an encoder, a mean pooling layer, and a readout MLP suffice for the measure-to-measure problem.</p>
+
+<h2>In-context maps and deterministic pushforwards</h2>
+<p>Let \(K\subset\mathbb R^d\) be nonempty and compact, and write \(\mathcal P(K)\) for its probability measures. An in-context map \(T(\mu,x)\in\mathbb R^q\) takes a context law \(\mu\in\mathcal P(K)\) and a query \(x\in K\). Applying it to points drawn from its own context gives the measure-to-measure map</p>
+\[
+  \mathcal T(\mu)=T(\mu,\cdot)_\#\mu,
+  \qquad X\sim\mu\ \Longrightarrow\ \mathcal T(\mu)=\operatorname{Law}(T(\mu,X)).
+\]
+<p>This describes an unmasked transformer acting on a set of tokens, with no separate positional input. For a finite prompt, \(\mu=n^{-1}\sum_{i=1}^n\delta_{x_i}\), each \(x_i\) is sent to \(T(\mu,x_i)\) with its weight unchanged. The <a href="/blog/2026/11/14/in-context-composition/">post on in-context composition</a> explains why successive layers update both the tokens and the context.</p>
+<p>In-context approximation gives a bound on the error between the output laws. For \(1\le p\lt\infty\), the \(p\)-Wasserstein distance \(W_p\) is the smallest root-mean-\(p\) distance over couplings of the two laws. Here we can use the same \(X\sim\mu\) in the two maps:</p>
+\[
+ W_p\bigl(S(\mu,\cdot)_\#\mu,T(\mu,\cdot)_\#\mu\bigr)^p
+ \le \int_K |S(\mu,x)-T(\mu,x)|^p\,d\mu(x).
+\]
+<p>By the unmasked transformer theorem with Takashi Furuya and Maarten de Hoop <a href="#ref-transformers">[2, Theorem 1]</a>, this yields uniform approximation in \(W_p\) for measure operators with a <em>jointly continuous deterministic in-context lift</em> \(T\). The comparison is in the ambient \(\mathbb R^q\). Such a lift can move an atom, and distinct atoms can merge, but the mass of one atom cannot be sent to several sites. This restriction does not by itself guarantee a continuous lift; see Furuya, de Hoop, and Lassas <a href="#ref-support">[3]</a> for additional conditions.</p>
+<p>Take the constant target \(\mu\mapsto\tfrac12(\delta_{-1}+\delta_1)\). A Dirac input gives a Dirac output \(\delta_a\), no matter how expressive \(T\) is. The only possible coupling sends half the mass at \(a\) to each target site, so the \(p\)-th power of the error is</p>
+\[
+ \tfrac12\bigl(|a-1|^p+|a+1|^p\bigr)\ge 1,
+\]
+<p>by convexity of \(s\mapsto |s|^p\). So the error cannot go below one. This does not rule out deterministic universality on restricted input families: Furuya, Nelsen, and Cole prove it under a uniform level-set condition, satisfied for example by Wasserstein-compact families of densities <a href="#ref-pushforwards">[4, Theorem 3.6]</a>. Here we want a construction that also works for atomic inputs. We will first output the law itself, then use an independent uniform seed if samples are needed.</p>
+
+<h2>Compactness and the choice of distance</h2>
+<p>Take a compact token domain \(K\) and a nonempty compact metric output space \(Y\). On either space, weak convergence means convergence of integrals against continuous test functions. Every finite \(W_p\), for \(p\ge1\), induces this same topology on the probability laws. The resulting spaces of laws are compact, with no bound on the number of atoms. So a continuous \(F:\mathcal P(K)\to\mathcal P(Y)\) is uniformly continuous. We will also use a jointly continuous, law-valued map \(\Gamma(\mu,x)\), where \(x\in K\) is an extra input, or <em>tag</em>. The tag need not lie in the support of \(\mu\). For a plain measure-to-measure map, take \(\Gamma(\mu,x)=F(\mu)\).</p>
+<p>Wasserstein distance registers a small motion as a small change: \(W_p(\delta_a,\delta_b)=|a-b|\) on \([0,1]\). In total variation, \(d_{\mathrm{TV}}(\nu,\lambda)=\sup_A|\nu(A)-\lambda(A)|\), any two distinct Diracs are distance one apart. In particular, the identity on \(\mathcal P([0,1])\) is Wasserstein-continuous, but a mixture on fixed finite sites has TV error one at any Dirac outside those sites.</p>
+<p>On an unbounded Euclidean domain, compactness must come from the family of laws: in addition to tightness, one needs uniform control of the \(p\)-moment tails. A bound on the \(p\)-th moment alone is not enough. For example, the laws</p>
+\[
+ (1-n^{-p})\delta_0+n^{-p}\delta_n
+\]
+<p>converge weakly to \(\delta_0\), but their \(W_p\) distance to \(\delta_0\) stays one. We return to unbounded output spaces below.</p>
+
+<h2>A Stone–Weierstrass theorem for normed spaces</h2>
+<p>For scalar functions, the classical theorem uses products of candidate functions. There is no general product of two elements of a normed space, and even for probability measures we would rather preserve the nature of the output. What we do have is a convex combination. Let \(S\) be a compact Hausdorff space, \(E\) a real normed space, and \(\mathcal A\) a nonempty convex subset of \(C(S,E)\), equipped with the uniform norm. Call \(g\in C(S,[0,1])\) a <em>convex multiplier</em> of \(\mathcal A\) if for every \(A,B\in\mathcal A\) the following function is again in \(\mathcal A\):</p>
+\[
+ M_g(A,B)(s)=g(s)A(s)+(1-g(s))B(s).
+\]
+<p>The multiplier is allowed to see the input. Ordinary convexity only gives us constant weights. For probability-valued maps, \(M_g\) will be an ordinary mixture of laws, not a Wasserstein barycenter.</p>
+<p id="theorem-1"><strong>Theorem 1 (convex-multiplier localization).</strong> Let \(\mathcal G\) be a family of convex multipliers and let \(S_s\) be the joint fiber through \(s\), consisting of points \(t\) with \(g(t)=g(s)\) for every \(g\in\mathcal G\). A continuous \(F:S\to E\) belongs to the uniform closure of \(\mathcal A\) if and only if for every \(s\), the restriction \(F|_{S_s}\) belongs to the uniform closure of the restrictions of \(\mathcal A\) to \(S_s\).</p>
+<p>This is the compact-domain form of the localization theorem of João B. Prolla and Samuel Navarro <a href="#ref-prolla-navarro">[5, Definition 3 and Theorem 10]</a>; see also Prolla’s earlier paper <a href="#ref-prolla">[6]</a>. The point of localization is that the approximant can be chosen separately on each fiber. If the multipliers separate points, the fibers are singletons and we only need pointwise approximation. In particular, if the class contains every constant map into a convex target \(C\subset E\), this condition is automatic for targets with values in \(C\).</p>
+<details class="blog-proof">
+<summary>Proof: build local cutoffs from finitely many multipliers</summary>
+<div class="blog-proof-body">
+<p>Work in \(\mathcal B=\overline{\mathcal A}\) inside \(C(S,E)\). It is convex and inherits the multipliers by continuity. The necessity of the fiber condition follows by restriction.</p>
+<p><em>Continuous functions of finitely many gates.</em> Let \(g_1,\ldots,g_m\in\mathcal G\) and let \(b:[0,1]^m\to[0,1]\) be continuous. Then \(b(g_1,\ldots,g_m)\) is a multiplier of \(\mathcal B\). Indeed, for any \(A,B\in\mathcal B\), take a binary tree that tosses each gate \(g_j\) exactly \(n\) times. A toss means applying \(M_{g_j}\) to the two continuation maps. If the empirical frequencies at a leaf are \(v\), put the constant blend \(b(v)A+(1-b(v))B\) there. The result is \(M_{b_n(g_1,\ldots,g_m)}(A,B)\), where \(b_n\) is the tensor Bernstein polynomial of \(b\). Independent binomial frequencies concentrate around their probabilities uniformly on the cube, so uniform continuity of \(b\) gives \(b_n\to b\) uniformly. Closedness gives the claim.</p>
+<p><em>Local approximation.</em> Fix \(\varepsilon\gt0\). For each \(s\) choose \(A_s\in\mathcal A\) within \(\varepsilon/2\) of \(F\) everywhere on \(S_s\). The set on which \(\|F(t)-A_s(t)\|\ge\varepsilon\) is compact and disjoint from \(S_s\). Each point in that set is distinguished from \(s\) by some gate, with a nonzero difference on a neighborhood. By compactness, finitely many gates suffice: for some \(r_s\gt0\), if all those gate values at \(t\) differ from their values at \(s\) by less than \(2r_s\), then \(\|F(t)-A_s(t)\|\lt\varepsilon\). If the bad set is empty, the cutoff can simply be one.</p>
+<p>Choose a continuous cutoff \(b_s\) of these finitely many gate values that equals one when their maximum difference is at most \(r_s\) and zero when it is at least \(2r_s\). The interiors of the smaller neighborhoods cover \(S\); take a finite subcover \(s_1,\ldots,s_l\). Starting from any \(H_0\in\mathcal B\), successively set \(H_i=M_{b_{s_i}}(A_{s_i},H_{i-1})\). At each input at least one cutoff is one and erases the previous error there. Every later contribution with nonzero weight has error less than \(\varepsilon\) at that input. The triangle inequality for the norm bounds the error of the final mixture by \(\varepsilon\). Since \(\varepsilon\) was arbitrary, uniform closedness gives \(F\in\mathcal B\). \(\square\)</p>
+</div>
+</details>
+<p>For a concrete use in an infinite-dimensional space, take targets that are continuous curves, with error measured by the supremum norm along the curve. If the gates separate points, finite mixtures of constant outputs already suffice. To see this, start with constant curves chosen from the target’s range and close the class under the gates and constant blends. At any input the class then contains an exact constant match, so the theorem gives uniform approximation by mixtures of finitely many of those curves.</p>
+<p>If the gates do not separate, the theorem says what is needed instead: a good approximant on the whole fiber. For instance, observing only the mean of a law on \([0,1]\) cannot distinguish \(\delta_{1/2}\) from \(\tfrac12(\delta_0+\delta_1)\). No readout using only that mean can tell the two apart.</p>
+
+<h2>Why this applies to probability-valued maps</h2>
+<p>Although \(\mathcal P(Y)\) is not a vector space, it sits affinely inside one. Fix \(y_0\in Y\) and center each law by \(\nu\mapsto\nu-\delta_{y_0}\). On the finite signed measures of mass zero use the Kantorovich–Rubinstein norm</p>
+\[
+ \|\sigma\|_{\mathrm{KR}}
+ =\sup_{\substack{\operatorname{Lip}(f)\le 1\\ f(y_0)=0}}
+       \left|\int_Y f\,d\sigma\right|.
+\]
+<p>Lipschitz functions distinguish measures on a compact metric space, so this is a norm. By Kantorovich–Rubinstein duality the distance between two embedded laws is \(W_1\). The embedding respects ordinary mixtures. For \(D=\operatorname{diam}(Y)\gt0\) and finite \(p\ge1\),</p>
+\[
+ W_1(\nu,\lambda)\le W_p(\nu,\lambda)
+ \le D^{1-1/p}W_1(\nu,\lambda)^{1/p}.
+\]
+<p>The upper bound follows by comparing \(d^p\) with \(D^{p-1}d\) in the transport cost (a singleton output space is trivial). So uniform convergence for the ambient norm is equivalent to uniform \(W_p\) convergence here. We have not made \(W_p\) into a norm on signed measures for \(p\gt1\).</p>
+<p id="corollary-1"><strong>Corollary 1 (finite trees of mixtures).</strong> Start with constant Dirac laws as leaves, and at each node use \(M_g\) with \(g\in\mathcal G\) or the constant \(1/2\). The uniform \(W_p\) closure of these finite trees consists exactly of the continuous probability-valued maps that are constant on the joint fibers of \(\mathcal G\).</p>
+<details class="blog-proof">
+<summary>Proof: fair mixing gives convexity and constant laws</summary>
+<div class="blog-proof-body">
+<p>Repeated midpoint mixing realizes dyadic constant weights, so the uniform closure is convex. It contains every constant law: round a law to a finite net, then approximate the weights on those sites by dyadic weights. The rounded law costs at most the net radius in \(W_p\); on a fixed dictionary one can match common mass at each site and move the rest by at most \(D\). In particular, for two probability vectors \(a,b\) on the same sites \(y_j\),</p>
+\[
+ W_p\!\left(\sum_j a_j\delta_{y_j},\sum_j b_j\delta_{y_j}\right)^p
+ \le \tfrac12D^p\|a-b\|_1 .
+\]
+<p>Joining two trees under any gate in \(\mathcal G\) produces another tree. By continuity of the mixture operation in the KR norm, the closure is also stable under these gates. On a joint fiber a target constant there is matched by a constant law in the closure. Apply Theorem 1 to the convex closure. Conversely, every tree depends only on the gate values, so it is constant on the fibers, as are its uniform limits. \(\square\)</p>
+</div>
+</details>
+<p>A tree is a law, not a particular sample. Its leaf weights are products of branch probabilities; their sum is one. Conditional on the input, one can also sample the law by following a path with fresh tosses. This connects the proof to the <a href="/blog/2026/12/04/bernstein-polynomials-on-measures/">Bernstein sampling construction</a>, but the scalar observations in this proof need not come from empirical sampling of the whole context.</p>
+
+<h2>One mean pooling layer and a law-valued readout</h2>
+<p>Use gates of the form \(g_\psi(\mu)=\int_K\psi\,d\mu\), for continuous \(\psi:K\to[0,1]\). These means separate probability measures: two distinct laws differ on the integral of some continuous function, which we can rescale to lie between zero and one. For \(K\subset\mathbb R^d\), rescaled coordinates distinguish tags when the laws coincide. Corollary 1 gives a finite tree for each tolerance, so it only needs finitely many of the mean and coordinate gates. We can pass all those means to one readout network. Pevný and Kovařík use mean aggregation for real-valued functions of measures <a href="#ref-pevny">[7]</a>; this is also the mean-pooling version of Deep Sets <a href="#ref-deepsets">[8]</a>.</p>
+<p id="theorem-2"><strong>Theorem 2 (a mean-pooling model for laws).</strong> Let \(K\subset\mathbb R^d\) be nonempty and compact, and \(Y\) a nonempty compact metric space. For any continuous \(\Gamma:\mathcal P(K)\times K\to\mathcal P(Y)\), finite \(p\ge1\), and \(\varepsilon\gt0\), there are ReLU MLPs \(\phi:\mathbb R^d\to\mathbb R^m\) and \(L:\mathbb R^{m+d}\to\mathbb R^J\) and sites \(y_1,\ldots,y_J\in Y\) such that the model</p>
+\[
+ \begin{aligned}
+ z(\mu)&=\int_K \phi(v)\,d\mu(v),\\
+ \widehat\Gamma(\mu,x)
+ &=\sum_{j=1}^J \operatorname{softmax}_j\bigl(L(z(\mu),x)\bigr)\,\delta_{y_j}
+ \end{aligned}
+\]
+<p>satisfies</p>
+\[
+ \sup_{\mu\in\mathcal P(K),\,x\in K}
+ W_p\bigl(\widehat\Gamma(\mu,x),\Gamma(\mu,x)\bigr)\lt\varepsilon.
+\]
+<p>The sites do not depend on the input; the MLP predicts only their weights. The feature dimension \(m\) and the number of sites \(J\) can depend on the target and tolerance. For \(F(\mu)\) with no tag, omit \(x\) from the readout. For an empirical context, \(z\) is the arithmetic mean of the encoded tokens. The same networks work for any number of tokens.</p>
+<details class="blog-proof">
+<summary>Proof: from a tree of mixtures to a softmax readout</summary>
+<div class="blog-proof-body">
+<p>By Corollary 1, choose a finite tree that approximates \(\Gamma\) using only finitely many feature means and tag coordinates. After collecting equal leaf sites, its output is \(\sum_j w_j(z,x)\delta_{y_j}\), with continuous simplex weights. The weights can be evaluated on the whole feature cube \([0,1]^m\) and \(x\in K\): the tree uses only convex operations with probabilities in \([0,1]\).</p>
+<p>For \(\eta\gt0\), replace \(w_j\) by \((w_j+\eta)/(1+J\eta)\). These positive weights converge uniformly to the original ones in \(\ell^1\), hence so do their laws in \(W_p\) by the common-site bound. They are the softmax of the continuous logits \(\log(w_j+\eta)\). Finite-dimensional ReLU approximation <a href="#ref-mlp">[9]</a> gives a pointwise MLP approximating the features and a readout MLP approximating the logits. The logits can be extended to a box around the feature cube by clipping its coordinates. Pooling does not enlarge the uniform error of the encoder, and the continuous logit and softmax maps are uniformly continuous on the compact domains used. Thus both MLP errors can be made arbitrarily small. \(\square\)</p>
+</div>
+</details>
+<p>For example, on \(K=[0,1]\) let \(a(\mu)=\int_K v\,d\mu(v)\) and consider</p>
+\[
+ F(\mu)=(1-a(\mu))\delta_{-1}+a(\mu)\delta_1.
+\]
+<p>One pooled feature determines both weights. For \(\mu=\delta_{1/2}\), the output is exactly the two-point law that a deterministic pushforward of \(\mu\) cannot produce. Returning the weighted average of the sites would give just zero. The mixture readout instead retains both atoms; see also probabilistic attention for conditional laws <a href="#ref-kratsios">[10]</a>.</p>
+<p>There is a direct way to choose the features if we do not already have probes in mind. Pick a continuous partition of unity \((\psi_i)\) supported within distance \(h\) of sites \(a_i\in K\). The means \(z_i=\int\psi_i\,d\mu\) give the discretized input \(\sum_i z_i\delta_{a_i}\). It is within \(h\) of \(\mu\) in \(W_p\): at a point \(v\), send a fraction \(\psi_i(v)\) of its mass to site \(a_i\). Uniform continuity controls the error of applying the target map to this discretized input. A second partition of unity on \(Y\) gives continuous weights for quantizing the resulting law. This is the grid construction from our earlier work <a href="#ref-debie">[1, Theorem 1]</a>. The multiplier argument also tells us what happens when we restrict the choice of probes rather than design a grid.</p>
+<p>The output laws need not actually have compact support if the target is \(W_p\)-continuous into \(\mathcal P_p(\mathbb R^q)\). The image of the compact input domain is then \(W_p\)-compact. Radial projection onto the radius-\(R\) ball costs at most \(\|(|y|-R)_+\|_{L^p(\nu)}\) for each law \(\nu\). This tends to zero uniformly on the image: the bound is 1-Lipschitz in \(W_p\) by coupling and Minkowski’s inequality, and it tends to zero at each point of any finite net. Apply the theorem to the projected target and add the projection error. On an unbounded output space, weak continuity alone would not ensure this tail control.</p>
+
+<h2>Sampling, and the link back to transformers</h2>
+<p>No randomness is needed to return the weights. To draw a sample, take \(U\) uniform on \([0,1]\), independent of the context and tag, and select a site using the cumulative weights. When \(x\sim\mu\), this is a deterministic pushforward of the <em>augmented</em> source \(\mu\otimes\operatorname{Unif}[0,1]\). Even a Dirac input now has a whole interval of seed values that can be sent to different sites.</p>
+<p>The exact sampler jumps at the cumulative weights, so we cannot directly apply a theorem for continuous in-context maps. When \(Y\subset\mathbb R^q\) has the Euclidean metric, we can replace the jumps by ramps. Write \(s=(\mu,x)\), set \(c_j(s)=\sum_{i\le j}w_i(s)\), and use \(r_b(t)=\min(1,\max(0,t/b))\) for \(b\gt0\). The continuous sampler is</p>
+\[
+ R_b(s,u)=y_1+\sum_{j=1}^{J-1}(y_{j+1}-y_j)\,r_b(u-c_j(s))
+\]
+<p>The ramp values decrease with \(j\), so the output is a convex combination of the sites. It agrees with the exact sampler outside the transition intervals, which have total length at most \(\min(1,(J-1)b)\). With the same seed in both samplers, the cost is zero outside those intervals and at most \(D^p\) inside, where \(D\) is the Euclidean diameter of the sites. Thus the error in \(W_p^p\) is at most \(D^p\min(1,(J-1)b)\). This comparison is in the ambient Euclidean space: for instance, a continuous sampler on an interval cannot visit both sites of \(\{-1,1\}\) without leaving that set. A discrete mixture readout stays in \(Y\) exactly.</p>
+<p>A ReLU MLP can approximate the smoothed sampler as a continuous function of the pooled features, tag and seed. Or we can apply the unmasked transformer theorem on the augmented domain \(K\times[0,1]\). For an augmented context law \(\nu\), use the map</p>
+\[
+ (\nu,(x,u))\longmapsto R_b\bigl(((\pi_K)_\#\nu,x),u\bigr),
+\]
+<p>where \(\pi_K\) takes the first coordinate, so \((\pi_K)_\#\nu\) is the original context law when \(\nu=\mu\otimes\operatorname{Unif}[0,1]\). This map is jointly continuous on the full augmented domain. The same-seed coupling transfers uniform token error to law error, for each fixed tag. If we push the whole augmented source forward, we are averaging these conditional output laws over \(x\sim\mu\). For a measure-only target the sampler ignores \(x\), and the population output approximates \(F(\mu)\).</p>
+<p>For equally weighted tokens, one unmasked attention head can compute the pooled feature: zero keys give equal attention weights, and the values carry the encoded features. In the population version this averages against \(\mu\). No query-dependent weighting is needed. The dimension of this pooled vector may grow as the tolerance decreases; the deep transformer theorem <a href="#ref-transformers">[2]</a> instead keeps a fixed token embedding dimension. Both statements concern approximation of a law. An empirical cloud of samples from that law introduces a separate sampling error.</p>
+
+<h2>References</h2>
+<ol class="references">
+  <li id="ref-debie">Gwendoline De Bie, Gabriel Peyré, and Marco Cuturi. <a href="https://proceedings.mlr.press/v97/de-bie19a.html"><em>Stochastic Deep Networks.</em></a> ICML, PMLR 97, 1556–1565, 2019.</li>
+  <li id="ref-transformers">Takashi Furuya, Maarten V. de Hoop, and Gabriel Peyré. <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/c9028f7874df04843e7bf435ee4cd3c3-Abstract-Conference.html"><em>Transformers are Universal In-context Learners.</em></a> ICLR, 2025.</li>
+  <li id="ref-support">Takashi Furuya, Maarten V. de Hoop, and Matti Lassas. <a href="https://arxiv.org/abs/2509.25611"><em>Transformers through the lens of support-preserving maps between measures.</em></a> arXiv:2509.25611.</li>
+  <li id="ref-pushforwards">Takashi Furuya, Nicholas H. Nelsen, and Frank Cole. <a href="https://arxiv.org/abs/2609.35483"><em>Universal Approximation of Measure-to-Measure Operators by Pushforwards.</em></a> arXiv:2609.35483.</li>
+  <li id="ref-prolla-navarro">João B. Prolla and Samuel Navarro. <a href="https://www.numdam.org/item/AMBP_1997__4_2_61_0.pdf"><em>Approximation results in the strict topology.</em></a> Annales mathématiques Blaise Pascal 4(2), 61–82, 1997.</li>
+  <li id="ref-prolla">João B. Prolla. <a href="https://doi.org/10.1006/jath.1994.1080"><em>On the Weierstrass–Stone Theorem.</em></a> Journal of Approximation Theory 78(3), 299–313, 1994.</li>
+  <li id="ref-pevny">Tomáš Pevný and Vojtěch Kovařík. <a href="https://arxiv.org/abs/1906.00764"><em>Approximation capability of neural networks on spaces of probability measures and tree-structured domains.</em></a> arXiv:1906.00764, 2019.</li>
+  <li id="ref-deepsets">Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabás Póczos, Ruslan Salakhutdinov, and Alexander J. Smola. <a href="https://papers.nips.cc/paper_files/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html"><em>Deep Sets.</em></a> NeurIPS, 2017.</li>
+  <li id="ref-mlp">Moshe Leshno, Vladimir Ya. Lin, Allan Pinkus, and Shimon Schocken. <a href="https://doi.org/10.1016/S0893-6080(05)80131-5"><em>Multilayer feedforward networks with a nonpolynomial activation function can approximate any function.</em></a> Neural Networks 6(6), 861–867, 1993.</li>
+  <li id="ref-kratsios">Anastasis Kratsios. <a href="https://doi.org/10.1007/s00365-023-09635-3"><em>Universal Regular Conditional Distributions via Probabilistic Transformers.</em></a> Constructive Approximation 57, 1145–1212, 2023.</li>
+</ol>
+</article>
+<p class="blog-ai-disclosure">How these posts and numerical experiments were prepared: <a href="../ai-disclosure/">AI disclosure</a>.</p>
+</main>
+<footer class="draft-footer"><div class="wrap">Alpha preview · <a href="index.html">Forthcoming posts</a> · <a href="/blog/">Blog</a> · <a href="/privacy/">Privacy &amp; audience measurement</a></div></footer>
+</body>
+</html>
