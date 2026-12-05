@@ -2985,10 +2985,10 @@ window.BLOG_SEARCH_RECORDS = [
     ]
   },
   {
-    "id": "blog/preparations/bernstein-polynomials-on-measures.html",
-    "url": "/blog/preparations/bernstein-polynomials-on-measures.html",
-    "status": "forthcoming",
-    "date": null,
+    "id": "blog/_posts/2026-12-04-bernstein-polynomials-on-measures.md",
+    "url": "/blog/2026/12/04/bernstein-polynomials-on-measures/",
+    "status": "published",
+    "date": "2026-12-04",
     "title": "Bernstein polynomials on probability measures",
     "description": "Polynomial approximation of functionals of probability measures through empirical sampling, with uniform convergence and dimension-dependent rates.",
     "keywords": [

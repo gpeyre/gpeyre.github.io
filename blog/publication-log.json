@@ -1430,6 +1430,32 @@
         "mime_type": "image/jpeg",
         "size": 46788
       }
+    },
+    {
+      "slug": "bernstein-polynomials-on-measures",
+      "title": "Bernstein polynomials on probability measures",
+      "date": "2026-12-04",
+      "url": "https://www.gpeyre.com/blog/2026/12/04/bernstein-polynomials-on-measures/",
+      "message": "Bernstein's averaging construction also applies to continuous functions of probability measures. On a compact space it gives uniform approximation, with an error controlled by sampling. https://www.gpeyre.com/blog/2026/12/04/bernstein-polynomials-on-measures/",
+      "status": "prepared",
+      "source_sha256": "f23738f7c0302927198f4658c10f8be462517c4ed6039fb7bc04a14691b8eb10",
+      "base_commit": "40a69a2dc57868a65c71a02af59ed8f023fc245b",
+      "files": [
+        "blog/_posts/2026-12-04-bernstein-polynomials-on-measures.md",
+        "blog/preparations/bernstein-polynomials-on-measures.html",
+        "blog/preparations/index.html",
+        "js/blog-search-index.js",
+        "blog/publication-log.json"
+      ],
+      "publication_commit": null,
+      "bluesky_uri": null,
+      "bluesky_cid": null,
+      "working_sha256": {
+        "blog/_posts/2026-12-04-bernstein-polynomials-on-measures.md": "8ee47a33a9950ea5040b7a5551cf18307c17c74e099e8f0153778c4b161e9bce",
+        "blog/preparations/bernstein-polynomials-on-measures.html": "a6a0f570f3b24d576f6f42fcefee334dc5e5acb5d5580c6a5cf1f30dad19f1b4",
+        "blog/preparations/index.html": "9adb59681d2c50992f361f2ce8300fa8853c4b97d327a6989228adb80972f1c4",
+        "js/blog-search-index.js": "a1e9bd51c7f1fd46b15bbc71c642eb1262dac2fe0c0cd53b8b63c34ed4f66ade"
+      }
     }
   ]
 }
