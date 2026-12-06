@@ -1465,6 +1465,32 @@
         "mime_type": "image/jpeg",
         "size": 66655
       }
+    },
+    {
+      "slug": "universality-from-one-nonlinearity",
+      "title": "Universal approximation from one nonlinearity",
+      "date": "2026-12-06",
+      "url": "https://www.gpeyre.com/blog/2026/12/06/universality-from-one-nonlinearity/",
+      "message": "On a compact space, a separating real linear family containing constants is dense if its closure is stable under one fixed continuous non-affine operation. https://www.gpeyre.com/blog/2026/12/06/universality-from-one-nonlinearity/",
+      "status": "prepared",
+      "source_sha256": "d973418c79488782b7d914dbb408f891b2f53dc2afc93b6c70d4f8dc0dd6d996",
+      "base_commit": "bebdf8a9376f18905869a655cca07fed8231698a",
+      "files": [
+        "blog/_posts/2026-12-06-universality-from-one-nonlinearity.md",
+        "blog/preparations/universality-from-one-nonlinearity.html",
+        "blog/preparations/index.html",
+        "js/blog-search-index.js",
+        "blog/publication-log.json"
+      ],
+      "publication_commit": null,
+      "bluesky_uri": null,
+      "bluesky_cid": null,
+      "working_sha256": {
+        "blog/_posts/2026-12-06-universality-from-one-nonlinearity.md": "3bfe2b493036916d49291c8ea49b63bc38bacc5e0242ba0956618ae58d5bde37",
+        "blog/preparations/universality-from-one-nonlinearity.html": "4b9e533ba10c56919e5f5d1d014c0afab49e2f569cac763b69ee5d094c340106",
+        "blog/preparations/index.html": "d4833429269a7fed3cf85c292d00b5d39338f2c615628c4e72cd8057150d7e2c",
+        "js/blog-search-index.js": "a131208b56545d034a5d3e5ffabd17e7abec97356f1d9a3787ae8bc7105a2e0b"
+      }
     }
   ]
 }
