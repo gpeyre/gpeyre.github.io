@@ -1472,7 +1472,7 @@
       "date": "2026-12-06",
       "url": "https://www.gpeyre.com/blog/2026/12/06/universality-from-one-nonlinearity/",
       "message": "On a compact space, a separating real linear family containing constants is dense if its closure is stable under one fixed continuous non-affine operation. https://www.gpeyre.com/blog/2026/12/06/universality-from-one-nonlinearity/",
-      "status": "prepared",
+      "status": "announced",
       "source_sha256": "d973418c79488782b7d914dbb408f891b2f53dc2afc93b6c70d4f8dc0dd6d996",
       "base_commit": "bebdf8a9376f18905869a655cca07fed8231698a",
       "files": [
@@ -1482,9 +1482,9 @@
         "js/blog-search-index.js",
         "blog/publication-log.json"
       ],
-      "publication_commit": null,
-      "bluesky_uri": null,
-      "bluesky_cid": null,
+      "publication_commit": "c3a105370c4268dd7ec50ab0f3aee96b7c0d40dc",
+      "bluesky_uri": "at://did:plc:2ywwoi4lylknlhjcrlekq6za/app.bsky.feed.post/3n3xj77cs224l",
+      "bluesky_cid": "bafyreibrlewonwdgwy63jcxc3zwjzib3iecmwgdrwolarox7jghchh3qwm",
       "working_sha256": {
         "blog/_posts/2026-12-06-universality-from-one-nonlinearity.md": "3bfe2b493036916d49291c8ea49b63bc38bacc5e0242ba0956618ae58d5bde37",
         "blog/preparations/universality-from-one-nonlinearity.html": "4b9e533ba10c56919e5f5d1d014c0afab49e2f569cac763b69ee5d094c340106",
