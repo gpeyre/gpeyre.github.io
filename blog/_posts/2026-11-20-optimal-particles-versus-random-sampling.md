@@ -171,7 +171,7 @@ $$
 
 ## Asymptotic rates for smooth positive densities
 
-<p>Uniformity is not the reason for the two different powers. What matters is regularity of the quantile. Assume \(\mu\) is supported on \([a,b]\), with a density \(\rho\in C^1([a,b])\) satisfying \(0&lt;c\le\rho(x)\le C\). Then \(Q\in C^2([0,1])\), with</p>
+<p>The same two powers appear for nonuniform laws as well, provided their quantile functions are sufficiently regular. Assume \(\mu\) is supported on \([a,b]\), with a density \(\rho\in C^1([a,b])\) satisfying \(0&lt;c\le\rho(x)\le C\). Then \(Q\in C^2([0,1])\), with</p>
 
 $$
  Q'(r)=\frac1{\rho(Q(r))}.
@@ -305,7 +305,7 @@ $$
  \sim\frac1{\sqrt{2\pi n}}.
 $$
 
-<p>The last equivalent follows from the binomial CLT and uniform integrability of the standardized absolute fluctuations. In contrast, for every even \(n\), deliberate equal-weight placement represents this law exactly by repeating each endpoint \(n/2\) times. The \(n^{-2}\) versus \(n^{-1}\) comparison is a theorem for the stated positive-density class, not a universal pair of rates for all measures. The same two-point fluctuation explains the general sampling bound in the <a href="{{ '/blog/preparations/bernstein-polynomials-on-measures.html' | relative_url }}">post on Bernstein polynomials of measures</a>.</p>
+<p>The last equivalent follows from the binomial CLT and uniform integrability of the standardized absolute fluctuations. In contrast, for every even \(n\), deliberate equal-weight placement represents this law exactly by repeating each endpoint \(n/2\) times. The \(n^{-2}\) versus \(n^{-1}\) rates hold for the class of positive densities above. This two-point example shows how both rates can change outside that class. The same two-point fluctuation explains the general sampling bound in the <a href="{{ '/blog/preparations/bernstein-polynomials-on-measures.html' | relative_url }}">post on Bernstein polynomials of measures</a>.</p>
 <p>Finally, optimal placement assumes access to the target quantile, or to a sufficiently accurate approximation of it. If the distribution must first be learned from data, choosing better particle positions does not remove the statistical error in that estimate. Quantization addresses the representation error once a distribution has been chosen.</p>
 
 ## References

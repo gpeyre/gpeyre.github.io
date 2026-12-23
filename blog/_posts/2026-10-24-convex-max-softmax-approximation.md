@@ -58,7 +58,7 @@ $$
 M_N(x)=\max_{1\le i\le N}\ell_i(x).
 $$
 
-Here a *two-layer max network* means one affine feature layer with $$N$$ outputs, followed by one scalar maximum. This is a maxout unit [[3]](#ref-maxout), not a sum of coordinatewise ReLUs. The weights $$a_i,b_i$$ can have either sign: the final maximum guarantees convexity.
+Here a *two-layer max network* means one affine feature layer with $$N$$ outputs, followed by one scalar maximum. This is a maxout unit [[3]](#ref-maxout). Summing coordinatewise ReLUs would give a different operation. The weights $$a_i,b_i$$ can have either sign: the final maximum guarantees convexity.
 
 The geometric starting point is classical convex analysis: a proper lower semicontinuous convex function is the supremum of its affine minorants, the affine functions lying below it [[1]](#ref-rockafellar). Compactness turns this infinite description into a finite approximation.
 
@@ -149,7 +149,7 @@ $$
 </div>
 </details>
 
-This nonsmooth estimate is a bound for a uniform grid, not an optimal rate for the whole Lipschitz convex class. Adaptive plane placement can improve it; this distinction is important in max-affine convex regression [[4]](#ref-balazs).
+For a nonsmooth target this estimate describes the accuracy of the uniform grid. In studying the optimal rate over the Lipschitz convex class, we can choose the planes freely. Adaptive plane placement can improve it; this distinction is important in max-affine convex regression [[4]](#ref-balazs).
 
 The smooth exponent $$2/d$$ cannot generally be improved by choosing the planes differently. A quadratic target already gives a matching lower bound.
 
@@ -233,12 +233,12 @@ Thus the smooth grid rate $$O(N^{-2/d})$$ is preserved by choosing $$\tau\log N\
 
 <div class="blog-proof-body" markdown="1">
 
-The two-sided estimate follows by combining $$f-\delta_N\le M_N\le f$$ with Lemma 1. The maximum, rather than the sum, of the two error bounds suffices because the errors have opposite signs. For universality, use Theorem 1 with error $$\varepsilon/2$$, then choose $$\tau\log N<\varepsilon/2$$. If $$N=1$$, LSE is exactly the single affine branch, independently of $$\tau$$.
+The two-sided estimate follows by combining $$f-\delta_N\le M_N\le f$$ with Lemma 1. Since the errors have opposite signs, the larger of the two bounds controls the total error. For universality, use Theorem 1 with error $$\varepsilon/2$$, then choose $$\tau\log N<\varepsilon/2$$. If $$N=1$$, LSE is exactly the single affine branch, independently of $$\tau$$.
 
 </div>
 </details>
 
-The normalization convention matters: replacing the sum by its average gives $$S_{N,\tau}-\tau\log N$$. This is just a constant shift, absorbable into every bias $$b_i$$, so it does not change the approximation class at fixed $$N,\tau$$. It does change the graph when the same tangent planes are used without refitting.
+The normalization convention matters: replacing the sum by its average gives $$S_{N,\tau}-\tau\log N$$. We can absorb this constant shift into each bias $$b_i$$, so the approximation class stays the same at fixed $$N,\tau$$. If we keep the original tangent planes, the graph shifts by that constant.
 
 ## Curvature bounds and parameter constraints {#temperature-curvature-and-the-size-of-the-weights}
 
@@ -273,7 +273,7 @@ $$
 \ge\frac{1}{4(1+H)}.
 $$
 
-For an LSE network with slopes bounded by $$A$$, use $$H=A^2/\tau$$. This is a joint restriction on temperature and slopes, not a non-universality claim about fixed temperature with unrestricted weights.
+For an LSE network with slopes bounded by $$A$$, use $$H=A^2/\tau$$. At fixed temperature the obstruction comes from bounding the slopes. The argument leaves the case of unrestricted weights open.
 
 </div>
 </details>
@@ -295,7 +295,7 @@ $$
 \bigl(F_\theta(z_j)-f(z_j)\bigr)^2.
 $$
 
-The max and LSE models are fitted independently, rather than sharing a fixed set of supporting planes. Convexity is preserved by their architectures, but the fitted functions can lie on either side of the target. The displays report sampled errors and validation losses, not certificates of global optimality.
+We fit the max and LSE models independently, each with its own set of planes. Convexity is preserved by their architectures, but the fitted functions can lie on either side of the target. The plots show sampled errors and validation losses. These measurements alone cannot certify global optimality.
 
 <details class="blog-proof">
 <summary>Training details</summary>
@@ -304,7 +304,7 @@ The max and LSE models are fitted independently, rather than sharing a fixed set
 
 Each model takes 2,000 Adam steps. A batch contains 256 stratified random interior points and 32 random boundary points. A separate 33 × 33 validation grid selects the best checkpoint; the 201 × 201 display grid is evaluated afterward. Fixed seeds make the fits reproducible.
 
-For conditioning, hard-max and low-temperature fits use free plane centers and free intercept offsets. This is an invertible reparameterization of the affine coefficients, not a constraint that the planes remain tangent to the quadratic. Every slope and intercept is allowed to change.
+For conditioning, hard-max and low-temperature fits use free plane centers and free intercept offsets. This change of variables is invertible, so the planes can move away from tangency to the quadratic. Every slope and intercept is allowed to change.
 
 </div>
 </details>
@@ -370,7 +370,7 @@ For conditioning, hard-max and low-temperature fits use free plane centers and f
 <div class="colorbar" id="max-colorbar"><div class="ramp"></div><div class="ends"><span id="max-color-low"></span><span id="max-color-mid"></span><span id="max-color-high"></span></div></div>
 <p class="metric" id="max-stats-2d" aria-live="polite"></p>
 <p class="metric" id="max-fit-metrics"></p>
-<p class="caption">Errors are maxima on a fine evaluation grid, separate from the training samples, not certified suprema. The two heatmaps share a color scale, recomputed after each fit. In error mode, blue means underestimation and red overestimation. In value mode, black contours show the target, white dashed contours the fitted network.</p>
+<p class="caption">We report the largest error on a fine grid separate from the training samples. The supremum over the full domain may be larger. The two heatmaps share a color scale, recomputed after each fit. In error mode, blue means underestimation and red overestimation. In value mode, black contours show the target, white dashed contours the fitted network.</p>
 <div class="surface-section" id="max-surfaces">
 <h3>3D surface view</h3>
 <p class="caption" id="max-3d-description">The learned approximations shown as surfaces: the max has planar faces, while softmax is smooth. Both panels use the same camera and height scale. Adjust the neuron count and temperature above, or rotate the view below.</p>
@@ -386,7 +386,7 @@ For conditioning, hard-max and low-temperature fits use free plane centers and f
 <div><h4>3D · Trained max network</h4><canvas class="plot-surface" id="max-3d" role="img" aria-label="Three-dimensional surface of the trained max-affine approximation" aria-describedby="max-3d-description max-3d-caption max-stats-2d"></canvas></div>
 <div><h4>3D · Trained softmax network</h4><canvas class="plot-surface" id="softmax-3d" role="img" aria-label="Three-dimensional surface of the trained smooth log-sum-exp approximation" aria-describedby="max-3d-description max-3d-caption max-stats-2d"></canvas></div>
 </div>
-<p class="caption" id="max-3d-caption">Teal and orange surfaces show the learned networks. Lighting makes the facets and curvature easier to see, and is the same in both panels. Heights are function values, not errors; compare with the target using the 2D contours above. The max shows its planar faces exactly; softmax uses a fine 201 × 201 grid and analytic normals, without smoothing the fitted functions.</p>
+<p class="caption" id="max-3d-caption">Teal and orange surfaces show the learned networks. Lighting makes the facets and curvature easier to see, and is the same in both panels. Height gives the function value. To compare the fit with the target, use the 2D contours above. The max shows its planar faces exactly; softmax uses a fine 201 × 201 grid and analytic normals, without smoothing the fitted functions.</p>
 </div>
 </section>
 

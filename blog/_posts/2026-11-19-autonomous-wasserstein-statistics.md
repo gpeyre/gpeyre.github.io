@@ -76,7 +76,7 @@ $$
 
 ## Closure criterion for a single statistic
 
-<p>By <em>autonomous closure</em>, we mean that for each energy \(g\), there is a function \(b_g\) such that \(\dot m=b_g(m)\) for every compactly supported initial law. Thus any two laws with the same moment must have the same instantaneous moment derivative. The right-hand side may depend on \(g\), but not on the rest of the distribution.</p>
+<p>By <em>autonomous closure</em>, we mean that for each energy \(g\), there is a function \(b_g\) such that \(\dot m=b_g(m)\) for every compactly supported initial law. Thus any two laws with the same moment must have the same instantaneous moment derivative. Once \(g\) is fixed, the right-hand side depends on the distribution through this moment alone.</p>
 <p id="theorem-1"><strong>Theorem 1 (scalar closure).</strong> The instantaneous equation for \(m\) closes for every smooth \(g\) and every compactly supported probability measure on \(\Omega\) if and only if there are constants \(a,b\in\mathbb R\) such that</p>
 
 $$
@@ -170,7 +170,7 @@ $$
 $$
 
 <p>The experiment starts with two distinct clouds whose mean radius offset is \(m_0=0.2\). Their shapes stay different, yet their displayed statistics agree. All radii remain positive, so the signed-distance field is smooth throughout the displayed evolution.</p>
-<figure><iframe class="idea-experiment" data-experiment="moments" title="Two particle clouds with the same exactly closed moment" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=moments' | relative_url }}" loading="lazy"></iframe><figcaption>These trajectories use the exact characteristic formula, not a time-stepping approximation. Closure preserves the evolution of one statistic; it does not identify the distributions.</figcaption></figure>
+<figure><iframe class="idea-experiment" data-experiment="moments" title="Two particle clouds with the same exactly closed moment" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=moments' | relative_url }}" loading="lazy"></iframe><figcaption>We evaluate the characteristic formula directly at each displayed time. The two clouds illustrate how distinct distributions can share the entire history of a single statistic.</figcaption></figure>
 
 ## Finite-dimensional closure for several statistics
 

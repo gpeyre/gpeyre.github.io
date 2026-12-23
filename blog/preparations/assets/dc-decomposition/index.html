@@ -33,7 +33,7 @@
   <details><summary>How the decomposition is computed</summary><div class="details-body">
     <p>On [a, b] = [−2, 2], integrate the positive and negative parts of Φ″ twice. The affine normalization is F(a) = Φ(a), F′(a) = Φ′(a), G(a) = G′(a) = 0. This gives the exact identity F − G = Φ.</p>
     <p>When λ = 0, the two curvatures never overlap: F″G″ = 0. This minimizes their sum pointwise among all twice differentiable convex decompositions. A positive λ adds the same quadratic λ(x − a)²/2 to both pieces, so it adds unnecessary curvature without changing their difference.</p>
-    <p>The plots use analytic curvature and its exact antiderivatives between known zero crossings. The displayed identity residual measures floating-point arithmetic at 801 plotting points; it is not a certificate for an optimization algorithm. No network requests or training are needed.</p>
+    <p>The plots use analytic curvature and its exact antiderivatives between known zero crossings. The residual shows how closely the identity holds in floating-point arithmetic at 801 plotting points. It gives no guarantee about optimization. No network requests or training are needed.</p>
   </div></details>
   <noscript><p>This interactive figure needs JavaScript. Its target is Φ(x) = x²/2 + A cos(πx + θ); splitting the positive and negative parts of its second derivative produces two convex functions F and G with Φ = F − G.</p></noscript>
 </main>

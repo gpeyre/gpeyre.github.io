@@ -134,7 +134,7 @@ $$
  \le C_0(1+|x|^2)e^{-\kappa t}.
 $$
 
-These conditions are sufficient, not necessary. They constrain the inward component of the drift, not its tangential component, so circulation can coexist with confinement. A nonradial Lyapunov function may also succeed when the radial test fails.
+These radial conditions are sufficient and can sometimes be relaxed. They constrain the inward component of the drift and leave the tangential component free, so circulation can coexist with confinement. A nonradial Lyapunov function may also succeed when the radial test fails.
 
 ## Linear diffusions and Gaussian invariant measures {#the-linear-case-is-completely-explicit}
 
@@ -265,11 +265,11 @@ At $$a=0$$, the current vanishes. Away from zero, particles keep circulating whi
 
 ## Numerical experimentation
 
-The experiment uses the exact Ornstein–Uhlenbeck transition, not an unstable Euler approximation. Changing circulation leaves the stationary covariance fixed at a given noise level; changing the noise changes the target cloud itself.
+Each step samples the exact Ornstein–Uhlenbeck transition, avoiding the possible instability of an Euler step. Changing circulation leaves the stationary covariance fixed at a given noise level; changing the noise changes the target cloud itself.
 
 <iframe class="idea-experiment" data-experiment="langevin" src="{{ '/blog/preparations/assets/new-dynamics/index.html?topic=langevin' | relative_url }}" title="Exact Ornstein–Uhlenbeck particles with circulation and noise controls" loading="lazy" style="height:850px"></iframe>
 
-The zero-noise endpoint deserves its own interpretation: $$\delta_{m_*}$$ is invariant for *every* matrix $$A$$, stable or not. Thus Theorem 1 genuinely uses $$\varepsilon>0$$. Under a stable drift, the deterministic law converges weakly to that point mass, not generally in total variation.
+The zero-noise endpoint deserves its own interpretation: $$\delta_{m_*}$$ is invariant for *every* matrix $$A$$, stable or not. Thus Theorem 1 genuinely uses $$\varepsilon>0$$. Under a stable drift, the deterministic law converges weakly to that point mass. Convergence in total variation can fail.
 
 ## Bibliography
 

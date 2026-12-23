@@ -38,7 +38,7 @@ $$
 \min_\mu\sum_i\lambda_i\,\mathrm{KL}(\mu\mid\nu_i)
 $$
 
-is again Gaussian. Its formula averages the **precision matrices** $$\Sigma_i^{-1}$$, rather than the covariances themselves.
+is again Gaussian. To compute the covariance, we average the **precision matrices** $$\Sigma_i^{-1}$$ and invert the result.
 
 <!--more-->
 
@@ -82,7 +82,7 @@ $$
 \end{aligned}
 $$
 
-The first term is nonnegative and vanishes exactly at $$\rho=q$$. Thus the optimizer is the normalized geometric mean of the input densities. This argument optimizes over **all probability laws**, not just over Gaussian candidates; singular laws have infinite KL divergence against a nondegenerate Gaussian.
+The first term is nonnegative and vanishes exactly at $$\rho=q$$. Thus the optimizer is the normalized geometric mean of the input densities. The minimization covers **all probability laws**. Any law with a singular part has infinite KL divergence against a nondegenerate Gaussian.
 
 </div>
 </details>

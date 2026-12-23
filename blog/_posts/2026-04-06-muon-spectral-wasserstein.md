@@ -56,7 +56,7 @@ $$
 \end{aligned}
 $$
 
-Here $$\Pi(\mu,\nu)$$ denotes all couplings. The trace choice $$\gamma(S)=\operatorname{tr}(S)$$ recovers $$\mathsf W_2$$; on the positive semidefinite cone it is the restriction of the nuclear norm, not a norm on all symmetric matrices. The operator norm $$\gamma(S)=\|S\|_{\mathrm{op}}$$ measures the largest directional mean-square displacement.
+Here $$\Pi(\mu,\nu)$$ denotes all couplings. The choice $$\gamma(S)=\operatorname{tr}(S)$$ recovers $$\mathsf W_2$$. On the positive semidefinite cone the trace agrees with the nuclear norm. On the full space of symmetric matrices the trace can be negative, so it fails to be a norm. The operator norm $$\gamma(S)=\|S\|_{\mathrm{op}}$$ measures the largest directional mean-square displacement.
 
 **The connection** comes from the infinitesimal cost $$\gamma(\int vv^\top\,\mathrm d\mu)$$. For particles $$\mu_X=n^{-1}\sum_i\delta_{x_i}$$ stacked as rows of $$X$$, the operator choice gives $$n^{-1}\|\dot X\|_{\mathrm{op}}^2$$.
 

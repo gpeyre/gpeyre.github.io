@@ -70,7 +70,7 @@ D_\phi(\alpha\mid\beta)
  =\int q(x)\phi\!\left(\frac{p(x)}{q(x)}\right)\,d\omega(x).
 $$
 
-<p>This depends only on \(\alpha,\beta\), not on the choice of dominating measure. Jensen's inequality under \(\beta\) gives \(D_\phi\ge\phi(\int p\,d\omega)=0\). If \(\phi\) is strictly convex, equality holds only for equal measures.</p>
+<p>Changing the dominating measure leaves the divergence between \(\alpha,\beta\) unchanged. Jensen's inequality under \(\beta\) gives \(D_\phi\ge\phi(\int p\,d\omega)=0\). If \(\phi\) is strictly convex, equality holds only for equal measures.</p>
 <p>Three standard examples are</p>
 
 $$
@@ -86,7 +86,7 @@ $$
 
 ### The power-divergence family {#one-family-several-geometries}
 
-<p>To compare shapes rather than arbitrary linear terms, normalize the generators by \(\phi(1)=\phi'(1)=0\). For the pictures, also fix \(\phi''(1)=1\). A convenient power-divergence family is <a href="#ref-cressie-read">[7]</a></p>
+<p>To compare the shapes of the generators, we remove the freedom to add a linear term by imposing \(\phi(1)=\phi'(1)=0\). For the pictures, also fix \(\phi''(1)=1\). A convenient power-divergence family is <a href="#ref-cressie-read">[7]</a></p>
 
 $$
 \phi_\lambda(r)=
@@ -142,7 +142,7 @@ B_\Phi(\alpha\mid\beta)
  =\int\bigl[F(p)-F(q)-F'(q)(p-q)\bigr]\,d\omega.
 $$
 
-<p>Choosing \(F(r)=r^2/2\) gives \(\frac12\int(p-q)^2\,d\omega\). Notice the missing factor \(1/q\): this is squared \(L^2(\omega)\) error, not Pearson divergence. It changes if the reference measure changes while the formula for \(F\) is held fixed.</p>
+<p>Choosing \(F(r)=r^2/2\) gives \(\frac12\int(p-q)^2\,d\omega\). The factor \(1/q\) in the Pearson formula is absent here, leaving half the squared \(L^2(\omega)\) error. It changes if the reference measure changes while the formula for \(F\) is held fixed.</p>
 <p>Choosing \(F(r)=r\log r-r\) instead gives</p>
 
 $$
@@ -192,7 +192,7 @@ D^2\Phi(q)[h,h]
 $$
 
 <p>Set \(\kappa=\phi''(1)\ge0\). The right-hand side is exactly the second derivative of \(\kappa\operatorname{Ent}(q)=\kappa\int q\log q\,d\omega\). Thus \(\Psi=\Phi-\kappa\operatorname{Ent}\) has zero second derivative along every segment in \(\mathcal D\).</p>
-<p>Consequently \(\Psi\) is affine on each such segment, so its tangent-plane remainder is zero. Therefore \(B_\Phi=\kappa B_{\operatorname{Ent}}=\kappa\mathrm{KL}\) for all pairs—not just infinitesimally close pairs.</p>
+<p>Consequently \(\Psi\) is affine on each such segment, so its tangent-plane remainder is zero. This gives \(B_\Phi=\kappa B_{\operatorname{Ent}}=\kappa\mathrm{KL}\) for every pair, however far apart the two densities are.</p>
 <p><em>Step 2: recover the scalar generator.</em> Put \(\psi(s)=\phi(s)-\kappa s\log s\). We now know that \(\int q\,\psi(p/q)\,d\omega=0\) for every pair.</p>
 
 <details class="blog-proof">
@@ -235,7 +235,7 @@ D_\phi((q+th)\omega\mid q\omega)
        \int\frac{h^2}{q}\,d\omega+o(t^2).
 $$
 
-<p>This common quadratic form is the Fisher information metric; it does not make Hellinger or Pearson divergence equal to KL. Rigidity comes from requiring one Bregman generator to realize the divergence for <em>all pairs</em>. Its Hessian at every base point then determines its tangent-plane remainders globally. If the divergence separates distinct laws, the scale in Theorem 1 must satisfy \(\kappa&gt;0\); \(\kappa=0\) gives the identically zero divergence.</p>
+<p>Up to a scale factor, the local quadratic form for Hellinger, Pearson and KL divergences is the Fisher information metric. The divergences themselves generally differ. Rigidity comes from requiring one Bregman generator to realize the divergence for <em>all pairs</em>. Its Hessian at every base point then determines its tangent-plane remainders globally. If the divergence separates distinct laws, the scale in Theorem 1 must satisfy \(\kappa&gt;0\); \(\kappa=0\) gives the identically zero divergence.</p>
 
 ## KL regularization and multiplicative updates {#why-this-matters-for-algorithms}
 
@@ -269,7 +269,7 @@ D_{\phi_\lambda}(q\mid p)
  =\sum_{i=1}^3p_i\phi_\lambda(q_i/p_i).
 $$
 
-<p>Change \(\lambda\) to move between the four familiar examples, and click or drag in the triangle to move \(p\). The two target-coordinate sliders provide the same control without a pointer. Contours bend as the generator changes, even though all these divergences have the same second-order Fisher geometry at the target. This plot is not the Bregman divergence of \(\phi_\lambda\); only the KL member belongs to both families in the sense of Theorem 1.</p>
+<p>Change \(\lambda\) to move between the four familiar examples, and click or drag in the triangle to move \(p\). The two target-coordinate sliders provide the same control without a pointer. Contours bend as the generator changes, even though all these divergences have the same second-order Fisher geometry at the target. The plot uses \(\phi_\lambda\) as the generator of a power divergence. By Theorem 1, KL is the only member of this family that also admits a Bregman representation.</p>
 <iframe class="idea-experiment" data-experiment="divergence-simplex" src="{{ '/blog/preparations/assets/divergence-simplex/index.html' | relative_url }}" title="Power f-divergence level sets on a probability simplex with interactive target and generator" loading="lazy" style="width:100%;height:1120px;border:0"></iframe>
 <p class="caption">Targets are projected to \(p_i\ge0.04\), while the plotted \(q\) ranges over the whole closed triangle. Reverse KL is infinite on its boundary. The fixed color scale saturates at four; finite contours use a triangular grid and omit cells with an infinite corner. Changing the plot resolution does not change the divergence definition.</p>
 

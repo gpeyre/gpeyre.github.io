@@ -43,7 +43,7 @@ figure: icnn
 proofs: true
 ---
 
-In optimal transport, we often need to learn a **convex** function rather than an arbitrary one. For probability measures with finite second moments and an absolutely continuous source, Brenier's theorem identifies the quadratic optimal transport map as the gradient of a convex potential [[1]](#ref-brenier), [[2]](#ref-ot). We can therefore learn a transport map by learning its convex potential.
+In optimal transport, we often need to learn a **convex** function. For probability measures with finite second moments and an absolutely continuous source, Brenier's theorem identifies the quadratic optimal transport map as the gradient of a convex potential [[1]](#ref-brenier), [[2]](#ref-ot). We can therefore learn a transport map by learning its convex potential.
 
 **Input-convex neural networks**, or ICNNs, enforce convexity through their architecture [[3]](#ref-amos). Can they approximate every convex function? Yes, if depth is allowed to grow with the desired accuracy [[4]](#ref-chen). But in dimension two, no fixed depth suffices. We will prove this first for one and two hidden ReLU layers using explicit counterexamples on a square, then for every fixed depth.
 
@@ -100,7 +100,7 @@ $$
 \boxed{\|h-f\|_{\infty,K}\geq\frac1{12}.}
 $$
 
-The lower bound applies to all parameter choices, not just to numerically trained networks.
+The lower bound holds for every choice of parameters, however we obtain them.
 
 <details class="blog-proof">
 <summary>Proof: a seven-point inequality</summary>
@@ -364,7 +364,7 @@ This choice is deliberately generous; it makes the construction explicit without
 
 The proof records each affine piece by a point in three dimensions: its two slope coordinates and its bias. Neighboring triples of these points form triangular faces. Positive sums must preserve a whole connected patch of triangles in at least one summand, so increasing width cannot distribute this patch among independent branches. Passing backward through a ReLU can lose at most six triangles. A simple count then bounds how large a patch a fixed depth can produce. Finally, [Lemma 1](#lemma-1) turns the failure of exact representation into a positive approximation gap.
 
-**Proof attribution.** The self-contained proof of Theorem 3 below was developed and written by **GPT-6**, using the triangular-face ideas of Bakaev et al. [[10]](#ref-bakaev). The counting bound is intentionally coarse; the point is a short argument for non-universality, not a sharp depth estimate.
+**Proof attribution.** The self-contained proof of Theorem 3 below was developed and written by **GPT-6**, using the triangular-face ideas of Bakaev et al. [[10]](#ref-bakaev). We use a deliberately coarse count to keep the proof of non-universality short.
 
 **Related work.** Bakaev et al. establish exact ICNN depth obstructions in dimension three [[10]](#ref-bakaev), and Valerdi obtains related exact-representation results using cyclic polytopes [[14]](#ref-valerdi). Bakaev, Brunck and Yehudayoff also prove approximation obstructions for simplices in a convex polytope/max-gate model, with dimension growing with depth [[15]](#ref-polytope-approximation). These results provide the geometric background, but do not directly prove the statement here: a positive uniform approximation gap on one fixed planar square, allowing arbitrary widths, biases, and affine input connections. The localization and the passage from exact representation to approximation are essential.
 
@@ -522,7 +522,7 @@ The diagonal plot follows $$x=y=t$$ across the flat interval $$[-1/4,0]$$, where
 
 Try **one extra hidden layer**: the planar targets are then represented exactly by the width-one formulas above, independently of the width slider. Both residual maps and the diagonal residual become zero. The one-dimensional spline continues to depend on $$N$$.
 
-The displayed planar errors are numerical whole-square errors for the stored networks. They are computed using convexity and linear programming: on each affine cell of the target, the largest value of approximation minus target occurs at a cell vertex. The opposite error is obtained by minimizing the network minus each affine piece, using its linear epigraph constraints. The computations use floating-point solver tolerances; they do not give an architecture-wide lower bound.
+The displayed planar errors are numerical whole-square errors for the stored networks. They are computed using convexity and linear programming: on each affine cell of the target, the largest value of approximation minus target occurs at a cell vertex. The opposite error is obtained by minimizing the network minus each affine piece, using its linear epigraph constraints. The solver works to floating-point tolerances. Its results describe the particular networks fitted here; an architecture-wide lower bound requires a separate argument.
 
 The fits come from constrained numerical optimization. At width $$64$$, the selected three-layer model is the width-$$32$$ fit with zero-weight neurons added. Thus an observed plateau can reflect the fitting procedure. The proofs establish a positive gap for the architecture, but neither the plotted fits nor their errors determine the optimal value of that gap.
 

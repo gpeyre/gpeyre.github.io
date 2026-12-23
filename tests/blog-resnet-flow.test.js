@@ -194,7 +194,7 @@ test("experiment stays local, labels its controls, and explains numerical versus
   assert.ok(!/https?:\/\//.test(html));
   for (const id of [...html.matchAll(/<input id="([^"]+)"[^>]*type="range"/g)].map(m => m[1])) assert.ok(html.includes(`for="${id}"`), id);
   assert.ok(html.includes('role="img"')); assert.ok(html.includes('aria-live="polite"'));
-  assert.ok(html.includes("not a rigorous error bound")); assert.ok(html.includes("not in general"));
+  assert.ok(html.includes("A rigorous error bound would require further analysis")); assert.ok(html.includes("Otherwise the two ellipses may differ"));
   assert.ok(fs.readFileSync(path.join(assets, "flow.css"), "utf8").includes("@media(max-width:560px)"));
 });
 console.log(`${checks} linear-flow checks passed.`);

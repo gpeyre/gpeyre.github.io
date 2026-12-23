@@ -45,7 +45,7 @@ $$
 
 </details>
 
-<p>The proof uses <em>length</em>, not an arbitrary increasing function of length. For squared Euclidean cost, a proper crossing can actually be optimal.</p>
+<p>The proof relies on adding <em>lengths</em>. Applying an increasing function to each length before adding can change which matching minimizes the sum. For squared Euclidean cost, a proper crossing can actually be optimal.</p>
 
 <details class="blog-proof">
 
@@ -99,7 +99,7 @@ $$
 
 </details>
 
-<p>Already \(C_{10}=16{,}796\), and \(C_{20}=6{,}564{,}120{,}420\). Removing crossings leaves a large search space. This is a counting statement, <em>not</em> a computational-hardness result: minimum-cost assignment is polynomial-time solvable, for instance by the Hungarian method <a href="#ref-kuhn">[3]</a>. On a convex polygon, the same interval recursion also yields a dynamic program for the best noncrossing matching.</p>
+<p>Already \(C_{10}=16{,}796\), and \(C_{20}=6{,}564{,}120{,}420\). Removing crossings leaves a large search space. Despite this large count, one can solve the minimum-cost assignment problem in polynomial time, for instance by the Hungarian method <a href="#ref-kuhn">[3]</a>. On a convex polygon, the same interval recursion also yields a dynamic program for the best noncrossing matching.</p>
 
 <details class="blog-proof">
 
@@ -162,7 +162,7 @@ $$
   \right).
 $$
 
-<p>Accepting only strict decreases permits only finitely many successful moves, because no matching can be revisited. Testing a finite batch of random swaps does not even certify local optimality; checking every pair does, but still does not certify global optimality. The distinction occurs with just three pairs on a circle.</p>
+<p>Accepting only strict decreases permits only finitely many successful moves, because no matching can be revisited. A random batch of swaps can miss an improvement. Checking every pair certifies local optimality under swaps if none lowers the cost. A better matching may still exist. The distinction occurs with just three pairs on a circle.</p>
 
 <details class="blog-proof">
 
@@ -223,7 +223,7 @@ $$
 <p>The points below alternate around an irregularly spaced convex ellipse. Draw a uniform noncrossing matching, try downhill swaps, or explore many independent matchings. “Load three-pair trap” switches to the explicit circular example above: every downhill swap is rejected even though the displayed optimum is strictly lower. The figure reports the true unrestricted assignment optimum as a reference; Proposition 1 guarantees that this optimum is attained by a noncrossing matching.</p>
 <figure>
   <iframe class="idea-experiment" data-experiment="matchings" title="Catalan matching sampler, greedy swaps, and the exact minimum cost" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=matchings' | relative_url }}" loading="lazy"></iframe>
-  <figcaption>Change the number of pairs to see the Catalan family grow. Every displayed configuration is checked for proper crossings. Uniform exploration can increase the current cost while improving the best cost seen; the downhill button only accepts feasible improvements. The blue reference is an independently solved transport optimum, not the best matching found by random search.</figcaption>
+  <figcaption>Change the number of pairs to see the Catalan family grow. Every displayed configuration is checked for proper crossings. Uniform exploration can increase the current cost while improving the best cost seen; the downhill button only accepts feasible improvements. The blue reference gives the transport optimum computed independently of the random search.</figcaption>
 </figure>
 <p>Noncrossing is a necessary geometric condition for optimality. The Catalan recursion counts and samples the matchings satisfying it; minimizing cost still requires a separate optimization.</p>
 

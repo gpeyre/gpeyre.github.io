@@ -45,7 +45,7 @@ proofs: true
 
 A transport plan can send one source point's mass to several destinations. This happens, for example, when we transport a small point cloud to a much larger one. If we want a map instead, we need to choose one destination per source point.
 
-The **barycentric projection** replaces those destinations by their conditional mean. For an arbitrary coupling, the resulting map need not be optimal. If the coupling solves **quadratic Kantorovich OT or quadratic entropic OT**, however, its barycentric projection is an unregularized quadratic Monge map—but **to its own image measure, not generally to the original target**. In the entropic case, this follows from a smooth convex log-sum-exp potential derived from the optimal dual potentials.
+The **barycentric projection** replaces those destinations by their conditional mean. For an arbitrary coupling, the resulting map need not be optimal. When the coupling solves **quadratic Kantorovich OT or quadratic entropic OT**, its barycentric projection solves the unregularized quadratic Monge problem **to its own image measure**. This measure generally differs from the original target. In the entropic case, this follows from a smooth convex log-sum-exp potential derived from the optimal dual potentials.
 
 <!--more-->
 
@@ -136,7 +136,7 @@ $$
 \boxed{T_\pi(x_i)=\frac1{a_i}\sum_j\pi_{ij}y_j.}
 $$
 
-The factor $$1/a_i$$ matters: the rows of a coupling sum to source masses, not to one. This conditional mean is also the best deterministic least-squares predictor of $$Y$$ from $$X$$ under the joint law $$\pi$$. The definition applies to any coupling; it does not by itself imply that $$T_\pi$$ is an optimal transport map.
+Each row of the coupling sums to the corresponding source mass. The factor $$1/a_i$$ normalizes that row to a probability vector. This conditional mean is also the best deterministic least-squares predictor of $$Y$$ from $$X$$ under the joint law $$\pi$$. The definition applies to any coupling; it does not by itself imply that $$T_\pi$$ is an optimal transport map.
 
 The terminology already appears in Ambrosio, Gigli and Savaré's **2005** book, Definition 5.4.2 [[1]](#ref-ags). A computational presentation is Remark 4.11 of *Computational Optimal Transport* [[2]](#ref-computational-ot). A more recent use is the estimation of OT maps from entropic couplings by Pooladian and Niles-Weed [[3]](#ref-entropic-maps).
 
@@ -151,7 +151,7 @@ D_\alpha^2(\pi,\rho)
 =\int W_2^2(\pi_x,\rho_x)\,\mathrm d\alpha(x).
 $$
 
-This is the **fiberwise Wasserstein distance**, also called a fibered Wasserstein distance [[6]](#ref-fiberwise-wasserstein). Each conditional distribution is compared with the other at the same source location: mass may move in the destination coordinate, but not between different source labels.
+This is the **fiberwise Wasserstein distance**, also called a fibered Wasserstein distance [[6]](#ref-fiberwise-wasserstein). We compare the two conditional distributions at each source location separately, allowing transport only in the destination coordinate.
 
 The deterministic couplings form the subset
 
@@ -212,7 +212,7 @@ The cross term vanishes because $$\int(y-T_\pi(x))\,\pi_x(\mathrm dy)=0$$. Jense
 
 Geometrically, each fiber $$\pi_x$$ is replaced by its **nearest Dirac mass**, located at its barycenter. On graph couplings, $$D_\alpha(\rho_S,\rho_R)=\|S-R\|_{L^2(\alpha)}$$, so $$\mathcal M_\alpha$$ is an isometric copy of the space of square-integrable maps. The projection is idempotent: $$P(P(\pi))=P(\pi)$$.
 
-This result holds for **every coupling**, without OT optimality. There is no constraint $$S_\#\alpha=\beta$$: the projected target is $$\widetilde\beta=(T_\pi)_\#\alpha$$. It is also a statement about the fiberwise metric, **not ordinary Wasserstein distance on the product space**, which allows the source coordinate to move. The sufficient conditions below address the separate question of whether $$T_\pi$$ is an optimal transport map to its image.
+This result holds for **every coupling**, without OT optimality. There is no constraint $$S_\#\alpha=\beta$$: the projected target is $$\widetilde\beta=(T_\pi)_\#\alpha$$. The choice of metric matters here. The fiberwise metric fixes the source coordinate, whereas **ordinary Wasserstein distance on the product space** allows it to move. The sufficient conditions below address the separate question of whether $$T_\pi$$ is an optimal transport map to its image.
 
 ## Optimality for the projected target {#optimal-to-a-modified-target}
 
@@ -249,11 +249,11 @@ The projected graph is therefore still cyclically monotone, which is the quadrat
 </div>
 </details>
 
-For discrete sources the precise statement is **subgradient selection**, not necessarily a classical gradient: $$\Phi$$ can be nondifferentiable at source atoms. Wherever $$\Phi$$ is differentiable, $$T_\pi=\nabla\Phi$$.
+For a discrete source, the barycentric map gives a **subgradient selection**. This distinction matters at source atoms where $$\Phi$$ may fail to be differentiable. Wherever $$\Phi$$ is differentiable, $$T_\pi=\nabla\Phi$$.
 
 This proof uses unregularized quadratic optimality of $$\pi$$. The entropic OT guarantee below has a different proof. For an arbitrary coupling, there is no general optimality guarantee: take $$\alpha=\beta=(\delta_{-1}+\delta_1)/2$$ and pair each point with its opposite. Its barycentric map is $$T(x)=-x$$, while the identity transports $$\alpha$$ to itself at zero cost.
 
-These are **sufficient conditions**, not an if-and-only-if characterization. For example, an independent coupling $$\alpha\otimes\beta$$ has a constant barycentric map, which is automatically optimal to its point-mass image, even when the coupling is not an OT optimizer.
+These **sufficient conditions** leave out some couplings whose barycentric maps are optimal to their own images. For example, an independent coupling $$\alpha\otimes\beta$$ has a constant barycentric map, which is automatically optimal to its point-mass image, even when the coupling is not an OT optimizer.
 
 ## The change in the target marginal {#why-this-does-not-solve-the-original-problem}
 
@@ -263,7 +263,7 @@ $$
 \widetilde\beta=\sum_{i=1}^n a_i\delta_{T_\pi(x_i)}
 $$
 
-has **at most $$n$$ atoms**; images can coincide. It cannot equal a target with $$m>n$$ distinct, positively weighted atoms. For example, projecting the only coupling between $$\delta_0$$ and $$(\delta_{-1}+\delta_1)/2$$ produces $$\delta_0$$, not the two-point target.
+has **at most $$n$$ atoms**; images can coincide. It cannot equal a target with $$m>n$$ distinct, positively weighted atoms. For example, the unique coupling between $$\delta_0$$ and $$(\delta_{-1}+\delta_1)/2$$ sends equal mass to the two target points. Averaging their positions brings us back to $$\delta_0$$.
 
 More generally, conditional averaging preserves the mean but removes conditional variance. Writing $$M_2(\nu)=\int\|z\|^2\,\mathrm d\nu(z)$$ for the second moment,
 
@@ -278,7 +278,7 @@ Consequently, with finite second moments, $$\widetilde\beta=\beta$$ **if and onl
 
 ## Entropic OT and the log-sum-exp potential {#entropic-projection-and-log-sum-exp}
 
-Now assume $$\pi=\pi^\varepsilon$$ is the **solution of the quadratic entropic OT problem** defined above, not an arbitrary positive coupling. Its optimal dual potentials $$f_i,g_j$$ can be normalized so that
+Now take $$\pi=\pi^\varepsilon$$ to be the **solution of the quadratic entropic OT problem** defined above. Its optimal dual potentials $$f_i,g_j$$ can be normalized so that
 
 $$
 \pi^\varepsilon_{ij}
@@ -310,7 +310,7 @@ $$
 \boxed{T_\varepsilon(x)=x-\nabla f_\varepsilon(x).}
 $$
 
-This is Proposition 2 of Pooladian–Niles-Weed [[3]](#ref-entropic-maps). With our squared-distance convention, it is **not** the gradient of the raw source cost-dual potential $$f_\varepsilon$$. The convex potential is instead
+This is Proposition 2 of Pooladian–Niles-Weed [[3]](#ref-entropic-maps). With our squared-distance convention, we subtract the source dual potential $$f_\varepsilon$$ from half the squared norm to obtain the convex potential whose gradient gives the map:
 
 $$
 \begin{aligned}
@@ -325,7 +325,7 @@ $$
 This is a log-sum-exp of affine functions, hence smooth and convex for a finite target.
 
 <span id="corollary-1"></span>
-**Corollary 1 (entropic OT).** If $$\pi^\varepsilon$$ solves the quadratic entropic OT problem, then $$T_{\pi^\varepsilon}$$ solves **unregularized quadratic Monge OT to its own pushforward**, because it is the gradient of the convex potential $$\Phi_\varepsilon$$. The coupling $$\pi^\varepsilon$$ need not be an unregularized optimal plan to $$\beta$$. This conclusion uses its entropic optimality and dual representation, not merely positivity or the marginal constraints. The potential formula also defines the map between and beyond the sampled source points.
+**Corollary 1 (entropic OT).** If $$\pi^\varepsilon$$ solves the quadratic entropic OT problem, then $$T_{\pi^\varepsilon}$$ solves **unregularized quadratic Monge OT to its own pushforward**, because it is the gradient of the convex potential $$\Phi_\varepsilon$$. The coupling $$\pi^\varepsilon$$ need not be an unregularized optimal plan to $$\beta$$. The argument relies on entropic optimality through the dual representation. Positivity and the marginal constraints alone would be insufficient. The potential formula also defines the map between and beyond the sampled source points.
 
 <details class="blog-proof">
 <summary>Proof: the covariance Hessian of log sum exp</summary>
@@ -362,7 +362,7 @@ $$
 \int\|x-T_\pi(x)\|^2\,\mathrm d\alpha(x).
 $$
 
-Unlike ordinary OT, this cost depends on each whole conditional distribution, not just on individual source–target pairs. It belongs to the general transport-cost framework of Gozlan, Roberto, Samson and Tetali [[4]](#ref-weak-duality).
+In ordinary OT we assign a cost to each source–target pair. Here we assign a cost to the entire conditional distribution at each source point. It belongs to the general transport-cost framework of Gozlan, Roberto, Samson and Tetali [[4]](#ref-weak-duality).
 
 For every coupling, Jensen's inequality gives
 

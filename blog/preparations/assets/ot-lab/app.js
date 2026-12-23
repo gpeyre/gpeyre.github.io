@@ -135,7 +135,7 @@ function clt(){
   const C=window.CLTDistribution,data=D.clt,cache=new Map();
   setup("Gaussian approximation of normalized sums",
     "Blue: symmetric Bernoulli. Red: continuous uniform. Increase the number of summands to compare the normalized sums with the same dashed standard Gaussian. The lower panels retain the Wasserstein errors and rescaled CDF errors.",
-    "Both inputs have mean zero and variance one; the displayed sum is (X₁ + ⋯ + Xₙ)/√n. Bar height is probability divided by bar width, not a fitted rescaling. Blue bars spread exact binomial masses over their lattice cells of width 2/√n. Red bars average the continuous Irwin–Hall density over bins of width 0.25; the uniform input has not been discretized. The density panels share fixed axes. Tails outside the window are clipped without renormalizing. The distance curves are computed from CDF errors, not from the bars.",2);
+    "Both inputs have mean zero and variance one; the displayed sum is (X₁ + ⋯ + Xₙ)/√n. Each bar has height equal to its probability divided by its width. Blue bars spread exact binomial masses over their lattice cells of width 2/√n. Red bars average the continuous Irwin–Hall density over bins of width 0.25; the uniform input has not been discretized. The density panels share fixed axes. Tails outside the window are clipped without renormalizing. We compute the distance curves directly from the CDF errors, independently of the histogram bins.",2);
   document.body.classList.add("clt-lab");
   const s=slider("Number of summands n",0,data.n.length-1,0);s.id="clt-n";
   const legend=document.createElement("p");legend.className="clt-legend";
@@ -216,7 +216,7 @@ function energy(){
 function composition(){
   setup("13 / Composition of Gaussian optimal transport maps",
     "Rotate the eigenbasis of the second symmetric positive-definite matrix. Each factor is a Brenier map, but their product need not be a gradient.",
-    "The first two panels share the same continuous Gaussian target law. Their plotted endpoints need not coincide: these are different couplings, not permutations of a fixed target cloud. The last panel shows the exact expected excess cost, which is small but strictly positive away from the commuting angles.");
+    "The first two panels share the same continuous Gaussian target law. The two couplings can send a given starting cloud to different sets of endpoints. Each realizes the target law at the population level. The last panel shows the exact expected excess cost, which is small but strictly positive away from the commuting angles.");
   const s=slider("Eigenbasis angle (degrees)",0,90,35);
   const random=M.rng(13),xs=Array.from({length:36},()=>[M.gaussian(random),M.gaussian(random)]);
   function matrices(degrees){const t=degrees*Math.PI/180,c=Math.cos(t),d=Math.sin(t);
@@ -330,7 +330,7 @@ function cdf(){
 function matchings(){
   setup("21 / Sampling and local descent for noncrossing matchings",
     "Alternate red and blue vertices on a convex ellipse. Explore the Catalan family uniformly, or take feasible pair swaps that decrease mean Euclidean length.",
-    "The uncrossing theorem and this experiment use Euclidean length, not arbitrary powers of it. Greedy feasible swaps have no global-optimality guarantee. Uniform global proposals visit the entire noncrossing family; each displayed configuration is checked.",2);
+    "Both the uncrossing theorem and this experiment use Euclidean length. Changing the power of the length can invalidate the argument. Greedy feasible swaps have no global-optimality guarantee. Uniform global proposals visit the entire noncrossing family; each displayed configuration is checked.",2);
   const s=slider("Pairs",3,16,10);const random=M.rng(21);let x,y,p,best,opt,current,history=[];
   const panel=plot("Current noncrossing matching",[-1.85,1.85],[-1.3,1.3],false);
   const curve=plot("Visited cost (teal), exact optimum (blue)",[0,100],[0,3]);
@@ -367,7 +367,7 @@ function matchings(){
 function bernstein(){
   setup("Bernstein approximation of quantiles",
     "Move the slider to change the locations and weights of a two-Gaussian mixture. Five population quantiles on the left match the five Bernstein bias curves on the right.",
-    "The right plot takes the absolute value after averaging the sample quantile, not the average of absolute sampling errors. Sample sizes are multiples of 20, so nt is an integer for each displayed level and the empirical rank ⌈nt⌉ equals nt. The expectations are computed by quadrature, without sampling or smoothing. The gray dashed 1/n guide is a reference slope, not a fit. Only interior levels are shown, and errors below 10⁻⁶ would be drawn at 10⁻⁶.",2);
+    "We average the sample quantile first, then take the absolute error. Reversing the order would measure the mean absolute sampling error. Sample sizes are multiples of 20, so nt is an integer for each displayed level and the empirical rank ⌈nt⌉ equals nt. The expectations are computed by quadrature, without sampling or smoothing. The gray dashed line shows 1/n decay for comparison. Only interior levels are shown, and errors below 10⁻⁶ would be drawn at 10⁻⁶.",2);
   document.body.classList.add("bernstein-lab");
   const s=slider("Mixture shape", -1,1,.2,.05);s.id="bernstein-mixture";
   const colors=["#225f98","#087468","#b84d28","#795293","#88620c"];
@@ -426,7 +426,7 @@ function bernstein(){
 function quantization(){
   setup("34 / Optimal particle placement and independent sampling",
     "The target is uniform on [0,1]. Deterministic equal-weight optimizers are interval midpoints. The blue empirical law uses i.i.d. uniform points.",
-    "The blue error is one realization, not its expectation. The exact expected squared error is 1/(6n); the optimal deterministic error is 1/(12n^2). The power comparison is for this regular one-dimensional setting.",2);
+    "The blue dot on the right shows the squared error for one random sample. The blue curve gives its expectation. The exact expected squared error is 1/(6n); the optimal deterministic error is 1/(12n^2). The power comparison is for this regular one-dimensional setting.",2);
   const s=slider("Particle count n",2,150,18);let seed=34;
   const p=plot("CDFs: random (blue), optimal (teal)",[0,1],[0,1]);
   const q=plot("Squared W₂ error (log scales)",[Math.log10(2),Math.log10(256)],[-7,-.7],true,{
@@ -562,7 +562,7 @@ function gaussian(){
   const G=window.GaussianSinkhorn,V=window.GaussianSinkhornView;
   setup("Gaussian Sinkhorn coupling",
     "Change ε, then move through complete Sinkhorn cycles. The joint ellipse is shown with its x marginal above and its y marginal on the left.",
-    "Both target marginals are N(0,1). Each ellipse has Mahalanobis radius 2 (about 86.5% joint probability). All spatial axes stay fixed at [−4.5,4.5], with equal units in x and y. The density scales also stay fixed; Gaussian tails outside the window are omitted, not renormalized. One full cycle corrects both marginals, ending with y, so its marginal is already exact.",2);
+    "Both target marginals are N(0,1). Each ellipse has Mahalanobis radius 2 (about 86.5% joint probability). All spatial axes stay fixed at [−4.5,4.5], with equal units in x and y. The density scales stay fixed. We leave the Gaussian tails outside the window and keep the original normalization. One full cycle corrects both marginals, ending with y, so its marginal is already exact.",2);
   document.body.classList.add("gaussian-lab");
   const temperature=slider("Regularization ε (log scale)",-3,1,-1,.02);
   const cycle=slider("Full cycles k",0,70,0,1);
@@ -629,7 +629,7 @@ function sgd(){
   const S=window.SGDCovariance,ORANGE="#ba7b25";
   setup("The covariance of constant-step SGD",
     "Red: steep direction (λ₁ = 1). Blue: flat direction (λ₂ = 1/κ). Solid curves show exact moments. Dashed curves show the leading transient in the middle panel and the second-order stationary expansion on the right.",
-    "Gaussian features, observation-noise variance 1, squared loss without 1/2, and initialization at the minimizer. Covariance ellipses: current (teal), exact stationary (gray dashed), first-order stationary unit circle (orange dotted). They share an automatically fitted, equal-axis view, and are not density contours. The sufficient stability bound is R = λ₁ + λ₂ + 2 max(λ₁,λ₂); the sliders stay strictly below ηR = 1. No Monte Carlo estimation is used.");
+    "Gaussian features, observation-noise variance 1, squared loss without 1/2, and initialization at the minimizer. Covariance ellipses: current (teal), exact stationary (gray dashed), first-order stationary unit circle (orange dotted). All three use the same automatically adjusted axes with equal units. The ellipses show second moments; a density contour would require more information. The sufficient stability bound is R = λ₁ + λ₂ + 2 max(λ₁,λ₂); the sliders stay strictly below ηR = 1. No Monte Carlo estimation is used.");
   const fraction=slider("Safe step fraction ηR",.01,.9,.25,.01);
   const anisotropy=slider("Curvature ratio κ",1,20,5,1);
   const iteration=slider("Iteration k",0,100,0,1);

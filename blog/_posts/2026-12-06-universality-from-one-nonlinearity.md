@@ -1,6 +1,6 @@
 ---
 title: "Universal approximation from one nonlinearity"
-subtitle: "A version of Stone–Weierstrass with a continuous non-affine operation in place of multiplication."
+subtitle: "Uniform approximation using a single continuous non-affine operation and linear combinations with constants."
 description: "A Stone–Weierstrass extension using closure under a continuous non-affine operation, proved by Taylor expansion and smoothing, with applications to deep neural networks."
 date: "2026-12-06"
 topic: "Approximation theory"
@@ -45,7 +45,7 @@ proofs: true
 ---
 
 <p>The Stone–Weierstrass theorem gives a criterion for uniform approximation: a linear family is dense in the continuous functions if it contains constants, distinguishes points, and is stable under multiplication. It avoids having to construct a separate approximation for each target.</p>
-<p>For neural networks, the available operation is usually an activation rather than a product. Other models combine functions using a maximum, an absolute value, or a smooth saturation. Can we check closure under one of these operations instead of multiplication?</p>
+<p>A neural network usually gives us a way to apply an activation to a function. Multiplying two outputs may take some work. Other models combine functions using a maximum, an absolute value, or a smooth saturation. Can closure under one of these operations play the role of closure under multiplication?</p>
 <p>An extension due to Karel de Leeuw and Yitzhak Katznelson says that, in a real linear function space, <em>any continuous non-affine operation is enough</em> <a href="#ref-deleeuw">[2]</a>. Approximate closure under that operation already forces approximate closure under products. For a smooth nonlinearity, a second-order Taylor expansion recovers squares. A smoothing argument extends the proof to continuous nonlinearities, including those with corners.</p>
 
 <!--more-->
@@ -90,8 +90,8 @@ $$
 
 <p>Here \(\|f_n\|_\infty\) stays bounded. Thus \(fg\in A\). The closed space \(A\) is a unital algebra separating points, so classical Stone–Weierstrass gives \(A=C(K,\mathbb R)\). Conversely, if \(A\) is an algebra, every product of members of \(V\) belongs to \(A\), exactly the approximate-product condition. \(\square\)</p>
 </div></details>
-<p>Polynomials restricted to a compact subset of \(\mathbb R^d\) are an exact algebra separating points. So are real trigonometric polynomials on a torus: products reduce to sums of Fourier modes. This proves density, not convergence of the ordinary Fourier partial sums of every continuous function.</p>
-<p>Another example is the span of \(x\mapsto e^{w\cdot x}\), with \(w\in\mathbb R^d\). It contains constants, separates points, and satisfies \(e^{u\cdot x}e^{v\cdot x}=e^{(u+v)\cdot x}\). For deep ReLU networks, products need not be networks exactly; approximate products suffice. The next theorem replaces the product condition by a condition on the activation itself.</p>
+<p>Polynomials restricted to a compact subset of \(\mathbb R^d\) are an exact algebra separating points. So are real trigonometric polynomials on a torus: products reduce to sums of Fourier modes. We can therefore approximate each continuous function uniformly by trigonometric polynomials. Whether its ordinary Fourier partial sums converge at every point is a separate question.</p>
+<p>Another example is the span of \(x\mapsto e^{w\cdot x}\), with \(w\in\mathbb R^d\). It contains constants, separates points, and satisfies \(e^{u\cdot x}e^{v\cdot x}=e^{(u+v)\cdot x}\). For deep ReLU networks, we may have to approximate the product of two outputs, which is enough here. The next theorem replaces the product condition by a condition on the activation itself.</p>
 
 <h2>Stability under a non-affine operation</h2>
 <p>Fix \(s\ge1\) and a continuous map \(h:\mathbb R^s\to\mathbb R\). It acts on functions <em>pointwise</em>:</p>
@@ -110,7 +110,7 @@ $$
 
 <p>for every \(f_1,\ldots,f_s\in V\). Then \(\overline V=C(K,\mathbb R)\).</p>
 <p>This is the real uniform-approximation consequence of the operating-functions theorem of de Leeuw and Katznelson <a href="#ref-deleeuw">[2]</a>; later accounts include <a href="#ref-briem">[3]</a> and <a href="#ref-hatori">[4]</a>. Its scalar version also allows an operation defined only on an interval, applied to functions taking values there. Here we use globally defined operations to simplify the assumptions. The multivariable version reduces to the scalar one along an affine line.</p>
-<div class="note"><p>“Stable” here means <em>closed, up to uniform approximation, under a pointwise operation</em>. It is not a statement about robustness to perturbing the input or about bounded network weights. We keep linear combinations and constants; only the product hypothesis is being replaced.</p></div>
+<div class="note"><p>Here “stable” means <em>closed, up to uniform approximation, under a pointwise operation</em>. Questions about sensitivity to input perturbations or bounds on network weights are separate. We keep linear combinations and constants; only the product hypothesis is being replaced.</p></div>
 
 <h2>The smooth case: recovering squares by Taylor expansion</h2>
 <p>First suppose the operation is scalar and \(C^2\), denoted \(\sigma:\mathbb R\to\mathbb R\), and that it operates on the closed space \(A\). Since \(\sigma\) is non-affine, some \(b\) satisfies \(\sigma''(b)\ne0\). For \(f\in A\), form the central difference</p>
@@ -244,10 +244,10 @@ $$
 <details class="blog-proof">
 <summary>Proof of Corollary 1: check the closure rules</summary>
 <div class="blog-proof-body" markdown="1">
-<p>Constants and coordinates are available, so the family contains \(1\) and separates points. Run two graphs in parallel and combine their outputs to obtain closure under real linear combinations. Add one gate to obtain \(\sigma(f)\) from any output \(f\). Theorem 2 applies, with exact rather than merely approximate closure under \(\sigma\). \(\square\)</p>
+<p>Constants and coordinates are available, so the family contains \(1\) and separates points. Run two graphs in parallel and combine their outputs to obtain closure under real linear combinations. Add one gate to obtain \(\sigma(f)\) from any output \(f\). This gives exact closure under \(\sigma\), so Theorem 2 applies. \(\square\)</p>
 </div></details>
 <p>This includes the usual universal approximation mechanism for deep ReLU networks. Specifying skip connections avoids silently assuming that an arbitrary activation can pass an old signal unchanged through every intervening layer.</p>
-<div class="note"><p><em>Non-affine is not the same as nonpolynomial.</em> The corollary allows repeated composition and growing depth. With \(\sigma(t)=t^2\), a single hidden layer only produces polynomials of degree at most two, so it is not universal on an interval. It is not closed under applying \(\sigma\) to its own outputs: squaring \(x^2\) produces \(x^4\). For one-hidden-layer ridge networks with biases and a continuous activation, universality on arbitrary compact subsets of Euclidean space requires <em>nonpolynomiality</em>, which is also sufficient <a href="#ref-leshno">[5]</a>. Our hypothesis concerns every already-built function, not just an activation applied once to affine inputs.</p></div>
+<div class="note"><p><em>Non-affine is not the same as nonpolynomial.</em> The corollary allows repeated composition and growing depth. With \(\sigma(t)=t^2\), a single hidden layer only produces polynomials of degree at most two, so it is not universal on an interval. It is not closed under applying \(\sigma\) to its own outputs: squaring \(x^2\) produces \(x^4\). For one-hidden-layer ridge networks with biases and a continuous activation, universality on arbitrary compact subsets of Euclidean space requires <em>nonpolynomiality</em>, which is also sufficient <a href="#ref-leshno">[5]</a>. Here we can apply the activation again to any function the network has already computed, well beyond the first layer of affine inputs.</p></div>
 
 <h2>Necessity of the assumptions</h2>
 <p>Non-affinity cannot be dropped: affine functions on \([0,1]\) contain constants and separate points, and every affine operation preserves them. They are nevertheless a closed proper subspace of \(C([0,1])\).</p>

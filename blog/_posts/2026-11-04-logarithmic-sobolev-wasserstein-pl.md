@@ -88,7 +88,7 @@ $$
  =|\dot\rho_t|_{W_2}^2.
 $$
 
-<p>The equality with metric speed uses the gradient velocity, not an arbitrary velocity solving the same continuity equation. Wasserstein gradient-flow theory makes this identity precise beyond smooth densities <a href="#ref-ags">[2]</a>.</p>
+<p>The gradient velocity realizes the metric speed. A different velocity solving the same continuity equation can have a larger norm. Wasserstein gradient-flow theory makes this identity precise beyond smooth densities <a href="#ref-ags">[2]</a>.</p>
 
 ## Equivalence with the Wasserstein P–L condition {#the-pl-condition-in-disguise}
 
@@ -170,7 +170,7 @@ $$
 
 </details>
 
-<aside class="note"><p>This proves convergence to the limit selected by the initial condition. It does <em>not</em> assert that two different flows contract toward one another. Neither uniqueness of the minimizer nor displacement convexity is required in Theorem 1.</p></aside>
+<aside class="note"><p>Each flow converges to the limit selected by its initial condition. Contraction between two different flows would require a separate argument. Neither uniqueness of the minimizer nor displacement convexity is required in Theorem 1.</p></aside>
 <p>For entropy, the minimizer is uniquely \(\pi\). Applying the theorem at time zero gives</p>
 
 $$
@@ -225,7 +225,7 @@ $$
 
 ## Sufficient conditions and extensions {#more-than-entropy-more-than-convexity}
 
-<p><em>Uniformly convex confinement.</em> If \(\nabla^2V\succeq\lambda I\), the Bakry–Émery criterion gives logarithmic Sobolev with constant \(\lambda\) <a href="#ref-be">[4]</a>. This is a sufficient condition, not a characterization: a bounded perturbation of a uniformly convex potential can preserve a logarithmic Sobolev inequality even when pointwise convexity is lost.</p>
+<p><em>Uniformly convex confinement.</em> If \(\nabla^2V\succeq\lambda I\), the Bakry–Émery criterion gives logarithmic Sobolev with constant \(\lambda\) <a href="#ref-be">[4]</a>. Uniform convexity is stronger than necessary. A bounded perturbation of a uniformly convex potential can preserve a logarithmic Sobolev inequality even when it destroys pointwise convexity.</p>
 <p><em>A genuinely nonconvex lifted loss.</em> If \(|\nabla h|^2\ge2\lambda(h-h_\star)\), integration proves Wasserstein P–L for \(\mathcal G(\rho)=\int h\,d\rho\) whenever its slope has the expected gradient representation. For instance,</p>
 
 $$

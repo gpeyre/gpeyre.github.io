@@ -43,7 +43,7 @@ figure: inverse
 proofs: true
 ---
 
-In an optimisation problem, we know the objective and look for the best decision. In **inverse optimisation**, we observe decisions and try to recover an objective that explains them. Inverse optimal transport (iOT) is one example: rather than computing a coupling from a cost, we learn a cost from an observed coupling.
+In an optimisation problem, we know the objective and look for the best decision. In **inverse optimisation**, we observe decisions and try to recover an objective that explains them. In optimal transport, a cost is given and we seek a coupling. In inverse optimal transport (iOT), we observe the coupling and try to learn the cost.
 
 A useful measure of disagreement is the **gap loss**: the cost of the observed decision minus the cost of the best decision. When the objective depends linearly on the parameter to learn, this loss is convex—even if the forward optimisation problem is not. This is closely connected to Fenchel–Young losses. The interactive experiment below explores the gap for transport between two mixtures of Gaussians.
 
@@ -183,7 +183,7 @@ $$
 \end{aligned}
 $$
 
-Its subgradient compares the feature integrals under $$\hat\pi$$ and under an optimal coupling for $$c_\theta$$. Importantly, the observations include **pairing information**, not just the two marginal distributions: marginals alone do not tell us which cost generated a coupling.
+Its subgradient compares the feature integrals under $$\hat\pi$$ and under an optimal coupling for $$c_\theta$$. We need **pairing information** here: many couplings can have the same two marginals, and the marginals alone tell us too little to recover the cost.
 
 There are unavoidable ambiguities. Adding $$u(x)+v(y)$$ to a cost changes every feasible coupling's objective by the same amount, so leaves the gap unchanged. Positive rescaling leaves optimal couplings unchanged, and the zero cost makes every coupling optimal. Thus recovering a meaningful cost requires a normalization or other prior information. Convexity does not, by itself, imply identifiability.
 

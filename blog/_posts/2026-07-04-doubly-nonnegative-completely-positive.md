@@ -75,7 +75,7 @@ $$
 Its nonzero off-diagonal entries trace the edges of a pentagon.
 
 <span id="theorem-1"></span>
-**Theorem 1.** The matrix $$X$$ is doubly nonnegative but not completely positive:
+**Theorem 1.** The matrix $$X$$ belongs to the doubly nonnegative cone and lies outside the completely positive cone:
 $$X\in\mathcal D_5\setminus\mathcal C_5$$.
 
 <details class="blog-proof">

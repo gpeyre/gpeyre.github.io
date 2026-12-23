@@ -99,7 +99,7 @@
       for (let k = 0; k < Math.round(x / h); k++) advance(); draw();
     });
     $("plots").classList.add("one");
-    const canvas = panel("Exact Ornstein–Uhlenbeck transitions", "wide", "Gray arrows: deterministic drift direction, with capped lengths. Dashed ellipse: two stationary standard deviations. Trails connect sampled positions; they do not resolve Brownian paths between them.");
+    const canvas = panel("Exact Ornstein–Uhlenbeck transitions", "wide", "Gray arrows: deterministic drift direction, with capped lengths. Dashed ellipse: two stationary standard deviations. The trails join successive observations. The Brownian motion between observations remains unresolved.");
     function advance() {
       state.particles = state.particles.map(p => D.ouStep(p, state.parameters, state.rng));
       state.trails.push(state.particles); if (state.trails.length > 19) state.trails.shift(); state.steps++;
@@ -143,10 +143,10 @@
       metrics([["distance of empirical mean to target", Math.hypot(mean[0] - 2, mean[1]).toFixed(3)], ["empirical covariance error (Frobenius)", err.toFixed(3)], ["stationary covariance diagonal", `${epsilon.toFixed(3)}, ${(epsilon / 4).toFixed(3)}`]]);
       time.value = state.steps * h; $("time-value").textContent = (state.steps * h).toFixed(2); $("clock").textContent = `t = ${(state.steps * h).toFixed(2)} · 180 particles`;
     };
-    $("method").textContent = "Exact linear transitions with h = 0.025, not Euler–Maruyama. Every reset restores the same uniform square and random stream. Finite-sample mean/covariance errors need not decrease monotonically and do not vanish at equilibrium. The initial uniform law is not Gaussian at finite time. At ε = 0, the target is a point.";
+    $("method").textContent = "We sample the exact linear transition over each interval of length h = 0.025. Every reset restores the same uniform square and random stream. Finite-sample mean/covariance errors need not decrease monotonically and do not vanish at equilibrium. The initial uniform law is not Gaussian at finite time. At ε = 0, the target is a point.";
   } else if (topic === "moser") {
     $("title").textContent = "Moser interpolation and particle trajectories";
-    $("intro").textContent = "A fixed flux transports one periodic three-bump density into another. The prescribed density changes linearly; individual particle paths usually do not. Lower the positive background to see the velocity rise in nearly empty regions.";
+    $("intro").textContent = "A fixed flux transports one periodic three-bump density into another. The prescribed density varies linearly in time. Individual particles generally follow nonlinear trajectories. Lower the positive background to see the velocity rise in nearly empty regions.";
     let background = 0.14; const count = 420, h = 1 / 240;
     slider("background", "Uniform background", 0.025, 0.5, 0.005, background, x => `${(100 * x).toFixed(1)}%`, x => { background = x; restart(); });
     // Integer mass-time ticks avoid HTML's decimal step rounding, which would
@@ -182,7 +182,7 @@
       metrics([["periodic grid mass", mass.toFixed(12)], ["maximum grid speed", Math.max(...speeds).toFixed(3)], ["positive density lower bound", background.toFixed(3)]]);
       time.value = state.steps; $("time-value").textContent = t.toFixed(3); time.setAttribute("aria-valuetext", `t = ${t.toFixed(3)}`); $("clock").textContent = `t = ${t.toFixed(3)} · 420 tracked particles`;
     };
-    $("method").textContent = "A 63 × 63 odd periodic grid, one mixed-radix Fourier Poisson solve for sampled wrapped-Gaussian densities, bilinear flux/density interpolation, and fourth-order Runge–Kutta particle steps h = 1/240. The grid continuity equation is solved to roundoff; particle transport additionally has spatial/ODE discretization and sampling error. Colors saturate at their stated fixed scales. This is a Moser interpolation, not an optimal-transport geodesic.";
+    $("method").textContent = "A 63 × 63 odd periodic grid, one mixed-radix Fourier Poisson solve for sampled wrapped-Gaussian densities, bilinear flux/density interpolation, and fourth-order Runge–Kutta particle steps h = 1/240. The grid continuity equation is solved to roundoff; particle transport additionally has spatial/ODE discretization and sampling error. Colors saturate at their stated fixed scales. Moser interpolation follows the prescribed density path, which generally differs from the optimal-transport geodesic.";
   } else if (topic === "fluids") {
     $("title").textContent = "Semi-Lagrangian fluid simulation";
     $("intro").textContent = "Drag on the dye panel to inject dye and push the fluid. Play to let it evolve, or take one step at a time. The neighboring panel shows vorticity and the velocity field.";
@@ -246,7 +246,7 @@
         ["accumulated injected dye mass", state.injectedDyeMass.toFixed(6)], ["initial + injected reference mass", referenceMass.toFixed(6)], ["signed mass error: current − reference", signedError]]);
       $("clock").textContent = `t = ${state.time.toFixed(3)} · ${steps} steps · 45 × 45 grid`;
     };
-    $("method").textContent = "Periodic bilinear semi-Lagrangian advection; genuine mixed-radix FFTs on an odd 45 × 45 grid; spectral implicit velocity diffusion and orthogonal pressure projection. Dye diffusion uses the positive five-point Laplacian resolvent, diagonalized by the same FFT. Each pointer/key event adds a discrete dye/velocity impulse, not a continuous per-second source; the exact grid-integrated dye increment is accumulated. Stirring strength scales only the velocity impulse (zero means paint without pushing); radius affects both bump widths. Reference mass is initial mass plus all injected mass, with no renormalization. Its signed error reveals nonconservative advection. Larger steps remain bounded but are less accurate. Keyboard: arrows move the circular source; Enter paints; Shift + arrows paints and stirs.";
+    $("method").textContent = "Periodic bilinear semi-Lagrangian advection; genuine mixed-radix FFTs on an odd 45 × 45 grid; spectral implicit velocity diffusion and orthogonal pressure projection. Dye diffusion uses the positive five-point Laplacian resolvent, diagonalized by the same FFT. The brush adds dye in discrete increments. Dragging or pressing Shift with an arrow key can also stir the fluid. We sum the exact grid-integrated dye increments as we go. Stirring strength scales only the velocity impulse (zero means paint without pushing); radius affects both bump widths. Reference mass is initial mass plus all injected mass, with no renormalization. Its signed error reveals nonconservative advection. Larger steps remain bounded but are less accurate. Keyboard: arrows move the circular source; Enter paints; Shift + arrows paints and stirs.";
   } else {
     $("intro").textContent = "Unknown experiment topic."; $("controls").hidden = true; $("plots").hidden = true; $("play").disabled = $("step").disabled = $("reset").disabled = true; measure(); return;
   }

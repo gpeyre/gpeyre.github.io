@@ -78,7 +78,7 @@ $$
 $$
 
 <p>For example, a Lipschitz parameter profile, a smooth \(\phi\), and uniform bounds on the relevant trajectories and derivatives give the usual Euler error \(O(L^{-1})\). The dynamical-systems and control viewpoints were developed in <a href="#ref-e">[3]</a>–<a href="#ref-neuralode">[6]</a>.</p>
-<div class="note"><p>The factor \(1/L\) is a deliberate <em>ODE scaling</em>, not part of every practical ResNet. Arbitrarily oscillating or independently initialized layer weights do not automatically converge to a single smooth profile. Other scalings and initializations lead to different limits; convergence of a trained network is a further question <a href="#ref-thorpe">[7]</a>, <a href="#ref-scaling">[8]</a>.</p></div>
+<div class="note"><p>We chose the factor \(1/L\) for the <em>ODE scaling</em>. Some practical ResNets omit it. Arbitrarily oscillating or independently initialized layer weights do not automatically converge to a single smooth profile. Other scalings and initializations lead to different limits; convergence of a trained network is a further question <a href="#ref-thorpe">[7]</a>, <a href="#ref-scaling">[8]</a>.</p></div>
 
 <p id="proposition-1"><strong>Proposition 1 (depth-independent propagation bounds).</strong> Suppose \(\|D_x\phi(x_\ell,\theta_\ell)\|_{\mathrm{op}}\le K\) for every layer, with \(K\) independent of \(L\). The Jacobian of the network with respect to its input satisfies</p>
 
@@ -101,7 +101,7 @@ $$
 
 <div class="blog-proof-body" markdown="1">
 
-<p>Each block has Jacobian \(I+hD_x\phi\), of norm at most \(1+hK\). Apply the chain rule and submultiplicativity. For the lower bound, \(\|(I+hB)v\|\ge(1-hK)\|v\|\) whenever \(\|B\|_{\mathrm{op}}\le K\); iterate this inequality over the blocks. The same singular-value bounds apply to the transposed product used in backpropagation. These are propagation estimates, not a theorem that every parameter is learnable or every loss easy to minimize. \(\square\)</p>
+<p>Each block has Jacobian \(I+hD_x\phi\), of norm at most \(1+hK\). Apply the chain rule and submultiplicativity. For the lower bound, \(\|(I+hB)v\|\ge(1-hK)\|v\|\) whenever \(\|B\|_{\mathrm{op}}\le K\); iterate this inequality over the blocks. The same singular-value bounds apply to the transposed product used in backpropagation. The estimates control how gradients propagate through the states. Individual parameters may still be hard to learn and the loss hard to minimize. \(\square\)</p>
 
 </div>
 </details>
@@ -139,7 +139,7 @@ $$
 \frac{d\theta_\ell}{ds}=-L\nabla_{\theta_\ell}\mathcal J_L.
 $$
 
-<p>This is gradient flow for the discrete depth metric \(\langle u,v\rangle_L=h\sum_\ell u_\ell\cdot v_\ell\), which approximates the \(L^2\) metric on parameter paths. In gradient descent, it corresponds to updates \(\theta_\ell\leftarrow\theta_\ell-\eta L\nabla_{\theta_\ell}\mathcal J_L\). It is a normalization of the model and time scale—not a recommendation to multiply an arbitrary implementation's learning rate by its depth.</p>
+<p>This is gradient flow for the discrete depth metric \(\langle u,v\rangle_L=h\sum_\ell u_\ell\cdot v_\ell\), which approximates the \(L^2\) metric on parameter paths. In gradient descent, it corresponds to updates \(\theta_\ell\leftarrow\theta_\ell-\eta L\nabla_{\theta_\ell}\mathcal J_L\). The factor reflects our choice of model and training time scale. It gives no general rule for scaling a learning rate with depth in other implementations.</p>
 
 ## Backpropagation in continuous depth
 
@@ -201,7 +201,7 @@ $$
  =-\int_0^1\|G_s(t)\|^2\,dt\le0.
 $$
 
-<p>For each \(s\), the states and adjoints must be recomputed across \(t\). Think of a forward–backward sweep inside each training step. Proving that discrete training converges to this flow requires additional uniform control, not just convergence of a single forward pass <a href="#ref-sander">[10]</a>, <a href="#ref-marion">[11]</a>. Variational convergence of objectives and minimizers is a different question: the result in <a href="#ref-thorpe">[7]</a> uses explicit regularization across neighboring layers, not merely the quadratic weight penalty written here. Also, at a fixed numerical step size, solving the continuous adjoint is not automatically identical to differentiating a discretized solver <a href="#ref-neuralode">[6]</a>.</p>
+<p>For each \(s\), the states and adjoints must be recomputed across \(t\). Think of a forward–backward sweep inside each training step. Even if a single forward pass converges, proving convergence of discrete training to this flow requires uniform control as training proceeds <a href="#ref-sander">[10]</a>, <a href="#ref-marion">[11]</a>. For the separate question of variational convergence of objectives and minimizers, <a href="#ref-thorpe">[7]</a> uses an explicit regularizer coupling neighboring layers. The quadratic weight penalty here acts on each layer separately. Also, at a fixed numerical step size, solving the continuous adjoint is not automatically identical to differentiating a discretized solver <a href="#ref-neuralode">[6]</a>.</p>
 <p>Can training preserve the smoothness of the weights across depth? In work with Michael Sander and Pierre Ablin, we studied this question for linear residual networks under suitable initialization and small-loss assumptions <a href="#ref-sander">[10]</a>. Marion, Wu, Sander, and Biau developed a nonlinear analysis with smooth activations: finite-time control uses boundedness/clipping hypotheses, and long-time convergence uses a Polyak–Łojasiewicz condition <a href="#ref-marion">[11]</a>. Neither statement follows from skip connections alone; the simple quadratic weight penalty above does not itself enforce smoothness across depth.</p>
 
 ## Linear residual networks and time-ordered exponentials {#linear-blocks-simple-equations-ordered-products}
@@ -265,7 +265,7 @@ $$
 
 <p>The figure follows a circle of initial conditions over \(0\le t\le2\). Choose a constant matrix, a rotating strain, or two shears applied in different orders. The solid teal curve is the image of the unit circle; the dashed curve shows the prediction \(\exp(\int_0^t A)\). They agree in the constant case and can differ when matrices at different times do not commute.</p>
 <div class="resnet-wide"><iframe class="idea-experiment" data-experiment="resnet-flow" src="{{ '/blog/preparations/assets/deep-resnet/flow.html' | relative_url }}" title="Linear ODE flow explorer: rotation, growth, shear and noncommuting time dependence" loading="lazy" style="height:950px"></iframe></div>
-<p>The constant and switched-shear modes use exact formulas. The rotating-strain mode uses fourth-order Runge–Kutta and reports a step-halving discrepancy; the determinant can also be checked against Liouville's formula. The sliders change a prescribed coefficient path—they do not train a neural network.</p>
+<p>The constant and switched-shear modes use exact formulas. The rotating-strain mode uses fourth-order Runge–Kutta and reports a step-halving discrepancy; the determinant can also be checked against Liouville's formula. Here the sliders prescribe the coefficient path, so there is no training step.</p>
 
 ## Shared weights and the matrix exponential {#tie-the-weights-the-matrix-exponential}
 
@@ -308,7 +308,7 @@ $$
  \end{aligned}
 $$
 
-<p>The Frobenius loss sums squared errors on the two coordinate inputs. This is a loss for <em>real</em> two-dimensional linear networks, not a requirement to implement complex-valued neural layers.</p>
+<p>The Frobenius loss sums squared errors on the two coordinate inputs. We use complex notation to write the loss compactly. The underlying linear network works in two <em>real</em> dimensions.</p>
 
 <p id="theorem-1"><strong>Theorem 1 (all critical points in this slice).</strong> For every finite integer \(L\ge1\), the global minima have value zero and are exactly</p>
 
@@ -381,12 +381,12 @@ $$
 \frac{dx}{ds}=-2e^x(e^x+1),\qquad \frac{dy}{ds}=0.
 $$
 
-<p>Indeed, \(u=e^{-x}\) satisfies \(du/ds=2+2/u\), so \(u(s)\sim2s\). Consequently \(x(s)=-\log(2s)+o(1)\) and \(f_\infty(x(s))-1\sim1/s\): the loss decreases toward <em>one</em>, not zero. The algorithm escapes along an asymptotically flat direction rather than converging to a finite bad critical point. Each finite-depth loss grows to infinity as \(|z|\to\infty\), but this boundedness of sublevel sets is lost in the limit. The exceptional real-axis trajectory is a useful warning, not a description of all initializations.</p>
-<div class="note"><p>These conclusions concern the full two-real-parameter commuting slice, without regularization. They are not a landscape theorem for arbitrary matrix parameterizations or nonlinear ResNets. Even restricting to the real line changes the answer: for even \(L\), \(z=-L\) minimizes the real-line loss at value one, although it is a saddle in the plane. Odd finite depths, in contrast, have the real zero-loss solution \(z=-2L\). Rotation is necessary to reach the half-turn at even depth and in the ODE limit; the odd-depth real solution escapes to infinity as \(L\) grows.</p></div>
+<p>Indeed, \(u=e^{-x}\) satisfies \(du/ds=2+2/u\), so \(u(s)\sim2s\). Consequently \(x(s)=-\log(2s)+o(1)\) and \(f_\infty(x(s))-1\sim1/s\). The loss decreases to <em>one</em>, a unit above the global minimum in the plane. The trajectory escapes to infinity along an increasingly flat direction, without approaching a finite critical point. Each finite-depth loss grows to infinity as \(|z|\to\infty\), but this boundedness of sublevel sets is lost in the limit. The choice of initial condition matters here: we started on the invariant real axis.</p>
+<div class="note"><p>The analysis covers the entire unregularized commuting slice with two real parameters. General matrix parameterizations and nonlinear ResNets lie outside its scope. Even restricting to the real line changes the answer: for even \(L\), \(z=-L\) minimizes the real-line loss at value one, although it is a saddle in the plane. Odd finite depths, in contrast, have the real zero-loss solution \(z=-2L\). Rotation is necessary to reach the half-turn at even depth and in the ODE limit; the odd-depth real solution escapes to infinity as \(L\) grows.</p></div>
 
 ## Numerical experimentation: finite- and infinite-depth loss landscapes {#numerical-experimentation-from-one-layer-to-infinity}
 
-<p>Change depth without moving the camera. The colored curves are the exact loss levels \(0.1,0.5,1,2,5,10,25\); level one is dashed. For finite \(L\ge2\), zoom out to find the saddle at \(-L\), or zoom in to see its alternating sectors. “Infinity” evaluates the exponential itself, not a very large power. The visible-minimum counter counts all minima inside the plotting window.</p>
+<p>Change depth without moving the camera. The colored curves are the exact loss levels \(0.1,0.5,1,2,5,10,25\); level one is dashed. For finite \(L\ge2\), zoom out to find the saddle at \(-L\), or zoom in to see its alternating sectors. Select “Infinity” to evaluate the exponential directly. The visible-minimum counter counts all minima inside the plotting window.</p>
 <div class="resnet-wide"><iframe class="idea-experiment" data-experiment="resnet-landscape" src="{{ '/blog/preparations/assets/deep-resnet/landscape.html' | relative_url }}" title="Analytic contours of the finite-depth residual loss and its exponential limit" loading="lazy" style="height:1000px"></iframe></div>
 
 <details class="blog-proof">
@@ -416,7 +416,7 @@ $$
 z=\log|w|+i(\arg w+2\pi k),\qquad k\in\mathbb Z,
 $$
 
-<p>and \(w=0\) has no finite preimage. The missing saddle is replaced by leftward asymptotes. The renderer samples these analytic curves adaptively in screen coordinates and draws only the relevant portion of the infinite family. The paths are numerical polylines, but their vertices come from the exact level-set parametrization, not from interpolating rounded loss values on a grid.</p>
+<p>and \(w=0\) has no finite preimage. The missing saddle is replaced by leftward asymptotes. The renderer samples these analytic curves adaptively in screen coordinates and draws only the relevant portion of the infinite family. Each vertex of the plotted polylines comes directly from the exact level-set parametrization, avoiding interpolation of rounded grid values.</p>
 
 </div>
 </details>

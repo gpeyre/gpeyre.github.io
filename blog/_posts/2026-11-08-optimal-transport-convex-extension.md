@@ -79,7 +79,7 @@ F(\alpha,\beta)\le\liminf_{j\to\infty}F(\alpha_j,\beta_j).
 $$
 
 <p>Weak convergence means convergence of integrals against every continuous test function. It is the natural topology for approximating a distribution by increasingly fine point clouds on a compact space.</p>
-<p>These convex combinations mix measures; they do not move particles along Wasserstein geodesics. The theorem concerns convexity in the ordinary linear structure of measures, not displacement convexity.</p>
+<p>Ordinary convex combinations vary the weights of the two measures in a mixture. The theorem uses this linear structure. Displacement convexity tests the functional along Wasserstein geodesics, which interpolate by moving particles.</p>
 <p>“Jointly” is essential too. Independent averaging, \(F(\alpha,\beta)=\iint c\,d\alpha\,d\beta\), is affine in each marginal separately. But for \(c(x,y)=|x-y|\) on \(\{0,1\}\), it is zero at both \((\delta_0,\delta_0)\) and \((\delta_1,\delta_1)\), while it is \(1/2\) at their common midpoint. Thus it fails joint convexity. The <a href="{{ '/blog/preparations/when-independence-is-optimal.html' | relative_url }}">post on independence and optimal transport</a> examines this coupling from another angle.</p>
 
 ## The maximal extension theorem
@@ -292,7 +292,7 @@ $$
 <p><strong>How to read and manipulate the figure.</strong></p>
 
 <ul>
-<li><em>The dark target represents a distribution.</em> It sits at \(z(b)\), initially the centroid with \(b=(1/3,1/3,1/3)\). It is not a fourth support point, nor does \(\beta_b\) put all its mass there: its three masses remain at the vertices. Dragging this marker changes their proportions.</li>
+<li><em>The dark marker represents the target distribution.</em> It sits at \(z(b)\), initially the centroid with \(b=(1/3,1/3,1/3)\). The three masses of \(\beta_b\) stay at the vertices. Dragging this marker changes their proportions.</li>
 <li><em>Every colored location represents another distribution.</em> At \(z(a)\), the color is \(T_p(\alpha_a,\beta_b)\). Hover to read the weights \(a\) and the cost, or choose <em>Inspect α</em> and tap to pin a distribution without moving the target. The pinned weights stay fixed as you change the geometry or exponent. The target is the unique zero; the unlabeled contour lines join distributions with equal transport cost.</li>
 <li><em>Change how strongly long moves are penalized.</em> The logarithmic slider explores positive exponents on either side of \(1\); the number field accepts other positive values within floating-point range. Smaller \(p\) reduces the contrast between long and short moves, while larger \(p\) increases it. The color scale resets when \(p\) changes, since the cost units change too. Extremely large exponents can exceed numerical range or make fine contours unresolvable.</li>
 <li><em>Keep the same colors when comparing costs.</em> The automatic color scale uses rounded bounds enclosing all current values. Select <em>Lock color scale</em> to freeze it while moving the vertices or target. Costs beyond the locked upper bound use the darkest color; a warning and the actual maximum make this saturation explicit.</li>
@@ -300,7 +300,7 @@ $$
 <li><em>Try the equilateral and thin triangles.</em> In the equilateral case, all off-diagonal costs equal \(d^p\), where \(d\) is the side length, so \(T_p=(d^p/2)\sum_i|a_i-b_i|\): transport is just scaled total variation. Changing the geometry changes the contour directions and their relative spacing. At \(p=1\), moving the target translates polygonal balls, which are then clipped by the simplex boundary; for \(p&gt;1\), the geometry can be more complicated.</li>
 </ul>
 
-<p>Although \(z(a)\) is the mean of \(\alpha_a\), the displayed cost is <em>not</em> just a distance between the two means. At \(p=1\), \(|z(a)-z(b)|\) is only a lower bound, by the triangle inequality applied to any coupling. The plot measures the actual cost of redistributing mass among the three sites. Nor is it a spatial density plot: there is no mass spread over the colored interior.</p>
+<p>The point \(z(a)\) is the mean of \(\alpha_a\). How much does the distance between the two means tell us about the cost? At \(p=1\), applying the triangle inequality to any coupling gives the lower bound \(|z(a)-z(b)|\), which can be strict. The color gives the actual cost of redistributing mass among the three vertices. The interior of the triangle carries no mass.</p>
 
 ### An exact formula at p = 1
 
@@ -340,9 +340,9 @@ $$
 
 </details>
 
-<p>The formula is affine on each region where the signs of \(a_i-b_i\) are fixed. For an interior target, its small positive level sets are hexagons, not ellipses; larger ones meet the simplex boundary.</p>
-<p><strong>Which exponents does this cover?</strong> The proposition as written is a formula for \(W_1\), not for \(W_p\) at arbitrary \(p\). The underlying condition, however, is that the <em>ground costs</em> satisfy the triangle inequality. Thus the same proof gives \(T_p=\sum_i w_i(p)|a_i-b_i|\), with \(w_i(p)=(d_{ij}^p+d_{ik}^p-d_{jk}^p)/2\), whenever these three weights are nonnegative. This always holds for \(0&lt;p\le1\), because \((u+v)^p\le u^p+v^p\); it can also hold for particular triangles with \(p&gt;1\), for instance an equilateral triangle. For \(p\ge1\), remember that this computes \(W_p^p\), not \(W_p\) itself.</p>
-<p>For \(p&gt;1\), that inequality may fail, and keeping all common mass in place need no longer be optimal. For example, take \(x_1=(-1,0)\), \(x_2=(0,0.1)\), \(x_3=(1,0)\), and \(p=2\). Between \(a=(1/2,1/2,0)\) and \(b=(0,1/2,1/2)\), sending half the mass directly from \(x_1\) to \(x_3\) costs \(2\). Instead, exchanging half a unit along each of \(x_1\to x_2\) and \(x_2\to x_3\) costs only \(1.01\). This uses the mass already present at \(x_2\); it is not free transshipment. Between the two endpoint Dirac masses, the cost is still \(4\).</p>
+<p>The formula is affine on each region where the signs of \(a_i-b_i\) are fixed. For an interior target, the small positive level sets are hexagons. As the level increases, the contours eventually meet the boundary of the simplex.</p>
+<p><strong>Which exponents does this cover?</strong> The proposition as stated gives \(W_1\). Extending the formula to \(W_p\) for other values of \(p\) requires some care. The underlying condition, however, is that the <em>ground costs</em> satisfy the triangle inequality. Thus the same proof gives \(T_p=\sum_i w_i(p)|a_i-b_i|\), with \(w_i(p)=(d_{ij}^p+d_{ik}^p-d_{jk}^p)/2\), whenever these three weights are nonnegative. This always holds for \(0&lt;p\le1\), because \((u+v)^p\le u^p+v^p\); it can also hold for particular triangles with \(p&gt;1\), for instance an equilateral triangle. For \(p\ge1\) this gives \(W_p^p\). Taking the corresponding root recovers \(W_p\).</p>
+<p>For \(p&gt;1\), that inequality may fail, and keeping all common mass in place need no longer be optimal. For example, take \(x_1=(-1,0)\), \(x_2=(0,0.1)\), \(x_3=(1,0)\), and \(p=2\). Between \(a=(1/2,1/2,0)\) and \(b=(0,1/2,1/2)\), sending half the mass directly from \(x_1\) to \(x_3\) costs \(2\). Instead, exchanging half a unit along each of \(x_1\to x_2\) and \(x_2\to x_3\) costs only \(1.01\). The mass sent to the last site was already present at \(x_2\). The amount available there limits how much we can send this way. Between the two endpoint Dirac masses, the cost is still \(4\).</p>
 
 ### Exact three-site transport for general positive exponents {#beyond-p--1-an-equally-fast-exact-computation}
 
@@ -385,7 +385,7 @@ $$
 
 </details>
 
-<p>This is the formula used by the experiment whenever the powered costs are nonmetric. Evaluating it takes only a fixed number of arithmetic operations, independently of \(p\): no iterative solver and no entropic approximation are needed. Expanding the absolute values and the maximum gives at most twelve affine functions of \(a\) for fixed \(b\). The renderer computes their polygonal regions and straight contour segments directly, rather than solving a transport problem at every pixel. The corners are real features of the cost, not a smoothing or meshing artifact.</p>
+<p>This is the formula used by the experiment whenever the powered costs are nonmetric. Evaluating it takes only a fixed number of arithmetic operations, independently of \(p\): no iterative solver and no entropic approximation are needed. Expanding the absolute values and the maximum gives at most twelve affine functions of \(a\) for fixed \(b\). The renderer computes the polygonal regions and draws the straight contour segments directly, avoiding a separate transport problem at each pixel. The corners occur where the affine formula for the cost changes.</p>
 <p>This is a slice \(a\mapsto T_c(\alpha_a,\beta_b)\) of the <em>joint</em> convex extension in Theorem 1. It should not be confused with the convex roof of the three vertex heights with \(b\) already fixed: that roof would simply be an affine plane. The coupling problem retains the information from <em>all pairs</em> of Dirac masses before we take the slice.</p>
 
 ## References

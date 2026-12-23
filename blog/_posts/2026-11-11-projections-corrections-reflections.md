@@ -86,7 +86,7 @@ $$
 
 </details>
 
-<p>For two such sets \(A,B\) with \(A\cap B\ne\varnothing\), <em>feasibility</em> asks for any point in the intersection. <em>Best approximation</em> asks for the particular point \(P_{A\cap B}z_0\). The second problem remembers the starting point as an objective, not merely as an initialization.</p>
+<p>For two such sets \(A,B\) with \(A\cap B\ne\varnothing\), <em>feasibility</em> asks for any point in the intersection. <em>Best approximation</em> asks for the particular point \(P_{A\cap B}z_0\). In the second problem the starting point also enters the objective: we minimize the distance to it.</p>
 
 ## Alternating projections and the nearest-point problem
 
@@ -184,7 +184,7 @@ $$
 ## Douglas–Rachford splitting
 
 <figure class="portrait-pair"><div class="portrait-pair-images"><div><a href="https://www.math.purdue.edu/news/2016/douglas_obit.html"><img src="https://www.math.purdue.edu/news/2016/images/JimDouglas.jpeg" width="198" height="264" loading="lazy" decoding="async" alt="Portrait of Jim Douglas Jr."><p>Jim Douglas Jr.</p></a></div><div><a href="https://cmor.rice.edu/news/henry-rachford-former-rice-professor-dies-97"><img src="https://cmor.rice.edu/sites/g/files/bxs4926/files/2022-11/2211_Henry_Rachford.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Portrait of Henry H. Rachford Jr."><p>Henry H. Rachford Jr.</p></a></div></div><figcaption>Institutional portraits linked from the memorials published by <a href="https://www.math.purdue.edu/news/2016/douglas_obit.html">Purdue University</a> (Douglas, 2016) and <a href="https://cmor.rice.edu/news/henry-rachford-former-rice-professor-dies-97">Rice University</a> (Rachford, 2022). Photographers and open reuse licenses are not specified on these pages.</figcaption></figure>
-<p>Instead of correcting a projection, reflect across the set. Write \(R_A=2P_A-I\). Douglas–Rachford uses</p>
+<p>We can also use the projection to reflect a point across the set. Write \(R_A=2P_A-I\). Douglas–Rachford uses</p>
 
 $$
  z_{k+1}=\frac12(I+R_BR_A)z_k
@@ -258,7 +258,7 @@ $$
  d_k(i,j)=\operatorname*{arg\,max}_{1\le\ell\le9}(U_k)_{ij\ell}.
 $$
 
-<p>Ties choose the smallest digit, and clues are restored for display. The entries of \(U_k\) are <em>scores</em>, not probabilities. This rounding is a diagnostic only; it is never substituted back into the reflection update.</p>
+<p>Ties choose the smallest digit, and clues are restored for display. The entries of \(U_k\) are <em>scores</em> used to rank digits. We impose no probability normalization on these scores. This rounding is a diagnostic only; it is never substituted back into the reflection update.</p>
 <p>For the 27 units (nine rows, nine columns, nine blocks), let \(n_{Q,\ell}\) count displayed occurrences of digit \(\ell\) in unit \(Q\). We track</p>
 
 $$

@@ -221,7 +221,7 @@ assert.ok(!/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(article), "No escaped
 assert.match(article, /<h3>From Gaussian transport to FID<\/h3>/);
 assert.match(article, /\\operatorname\{FID\}\s*=\s*\\\|m_r-m_g\\\|\^2\+d_\{\\mathrm B\}\(C_r,C_g\)\^2/);
 assert.match(article, /id="ref-fid"/);
-assert.match(article, /fitted feature Gaussians—not between the original image distributions/);
+assert.match(article, /replace the original image distributions by Gaussian fits in feature space, then solve the transport problem between those Gaussians exactly/);
 // Keep the credited historical portrait local, accessible, and portable to
 // the later dated post; it is not the experiment's social-summary image.
 assert.match(article, /<figure class="portrait-single"><img src="\.\.\/imgs\/donald-bures\.jpg" alt="Portrait of Donald John Charles Bures" width="261" height="334" loading="lazy">/);

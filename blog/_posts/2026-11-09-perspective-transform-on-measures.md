@@ -184,7 +184,7 @@ $$
 
 </details>
 
-<p>The extension is also the lower-semicontinuous closure of the positive-mass formula: \((z+ru_0,r)\to(z,0)\) has cost tending to \(f^\infty(z)\). This explains why the recession value is forced, rather than an arbitrary choice at vacuum.</p>
+<p>The extension is also the lower-semicontinuous closure of the positive-mass formula: \((z+ru_0,r)\to(z,0)\) has cost tending to \(f^\infty(z)\). This limit fixes the cost at vacuum: it must equal the recession value.</p>
 
 </div>
 
@@ -528,7 +528,7 @@ $$
 
 <p>The curves bend, but their sublevel sets remain convex by Theorem 1. At \(p=1\), the perspective is simply \(|z|\), independent of positive mass; for \(p&gt;1\), sending the mass to zero makes every nonzero numerator infinitely expensive. This change at the boundary is the difference between linear and superlinear recession growth.</p>
 <iframe class="idea-experiment" data-experiment="perspective-powers" src="{{ '/blog/preparations/assets/perspective-powers/index.html' | relative_url }}" title="Interactive level sets of convex power perspectives" loading="lazy" style="width:100%;height:900px;border:0"></iframe>
-<p class="blog-figure-caption">The heatmap samples the closed-form cost; the contours use the analytic formula, not a contour extraction from the grid. A common logarithmic color scale saturates above cost 6, without clipping the reported values. Move the pointer, or focus the plot and use the arrow keys, to inspect a value. The caption states the exact boundary cost at zero mass.</p>
+<p class="blog-figure-caption">We sample the closed-form cost on a grid for the heatmap and draw the contours directly from the analytic formula. A common logarithmic color scale saturates above cost 6, without clipping the reported values. Move the pointer, or focus the plot and use the arrow keys, to inspect a value. The caption states the exact boundary cost at zero mass.</p>
 
 ## References
 

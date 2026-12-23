@@ -1,6 +1,6 @@
 ---
 title: "Wasserstein distance without quantiles"
-subtitle: "An exact formula for one-dimensional quadratic transport using CDFs rather than quantiles."
+subtitle: "An exact formula for one-dimensional quadratic transport in terms of the two cumulative distribution functions."
 description: "A triangle-area proof of the exact one-dimensional quadratic Wasserstein formula using only CDFs, with numerical quadrature and an unbiased estimator."
 date: "2026-12-02"
 topic: "One-dimensional transport"
@@ -105,7 +105,7 @@ $$
 
 <p>The set of \(r\)'s satisfying both has length \((F_\alpha(x)-F_\beta(y))_+\). The reverse direction gives the other positive part. All integrands are nonnegative, so Tonelli's theorem permits the change in integration order, even before finiteness is established. The second moments make the resulting Wasserstein value finite. \(\square\)</p>
 </div></details>
-<p>The formula requires both the triangular region and two different thresholds \(x,y\). Replacing the triangle by the full square would give a different value. The expression \(\int|F_\alpha(x)-F_\beta(x)|^2\,dx\) is a Cramér-type discrepancy, not \(W_2^2\). In contrast, \(W_1=\int|F_\alpha-F_\beta|\) does use a single threshold.</p>
+<p>The formula requires both the triangular region and two different thresholds \(x,y\). Replacing the triangle by the full square would give a different value. The integral \(\int|F_\alpha(x)-F_\beta(x)|^2\,dx\) gives a Cramér-type discrepancy, which generally differs from \(W_2^2\). In contrast, \(W_1=\int|F_\alpha-F_\beta|\) does use a single threshold.</p>
 
 <h2>An example with sinusoidal density</h2>
 <p>Take the uniform law \(\beta\) on \([0,1]\), and let \(\alpha\) have density</p>
@@ -178,7 +178,7 @@ $$
 
 <p>a contradiction. Hence \(0\le H\le1\). A random variable in \([0,1]\) has variance at most \(1/4\), and averaging \(L\) independent copies divides the variance by \(L\). \(\square\)</p>
 </div></details>
-<p>This unbiasedness assumes exact CDF evaluations. If the CDFs are estimated from data, the estimator is conditionally unbiased for the distance between those empirical laws, not automatically for the distance between the population laws: the positive part is nonlinear.</p>
+<p>This unbiasedness assumes exact CDF evaluations. With empirical CDFs, condition on the data. The Monte Carlo average then estimates the squared Wasserstein distance between the empirical laws without bias. For the population laws, the positive part in the integrand can introduce bias.</p>
 <p>Errors in evaluating genuine CDFs can nevertheless be controlled. If two approximating laws on \([a,b]\) satisfy \(\|\widehat F_\alpha-F_\alpha\|_\infty\le\delta_\alpha\) and \(\|\widehat F_\beta-F_\beta\|_\infty\le\delta_\beta\), then</p>
 
 $$
@@ -215,7 +215,7 @@ $$
     \le\delta_I(\alpha)+\delta_I(\beta).
 $$
 
-<p>Thus finite-window integration underestimates the true distance by a controlled amount. The relevant tail quantity is a squared displacement, not just the probability of being outside the interval.</p>
+<p>Thus finite-window integration underestimates the true distance by a controlled amount. The bound also depends on how far the mass lies outside the interval: each displacement enters quadratically.</p>
 </div></details>
 <p>For distributed empirical data, each worker can contribute its local count below a threshold. Adding these weighted counts gives the global CDF. The CDFs must be aggregated <em>before</em> taking the positive parts; averaging local Wasserstein distances solves a different problem.</p>
 <p>The same idea applies after projecting high-dimensional measures onto a line. For a direction \(\theta\), compute the CDFs of \(\theta^\top X\) and \(\theta^\top Y\), apply the formula, and average the resulting <em>squared</em> distances over uniformly sampled directions. This estimates the square of the <em>sliced</em> Wasserstein distance; take a square root to obtain the distance itself. It is a different metric from the full high-dimensional Wasserstein distance. The recent paper <a href="#ref-cdf">[2]</a> develops estimators tailored to this setting.</p>

@@ -83,7 +83,7 @@ $$
  \mathrm{DNN}_n=\{A\in\mathbb S^n:A\succeq0,\ A\ge0\}.
 $$
 
-<p>The word “doubly” refers to these two orders, not to row and column sums as in a <a href="{{ '/blog/2026/11/15/orthostochastic-matrices/' | relative_url }}">doubly stochastic matrix</a>. Checking membership in \(\mathrm{DNN}_n\) is straightforward: inspect the entries and the eigenvalues.</p>
+<p>Here “doubly” refers to the two orders. In a <a href="{{ '/blog/2026/11/15/orthostochastic-matrices/' | relative_url }}">doubly stochastic matrix</a>, it refers to the constraints on row and column sums. Checking membership in \(\mathrm{DNN}_n\) is straightforward: inspect the entries and the eigenvalues.</p>
 
 <h2>Complete positivity and nonnegative Gram factors</h2>
 <p>A PSD matrix is a Gram matrix: \(A=BB^\top\) for some real \(B\), whose rows are feature vectors. A matrix is <em>completely positive</em> if these features can all be chosen nonnegative:</p>
@@ -176,7 +176,7 @@ $$
  A_t\in\mathrm{CP}_5\ \Longleftrightarrow\ 0\le t\le\tfrac12.
 $$
 
-<p>Thus \(A_{3/5}\) is positive definite and entrywise nonnegative, but not completely positive.</p>
+<p>In particular, \(A_{3/5}\) is positive definite and entrywise nonnegative, yet lies outside the completely positive cone.</p>
 <details class="blog-proof"><summary>Proof: compare an eigenvalue test with a diagonal-mass budget</summary><div class="blog-proof-body" markdown="1">
 
 <p><em>The spectral test.</em> The Fourier vectors on the cycle give the eigenvalues \(2\cos(2\pi k/5)\) of \(C\). Their minimum is \(-\varphi\), so the smallest eigenvalue of \(A_t\) is \(1-\varphi t\). Entrywise nonnegativity already holds for \(t\ge0\).</p>
@@ -187,7 +187,7 @@ $$
 $$
 
 <p>Every term is CP, with nonnegative coefficients.</p>
-<p><em>The obstruction when \(t>1/2\).</em> Suppose \(A_t=\sum_\ell b_\ell b_\ell^\top\), with \(b_\ell\ge0\). A zero entry between nonadjacent vertices forces \((b_\ell)_i(b_\ell)_j=0\) for every column. Thus each column’s support is a clique of the cycle: a single vertex or a single edge, never three vertices. For an edge-supported column, \(a^2+b^2\ge2ab\). Summing over all columns gives</p>
+<p><em>The obstruction when \(t>1/2\).</em> Suppose \(A_t=\sum_\ell b_\ell b_\ell^\top\), with \(b_\ell\ge0\). A zero entry between nonadjacent vertices forces \((b_\ell)_i(b_\ell)_j=0\) for every column. Thus the support of each nonzero column is a clique of the cycle. Since the cycle contains no triangles, such a clique consists of a vertex or the two ends of an edge. For an edge-supported column, \(a^2+b^2\ge2ab\). Summing over all columns gives</p>
 
 $$
  5=\operatorname{tr}A_t
@@ -343,7 +343,7 @@ $$
 <p>Finally, an exact positive representation is not automatically a fast approximation. Sampling \(r\) independent features gives an unbiased, entrywise-positive Gram approximation \(\widetilde K=BB^\top\), with \(B_{i\ell}=\phi(x_i;\Lambda_\ell,Z_\ell)/\sqrt r\). But the Monte Carlo summands, the products \(\phi(x)\phi(y)\), can have enormous or even infinite variance. At \(x=y\ne x_0\), their second moment is \(\mathbb E e^{8\Lambda\|x-x_0\|^2}\), which is infinite for \(p&lt;2\). Complete positivity guarantees nonnegative features, but does not give a useful rank-versus-accuracy bound. The controlled positive features of Scetbon and Cuturi address that additional approximation question <a href="#ref-features">[9]</a>.</p>
 
 <h2 id="numerical-experiment">Numerical experiment: positive and Fourier sketches</h2>
-<p>Each square below displays a function of two scalar positions \((x,y)\in[-2,2]^2\): a pixel is a kernel value, not a point in a two-dimensional data cloud. The first panel is the exact kernel \(k_p(x,y)=e^{-|x-y|^p}\). The other two approximate it with \(r\) real-valued features. The sliders vary \(p\) from \(0.5\) to \(2\) and \(r\) in powers of two from \(1\) to \(65{,}536\). The lower bound on \(p\) is a display choice; the construction itself applies to every \(0&lt;p\le2\).</p>
+<p>The two axes in each square represent scalar inputs \((x,y)\in[-2,2]^2\). The color at each pixel gives the kernel value or its approximation at that pair. The first panel is the exact kernel \(k_p(x,y)=e^{-|x-y|^p}\). The other two approximate it with \(r\) real-valued features. The sliders vary \(p\) from \(0.5\) to \(2\) and \(r\) in powers of two from \(1\) to \(65{,}536\). The lower bound on \(p\) is a display choice; the construction itself applies to every \(0&lt;p\le2\).</p>
 <p>The positive sketch uses Theorem 2 with \(\epsilon=1\) and \(x_0=0\). For the Fourier sketch <a href="#ref-rff">[10]</a>, use the same scale \(\Lambda\) and Gaussian \(Z\), and an independent phase \(b\) uniform on \([0,2\pi)\):</p>
 
 $$
@@ -360,8 +360,8 @@ $$
 $$
 
 <p>Both give PSD Gram matrices and are unbiased before sampling. Only the first guarantees nonnegative entries for every draw. The second can take negative values, visible in blue; this does not contradict positive semidefiniteness. Both use the same number \(r\) of scalar features. We keep a fixed random seed and nested samples as \(r\) increases, and reuse the underlying random numbers when \(p\) changes. The positive stable scales are sampled with Kanter’s formula <a href="#ref-stable-sampling">[11]</a>; at \(p=2\), the scale is exactly one.</p>
-<figure><iframe class="idea-experiment" data-experiment="kernel-sketches" src="{{ '/blog/preparations/assets/kernel-sketches/index.html' | relative_url }}" title="Generalized Gaussian kernel, positive-feature sketch and random Fourier sketch on a shared signed color scale" loading="lazy"></iframe><figcaption>All three panels use the same fixed color range \([-2,2]\) and the same contour levels. Blue denotes negative values, white zero, and warm colors positive values. Values above the color range retain their actual numerical values; saturation is reported, not used to clip the approximation. The minimum, maximum, negative fraction and root-mean-square error are measured on the displayed \(129\times129\) grid. Narrow peaks and rapid oscillations below its spacing need not be resolved.</figcaption></figure>
-<p>Positivity and accuracy are separate properties. The simple positive features used here can badly underestimate the diagonal away from the origin or occasionally overshoot; their infinite-variance warning above is relevant to this experiment. Increasing \(r\) need not improve either realization monotonically. These are the elementary features from the proof, not the controlled positive-feature approximation of <a href="#ref-features">[9]</a>.</p>
+<figure><iframe class="idea-experiment" data-experiment="kernel-sketches" src="{{ '/blog/preparations/assets/kernel-sketches/index.html' | relative_url }}" title="Generalized Gaussian kernel, positive-feature sketch and random Fourier sketch on a shared signed color scale" loading="lazy"></iframe><figcaption>All three panels use the same fixed color range \([-2,2]\) and the same contour levels. Blue denotes negative values, white zero, and warm colors positive values. The figure reports color saturation and keeps the full numerical values for all computations. The minimum, maximum, negative fraction and root-mean-square error are measured on the displayed \(129\times129\) grid. Narrow peaks and rapid oscillations below its spacing need not be resolved.</figcaption></figure>
+<p>Positivity and accuracy are separate properties. The simple positive features used here can badly underestimate the diagonal away from the origin or occasionally overshoot; their infinite-variance warning above is relevant to this experiment. Increasing \(r\) need not improve either realization monotonically. The experiment uses the elementary features from the proof. For a different positive-feature construction with approximation guarantees, see <a href="#ref-features">[9]</a>.</p>
 
 <h2>Bibliography</h2>
 <ol class="references">

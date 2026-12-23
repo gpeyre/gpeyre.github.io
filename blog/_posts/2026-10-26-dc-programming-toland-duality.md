@@ -83,7 +83,7 @@ f(x)=\left(f(x)+\frac{\rho}{2}\|x\|^2\right)
     -\frac{\rho}{2}\|x\|^2
 $$
 
-is a DC decomposition. An indefinite quadratic form can likewise be split using the positive and negative parts of its matrix. Decompositions are not unique: adding the same convex function to $$F$$ and $$G$$ preserves $$\Phi$$, but changes the algorithm built from the decomposition [[4]](#ref-4), [[5]](#ref-5). Removing shared curvature gives a canonical split in one dimension, but generally not in higher dimensions.
+is a DC decomposition. An indefinite quadratic form can likewise be split using the positive and negative parts of its matrix. Decompositions are not unique: adding the same convex function to $$F$$ and $$G$$ preserves $$\Phi$$, but changes the algorithm built from the decomposition [[4]](#ref-4), [[5]](#ref-5). In one dimension, removing the curvature common to both terms gives a canonical split. In higher dimensions several incomparable splits can remain.
 
 The convex conjugate records the cost of a supporting slope:
 
@@ -153,7 +153,7 @@ B(x,p)=F(x)+G^*(p)-\langle p,x\rangle,
     \qquad p\in\operatorname{dom}G^*.
 $$
 
-Taking the infimum over $$p$$ gives $$\Phi(x)$$; taking it over $$x$$ gives the dual objective $$\Psi(p)=G^*(p)-F^*(p)$$. The function $$B$$ is convex in either variable separately, but need not be jointly convex. Equality of the optimal values does not itself assert that either problem attains its infimum.
+Taking the infimum over $$p$$ gives $$\Phi(x)$$; taking it over $$x$$ gives the dual objective $$\Psi(p)=G^*(p)-F^*(p)$$. Fixing either variable makes $$B$$ convex in the other. Joint convexity can fail. Equality of the optimal values does not itself assert that either problem attains its infimum.
 
 <span id="proposition-1"></span>
 
@@ -175,7 +175,7 @@ At such a minimizing pair, both Fenchel inequalities are equalities, so $$p_\sta
 
 ## Alternating minimization and the DC algorithm {#the-dc-algorithm-is-alternating-minimization}
 
-Instead of minimizing $$B$$ globally, alternate its two convex subproblems:
+The DC algorithm minimizes $$B$$ one variable at a time, alternating between two convex problems:
 
 $$
 \begin{aligned}
@@ -253,7 +253,7 @@ F_1\preceq F_2
 F_2-F_1\text{ is convex}.
 $$
 
-For twice differentiable functions, this means $$\nabla^2F_1\preceq\nabla^2F_2$$ in the positive-semidefinite order. Affine functions carry no curvature, so this is an order **modulo affine terms**, not an order on pointwise heights.
+For twice differentiable functions, this means $$\nabla^2F_1\preceq\nabla^2F_2$$ in the positive-semidefinite order. Adding an affine function can change the height and slope of the graph while leaving its curvature unchanged. The order is therefore defined **modulo affine terms**.
 
 A decomposition $$\Phi=F-G$$ is *minimal* if there is no non-affine convex function $$R$$ that can be subtracted from both terms while keeping $$F-R$$ and $$G-R$$ convex. A *least* decomposition is stronger: it lies below **every** other decomposition in this order. Every least decomposition is minimal, but minimal ones can be incomparable. This distinction already appears in Hartman's foundational paper [[12, Section 6]](#ref-12).
 
@@ -371,7 +371,7 @@ We have proved minimality. Distinct parameters give distinct Hessians, so the co
 </div>
 </details>
 
-At $$s=0$$, this is the familiar spectral split: put the positive eigenvalue in $$F_0$$ and the negative one in $$G_0$$. It is a natural canonical **choice**, but not a least element. Indeed, for $$s\ne0$$,
+At $$s=0$$, this is the familiar spectral split: put the positive eigenvalue in $$F_0$$ and the negative one in $$G_0$$. This canonical **choice** still fails to be a least element. Indeed, for $$s\ne0$$,
 
 $$
 \det(P_s-P_0)=-s^2<0,
@@ -381,7 +381,7 @@ so $$P_s-P_0$$ is indefinite: neither Hessian dominates the other. Hartman gives
 
 An extra optimization criterion can select a preferred split. For example, in this family the total trace is $$\operatorname{tr}(P_s+Q_s)=2+4s^2$$, uniquely minimized at $$s=0$$. But minimizing this scalar quantity is different from being least in every curvature direction. For a variable Hessian, there is an additional difficulty: its pointwise positive and negative matrix parts need not themselves be Hessian fields of functions.
 
-Nor does least curvature automatically mean the best algorithm. Adding a common quadratic can make DCA subproblems strongly convex and uniquely solvable. Minimality answers a structural question about the representation, not a universal question about speed of optimization.
+Nor does least curvature automatically mean the best algorithm. Adding a common quadratic can make DCA subproblems strongly convex and uniquely solvable. Minimality describes the decomposition itself. It gives no general guarantee about the speed of DCA.
 
 ## Numerical experimentation: curvature decomposition {#numerical-experimentation-watch-the-curvature-split}
 
@@ -399,20 +399,20 @@ The shared-curvature slider adds $$\lambda(x+2)^2/2$$ to **both** terms. It leav
 
 <iframe class="idea-experiment" data-experiment="dc-decomposition" title="Interactive one-dimensional DC decomposition and positive and negative curvature" src="{{ '/blog/preparations/assets/dc-decomposition/index.html' | relative_url }}" loading="lazy" style="width:100%;height:1120px;border:0;"></iframe>
 
-The implementation locates the zeros of $$\Phi''$$ analytically and integrates each constant-sign interval in closed form. The curves are sampled only for drawing; the displayed identity check measures floating-point evaluation error, not a discretized approximation to convexity. [Open the experiment on its own]({{ '/blog/preparations/assets/dc-decomposition/index.html' | relative_url }}).
+The implementation locates the zeros of $$\Phi''$$ analytically and integrates each constant-sign interval in closed form. The code samples the curves for plotting. The identity check measures floating-point error in the two evaluations; convexity follows directly from the construction. [Open the experiment on its own]({{ '/blog/preparations/assets/dc-decomposition/index.html' | relative_url }}).
 
   <h2 id="why-convex-dual">Advantages of a convex dual</h2>
 
-Assume the common optimal value is finite and $$\Psi=G^*-F^*$$ is convex on its feasible set $$D=\operatorname{dom}G^*$$. We can then work with a genuine convex minimization problem instead of searching the nonconvex landscape of $$\Phi$$. Every local minimizer of $$\Psi$$ on $$D$$ is global. First-order optimality can now certify the answer: when the objective has a differentiable extension to a neighborhood of $$D$$, the condition is
+Assume the common optimal value is finite and $$\Psi=G^*-F^*$$ is convex on its feasible set $$D=\operatorname{dom}G^*$$. We can now compute the infimum of the possibly nonconvex function $$\Phi$$ by solving a convex problem. Every local minimizer of $$\Psi$$ on $$D$$ is global. First-order optimality can now certify the answer: when the objective has a differentiable extension to a neighborhood of $$D$$, the condition is
 
 $$
 \langle\nabla\Psi(p_\star),q-p_\star\rangle\geq0
     \qquad\text{for every }q\in D.
 $$
 
-Without constraints, this reduces to $$\nabla\Psi(p_\star)=0$$. For a nonsmooth dual, one uses its convex subdifferential, including the feasible-set constraint. This is a condition on the *whole dual objective*, not merely the shared-slope condition of DCA.
+Without constraints, this reduces to $$\nabla\Psi(p_\star)=0$$. For a nonsmooth dual, one uses its convex subdifferential, including the feasible-set constraint. The optimality test applies to the *whole dual objective*. Finding a shared slope in DCA alone gives no such certificate.
 
-We can then use convex optimization methods and global error certificates, provided we can evaluate the dual and handle its constraints or proximal subproblems. The dual may still be large, nonsmooth, or expensive to solve. Convexity alone does not imply uniqueness; strict convexity would give uniqueness of an attained dual minimizer, and recovering a unique primal point requires an additional argument.
+We can then use convex optimization methods and global error certificates, provided we can evaluate the dual and handle its constraints or proximal subproblems. The dual may still be large, nonsmooth, or expensive to solve. A convex dual can have several minimizers. Strict convexity gives uniqueness if the minimum is attained. Even then, uniqueness of the recovered primal point needs a separate argument.
 
 An approximate dual solution can also be useful: solving one convex recovery problem transfers its accuracy to the primal. Let $$v_\star$$ be the common finite optimal value, and measure recovery accuracy by the Fenchel residual
 
@@ -449,13 +449,13 @@ $$
 \Phi(x)-\Psi(p)=r_F(x,p)-r_G(x,p)\leq r_F(x,p).
 $$
 
-Add $$\Psi(p)-v_\star\leq\delta$$. The lower bound follows from the definition of $$v_\star$$. The transfer inequality itself does not require a convex dual; convexity is what can make the certified bound $$\delta$$ accessible.
+Add $$\Psi(p)-v_\star\leq\delta$$. The lower bound follows from the definition of $$v_\star$$. The same transfer inequality holds for a nonconvex dual. Convexity can help us certify the bound $$\delta$$.
 
 </div>
 
 </details>
 
-For example, if a convex solver supplies a lower bound $$L\leq v_\star$$, then $$\delta=\Psi(p)-L$$ is a valid certificate. Beware of the terminology: because Toland duality equates *two minima*, a dual feasible value $$\Psi(p)$$ is an upper bound on $$v_\star$$, not a lower bound on every primal value. Thus $$\Phi(x)-\Psi(p)$$ is not an ordinary nonnegative primal–dual gap.
+For example, if a convex solver supplies a lower bound $$L\leq v_\star$$, then $$\delta=\Psi(p)-L$$ is a valid certificate. Toland duality equates *two minima*, so each feasible dual value $$\Psi(p)$$ bounds $$v_\star$$ from above and can exceed a primal value. Thus $$\Phi(x)-\Psi(p)$$ is not an ordinary nonnegative primal–dual gap.
 
 ## A nonconvex primal with a convex dual
 
@@ -607,7 +607,7 @@ This identity holds as an extended-real identity. Subtracting $$F^*$$ is done on
 
 Take $$F(x)=e^x$$ and its Moreau envelope with $$\lambda=1$$. Its conjugate has domain $$[0,\infty)$$, with $$F^*(0)=0$$ and $$F^*(p)=p\log p-p$$ for $$p>0$$. The dual $$\min_{p\geq0}p^2/2$$ attains its minimum at zero.
 
-The primal does not. For every finite $$x$$, choosing $$z=x-\delta$$ with sufficiently small $$\delta>0$$ gives $$G(x)<F(x)$$. Yet $$0<F(x)-G(x)\leq e^x\to0$$ as $$x\to-\infty$$. Thus its infimum is zero but is never attained.
+The same value is an unattained infimum for the primal. For every finite $$x$$, choosing $$z=x-\delta$$ with sufficiently small $$\delta>0$$ gives $$G(x)<F(x)$$. Yet $$0<F(x)-G(x)\leq e^x\to0$$ as $$x\to-\infty$$. Thus its infimum is zero but is never attained.
 
 There is no contradiction with Proposition 1: $$\partial F^*(0)$$ is empty. Indeed, the slopes $$(F^*(p)-F^*(0))/p=\log p-1$$ tend to $$-\infty$$ as $$p\downarrow0$$, so no finite supporting slope exists there.
 
@@ -654,7 +654,7 @@ Every optimal measure arises this way. The value identity extends beyond densiti
 
 The new objective $$L$$ is linear, and its feasible set is convex: averaging two convex functions preserves convexity, while their averaged gradient stays in the convex set $$K$$. This replaces the difference of transport costs by a linear objective with convex constraints, for which global optimality can be studied directly.
 
-There is an analytic benefit too. Adding a constant to $$u$$ does not change $$L$$, so fix $$u(x_0)=0$$ at some $$x_0\in\Omega$$. Boundedness of $$K$$ bounds both slopes and values. After continuous extension to $$\overline\Omega$$, the normalized feasible family is closed and compact in the uniform norm by Arzelà–Ascoli. This gives existence, not uniqueness: if $$\mu_+=\mu_-$$, both objectives are constant.
+There is an analytic benefit too. Adding a constant to $$u$$ does not change $$L$$, so fix $$u(x_0)=0$$ at some $$x_0\in\Omega$$. Boundedness of $$K$$ bounds both slopes and values. After continuous extension to $$\overline\Omega$$, the normalized feasible family is closed and compact in the uniform norm by Arzelà–Ascoli. Hence a minimizer exists. There can be many: when $$\mu_+=\mu_-$$, both objectives are constant.
 
 <details class="blog-proof">
 
@@ -681,7 +681,7 @@ $$
 u(x)=\max_i\{u_i+g_i\cdot(x-x_i)\}
 $$
 
-interpolates the prescribed values and has gradients in $$K$$ wherever it is differentiable. Conversely, feasible convex potentials supply such supporting slopes at interior sample points. The linear program therefore represents the discrete potential problem exactly. Approximation of the original measures, and recovery of a transport minimizer from an approximate potential, still need their own error analysis. This construction illustrates the benefit of convexity; it is not a claim that every discretization solves the continuum problem exactly.
+interpolates the prescribed values and has gradients in $$K$$ wherever it is differentiable. Conversely, feasible convex potentials supply such supporting slopes at interior sample points. The linear program therefore represents the discrete potential problem exactly. Approximation of the original measures, and recovery of a transport minimizer from an approximate potential, still need their own error analysis. The exact reduction to a linear program relies on convexity and applies to the discrete data. Its accuracy for the continuum problem depends on how the data are discretized.
 
 </div>
 

@@ -251,9 +251,9 @@ $$
  \operatorname{KL}(q\mid p)-2\operatorname{TV}(q-p)^2.
 $$
 
-<p>The last panel shows the <em>Pinsker gap</em>, which is nonnegative by Theorem 1. It is not the raw difference \(\operatorname{KL}-\operatorname{TV}\), which can be negative. Notice the contrast between the smooth entropy contours and the polygonal variation contours. Click or drag in any triangle to move \(p\); the other two update at the same time. Numeric target controls and keyboard interaction provide another way to explore.</p>
+<p>The last panel shows the <em>Pinsker gap</em>. Subtracting twice the squared total variation from KL gives a nonnegative quantity by Theorem 1. The simpler difference \(\operatorname{KL}-\operatorname{TV}\) can be negative. Notice the contrast between the smooth entropy contours and the polygonal variation contours. Click or drag in any triangle to move \(p\); the other two update at the same time. Numeric target controls and keyboard interaction provide another way to explore.</p>
 <iframe class="idea-experiment" data-experiment="pinsker-simplex" src="{{ '/blog/preparations/assets/pinsker-simplex/index.html' | relative_url }}" title="Relative entropy, total variation, and the nonnegative Pinsker gap on synchronized probability triangles" loading="lazy" style="width:100%;height:1000px;border:0"></iframe>
-<p class="caption">Each panel has its own labeled color scale. The target stays in \(p_i\ge0.015\), ensuring finite entropy throughout the closed simplex in \(q\), with \(0\log0=0\). Near-boundary clicks are projected onto this interior target region. The colors and contours evaluate the displayed functions on a fine grid; they are a visualization, not an additional proof or a numerical optimality certificate. This is a classical experiment; it also describes commuting quantum states, not the full noncommutative state space.</p>
+<p class="caption">Each panel has its own labeled color scale. The target stays in \(p_i\ge0.015\), ensuring finite entropy throughout the closed simplex in \(q\), with \(0\log0=0\). Near-boundary clicks are projected onto this interior target region. The colors and contours show values computed on a fine grid. Theorem 1 proves that the gap is nonnegative throughout the simplex. The same classical plots describe quantum states that commute. Noncommuting states lie outside this example.</p>
 
 ## Bibliography
 

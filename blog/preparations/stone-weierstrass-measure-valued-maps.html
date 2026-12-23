@@ -63,7 +63,7 @@
 \[
  M_g(A,B)(s)=g(s)A(s)+(1-g(s))B(s).
 \]
-<p>The multiplier is allowed to see the input. Ordinary convexity only gives us constant weights. For probability-valued maps, \(M_g\) will be an ordinary mixture of laws, not a Wasserstein barycenter.</p>
+<p>The multiplier is allowed to see the input. Ordinary convexity only gives us constant weights. For probability-valued maps, \(M_g\) mixes the two laws with the indicated weights. A Wasserstein barycenter would use a different operation.</p>
 <p id="theorem-1"><strong>Theorem 1 (convex-multiplier localization).</strong> Let \(\mathcal G\) be a family of convex multipliers and let \(S_s\) be the joint fiber through \(s\), consisting of points \(t\) with \(g(t)=g(s)\) for every \(g\in\mathcal G\). A continuous \(F:S\to E\) belongs to the uniform closure of \(\mathcal A\) if and only if for every \(s\), the restriction \(F|_{S_s}\) belongs to the uniform closure of the restrictions of \(\mathcal A\) to \(S_s\).</p>
 <p>This is the compact-domain form of the localization theorem of João B. Prolla and Samuel Navarro <a href="#ref-prolla-navarro">[5, Definition 3 and Theorem 10]</a>; see also Prolla’s earlier paper <a href="#ref-prolla">[6]</a>. The point of localization is that the approximant can be chosen separately on each fiber. If the multipliers separate points, the fibers are singletons and we only need pointwise approximation. In particular, if the class contains every constant map into a convex target \(C\subset E\), this condition is automatic for targets with values in \(C\).</p>
 <details class="blog-proof">
@@ -90,7 +90,7 @@
  W_1(\nu,\lambda)\le W_p(\nu,\lambda)
  \le D^{1-1/p}W_1(\nu,\lambda)^{1/p}.
 \]
-<p>The upper bound follows by comparing \(d^p\) with \(D^{p-1}d\) in the transport cost (a singleton output space is trivial). So uniform convergence for the ambient norm is equivalent to uniform \(W_p\) convergence here. We have not made \(W_p\) into a norm on signed measures for \(p\gt1\).</p>
+<p>The upper bound follows by comparing \(d^p\) with \(D^{p-1}d\) in the transport cost (a singleton output space is trivial). The inequalities give the same notion of uniform convergence for the ambient norm and for \(W_p\). This comparison of distances on probability laws leaves the norm on signed measures of mass zero unchanged: it is the Kantorovich–Rubinstein norm even when we study \(W_p\) for \(p\gt1\).</p>
 <p id="corollary-1"><strong>Corollary 1 (finite trees of mixtures).</strong> Start with constant Dirac laws as leaves, and at each node use \(M_g\) with \(g\in\mathcal G\) or the constant \(1/2\). The uniform \(W_p\) closure of these finite trees consists exactly of the continuous probability-valued maps that are constant on the joint fibers of \(\mathcal G\).</p>
 <details class="blog-proof">
 <summary>Proof: fair mixing gives convexity and constant laws</summary>
@@ -103,7 +103,7 @@
 <p>Joining two trees under any gate in \(\mathcal G\) produces another tree. By continuity of the mixture operation in the KR norm, the closure is also stable under these gates. On a joint fiber a target constant there is matched by a constant law in the closure. Apply Theorem 1 to the convex closure. Conversely, every tree depends only on the gate values, so it is constant on the fibers, as are its uniform limits. \(\square\)</p>
 </div>
 </details>
-<p>A tree is a law, not a particular sample. Its leaf weights are products of branch probabilities; their sum is one. Conditional on the input, one can also sample the law by following a path with fresh tosses. This connects the proof to the <a href="/blog/2026/12/04/bernstein-polynomials-on-measures/">Bernstein sampling construction</a>, but the scalar observations in this proof need not come from empirical sampling of the whole context.</p>
+<p>For each input, the tree defines a probability law on its leaf values. Its leaf weights are products of branch probabilities; their sum is one. Conditional on the input, one can also sample the law by following a path with fresh tosses. This connects the proof to the <a href="/blog/2026/12/04/bernstein-polynomials-on-measures/">Bernstein sampling construction</a>, but the scalar observations in this proof need not come from empirical sampling of the whole context.</p>
 
 <h2>One mean pooling layer and a law-valued readout</h2>
 <p>Use gates of the form \(g_\psi(\mu)=\int_K\psi\,d\mu\), for continuous \(\psi:K\to[0,1]\). These means separate probability measures: two distinct laws differ on the integral of some continuous function, which we can rescale to lie between zero and one. For \(K\subset\mathbb R^d\), rescaled coordinates distinguish tags when the laws coincide. Corollary 1 gives a finite tree for each tolerance, so it only needs finitely many of the mean and coordinate gates. We can pass all those means to one readout network. Pevný and Kovařík use mean aggregation for real-valued functions of measures <a href="#ref-pevny">[7]</a>; this is also the mean-pooling version of Deep Sets <a href="#ref-deepsets">[8]</a>.</p>
@@ -120,7 +120,7 @@
  \sup_{\mu\in\mathcal P(K),\,x\in K}
  W_p\bigl(\widehat\Gamma(\mu,x),\Gamma(\mu,x)\bigr)\lt\varepsilon.
 \]
-<p>The sites do not depend on the input; the MLP predicts only their weights. The feature dimension \(m\) and the number of sites \(J\) can depend on the target and tolerance. For \(F(\mu)\) with no tag, omit \(x\) from the readout. For an empirical context, \(z\) is the arithmetic mean of the encoded tokens. The same networks work for any number of tokens.</p>
+<p>We fix the sites in advance and let the MLP predict their weights for each input. The feature dimension \(m\) and the number of sites \(J\) can depend on the target and tolerance. For \(F(\mu)\) with no tag, omit \(x\) from the readout. For an empirical context, \(z\) is the arithmetic mean of the encoded tokens. The same networks work for any number of tokens.</p>
 <details class="blog-proof">
 <summary>Proof: from a tree of mixtures to a softmax readout</summary>
 <div class="blog-proof-body">
@@ -133,7 +133,7 @@
  F(\mu)=(1-a(\mu))\delta_{-1}+a(\mu)\delta_1.
 \]
 <p>One pooled feature determines both weights. For \(\mu=\delta_{1/2}\), the output is exactly the two-point law that a deterministic pushforward of \(\mu\) cannot produce. Returning the weighted average of the sites would give just zero. The mixture readout instead retains both atoms; see also probabilistic attention for conditional laws <a href="#ref-kratsios">[10]</a>.</p>
-<p>There is a direct way to choose the features if we do not already have probes in mind. Pick a continuous partition of unity \((\psi_i)\) supported within distance \(h\) of sites \(a_i\in K\). The means \(z_i=\int\psi_i\,d\mu\) give the discretized input \(\sum_i z_i\delta_{a_i}\). It is within \(h\) of \(\mu\) in \(W_p\): at a point \(v\), send a fraction \(\psi_i(v)\) of its mass to site \(a_i\). Uniform continuity controls the error of applying the target map to this discretized input. A second partition of unity on \(Y\) gives continuous weights for quantizing the resulting law. This is the grid construction from our earlier work <a href="#ref-debie">[1, Theorem 1]</a>. The multiplier argument also tells us what happens when we restrict the choice of probes rather than design a grid.</p>
+<p>There is a direct way to choose the features if we do not already have probes in mind. Pick a continuous partition of unity \((\psi_i)\) supported within distance \(h\) of sites \(a_i\in K\). The means \(z_i=\int\psi_i\,d\mu\) give the discretized input \(\sum_i z_i\delta_{a_i}\). It is within \(h\) of \(\mu\) in \(W_p\): at a point \(v\), send a fraction \(\psi_i(v)\) of its mass to site \(a_i\). Uniform continuity controls the error of applying the target map to this discretized input. A second partition of unity on \(Y\) gives continuous weights for quantizing the resulting law. This is the grid construction from our earlier work <a href="#ref-debie">[1, Theorem 1]</a>. When the probes are prescribed, we can use the multiplier theorem to see which targets admit an approximation. The key is to look at the inputs that the probes fail to distinguish.</p>
 <p>The output laws need not actually have compact support if the target is \(W_p\)-continuous into \(\mathcal P_p(\mathbb R^q)\). The image of the compact input domain is then \(W_p\)-compact. Radial projection onto the radius-\(R\) ball costs at most \(\|(|y|-R)_+\|_{L^p(\nu)}\) for each law \(\nu\). This tends to zero uniformly on the image: the bound is 1-Lipschitz in \(W_p\) by coupling and Minkowski’s inequality, and it tends to zero at each point of any finite net. Apply the theorem to the projected target and add the projection error. On an unbounded output space, weak continuity alone would not ensure this tail control.</p>
 
 <h2>Sampling, and the link back to transformers</h2>

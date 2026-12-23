@@ -1,6 +1,6 @@
 ---
 title: The heat equation over quantiles
-subtitle: Follow the mass, rather than the density.
+subtitle: How positions at fixed quantile levels change as a density diffuses.
 description: Quantiles turn one-dimensional Wasserstein geometry into L2 geometry.
   The JKO entropy step then yields a nonlinear quantile formulation of heat, illustrated
   by a three-Gaussian mixture.
@@ -74,7 +74,7 @@ $$
  \quad 0\lt s\lt1.
 $$
 
-The variable $$s$$ labels a *fraction of mass*, not a spatial position. If $$S$$ is uniform on $$(0,1)$$, then $$q_\alpha(S)$$ has law $$\alpha$$. In pushforward notation, $$(q_\alpha)_\#ds=\alpha$$: applying the map $$q_\alpha$$ to uniform mass produces the desired distribution.
+The variable $$s$$ labels a *fraction of mass*. The quantile gives its position in space. If $$S$$ is uniform on $$(0,1)$$, then $$q_\alpha(S)$$ has law $$\alpha$$. In pushforward notation, $$(q_\alpha)_\#ds=\alpha$$: applying the map $$q_\alpha$$ to uniform mass produces the desired distribution.
 
 <span id="proposition-1"></span>
 
@@ -187,7 +187,7 @@ Transporting the mass labels gives $$\rho_t+\partial_x(\rho v)=0$$, hence the de
 
 If $$U$$ is convex, then $$L''(z)=U''(1/z)/z^3\ge0$$: the integrand in quantile coordinates is convex too. For example, $$U(r)=r^m/(m-1)$$, $$m>1$$, gives $$P(r)=r^m$$, the porous-medium equation $$\rho_t=\partial_{xx}(\rho^m)$$, and its mass-coordinate form $$q_t=-\partial_s(q_s^{-m})$$.
 
-> **What is exact, and what is a smooth computation?** The quantile JKO minimization on $$\mathcal C$$ is an exact reformulation. The formulas involving $$q_s$$ above describe its smooth, strictly increasing regime. For arbitrary measures, use the extended energy $$\mathcal E(q_\#ds)$$, rather than assuming that a classical derivative alone captures the whole functional. Atoms, gaps in support, and singular parts require this distinction.
+> **What is exact, and what is a smooth computation?** The quantile JKO minimization on $$\mathcal C$$ is an exact reformulation. The formulas involving $$q_s$$ above describe its smooth, strictly increasing regime. For arbitrary measures we need the extended energy $$\mathcal E(q_\#ds)$$, since a formula involving the classical derivative alone may miss part of the functional. Atoms, gaps in support, and singular parts require this distinction.
 
 ## The heat equation as an entropy gradient flow {#negative-shannon-entropy-gives-heat}
 
@@ -223,7 +223,7 @@ $$
 <summary>Proof: the same variation, at the new time step</summary>
 <div class="blog-proof-body" markdown="1">
 
-Proposition 2 gives the continuous equation and $$\rho_t=\rho_{xx}$$. For the discrete step, the first variation of the quadratic distance is $$(q_{k+1}-q_k)/\tau$$, while that of entropy is $$\partial_s(1/\partial_s q_{k+1})$$. Their sum vanishes. Crucially, the right-hand side is evaluated at the *new* quantile, not the old one. $$\square$$
+Proposition 2 gives the continuous equation and $$\rho_t=\rho_{xx}$$. For the discrete step, the first variation of the quadratic distance is $$(q_{k+1}-q_k)/\tau$$, while that of entropy is $$\partial_s(1/\partial_s q_{k+1})$$. Their sum vanishes. Evaluating the right-hand side at the *new* quantile makes the step implicit. $$\square$$
 
 </div>
 </details>
@@ -234,7 +234,7 @@ $$
  q_t(t,s)=-\frac{\rho_x}{\rho}(t,q(t,s)).
 $$
 
-The quantiles move with the negative *score* of the density. These deterministic paths never cross. They reproduce the same evolving laws as Brownian diffusion, but they are not Brownian sample paths.
+The quantiles move with the negative *score* of the density. These deterministic paths never cross. If we choose the mass fraction uniformly, the position at each fixed time has the same law as in Brownian diffusion. Here a single random choice determines the entire trajectory.
 
 For a positive, full-support density with decaying tails, the natural endpoint behavior on the line is
 
@@ -243,7 +243,7 @@ $$
  \qquad 1/q_s\longrightarrow0.
 $$
 
-This holds for heat at every positive time, in particular for the mixtures below. These are tail conditions, not finite Dirichlet values imposed at $$s=0,1$$.
+This holds for heat at every positive time, in particular for the mixtures below. The conditions describe the tails of the distribution. Prescribing finite Dirichlet values at $$s=0,1$$ would be incompatible with full support on the line.
 
 The quantile equation also gives the usual gradient-flow identity. With sufficient decay,
 
@@ -275,7 +275,7 @@ $$
 $$
 
 <details class="blog-proof">
-<summary>Proof: a global minimizer, not just a Gaussian ansatz</summary>
+<summary>Proof: optimality of the Gaussian among all admissible measures</summary>
 <div class="blog-proof-body" markdown="1">
 
 Let a competing density have mean $$a$$ and standard deviation $$b>0$$. Cauchy–Schwarz applied to any coupling gives
@@ -301,7 +301,7 @@ The strictly convex scalar objective has derivative $$(b-\sigma_k)/\tau-1/b$$. I
 </div>
 </details>
 
-In other words, JKO applies implicit Euler to $$\dot\sigma=1/\sigma$$. The continuous solution has variance $$\sigma_0^2+2t$$, but a single JKO step does *not* simply add $$2\tau$$ to the variance. The two agree in the vanishing-step limit.
+In other words, JKO applies implicit Euler to $$\dot\sigma=1/\sigma$$. The continuous solution has variance $$\sigma_0^2+2t$$. Over one time step its variance grows by $$2\tau$$, whereas the JKO increment depends on the current standard deviation. The two agree in the vanishing-step limit.
 
 ## Numerical experimentation: quantile trajectories {#numerical-experimentation-follow-the-same-mass-over-time}
 
@@ -317,9 +317,9 @@ The initial-separation slider moves the component means from an overlapping mixt
 
 <iframe class="idea-experiment" data-experiment="heat-quantiles" src="{{ '/blog/preparations/assets/heat-quantiles/index.html' | relative_url }}" title="Heat evolution of a three-Gaussian mixture: density, quantile function, and ordered mass trajectories" loading="lazy"></iframe>
 
-*The density is the analytic Gaussian-convolution solution; quantiles are obtained by numerical inversion of its CDF. No JKO time discretization or stochastic particle simulation is used. The finite time grid only draws the trajectories. Increasing $$n$$ changes which quantiles are tracked, not the underlying heat flow; the endpoints $$s=0,1$$, whose quantiles are infinite, are never sampled.*
+*The density is the analytic Gaussian-convolution solution; quantiles are obtained by numerical inversion of its CDF. No JKO time discretization or stochastic particle simulation is used. The finite time grid only draws the trajectories. Increasing $$n$$ selects more quantiles of the same heat flow. We omit the endpoints $$s=0,1$$ because their quantiles are infinite.*
 
-Lagrangian numerical schemes use this representation to discretize the increasing map rather than the density. Mass conservation then follows from the parametrization. Variational convergence results and a broader overview can be found in Matthes–Osberger [[4]](#ref-matthes) and Carrillo–Matthes–Wolfram [[5]](#ref-carrillo); for computational Wasserstein gradient flows more generally, see [[6]](#ref-computational).
+In a Lagrangian scheme we discretize the increasing quantile map and represent the density implicitly. Mass conservation then follows from the parametrization. Variational convergence results and a broader overview can be found in Matthes–Osberger [[4]](#ref-matthes) and Carrillo–Matthes–Wolfram [[5]](#ref-carrillo); for computational Wasserstein gradient flows more generally, see [[6]](#ref-computational).
 
 ## References
 

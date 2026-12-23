@@ -68,7 +68,7 @@ $$
  P=Q\odot Q,\qquad Q\in\mathrm O(n),\qquad Q^\top Q=I,
 $$
 
-<p>where \(\odot\) means entrywise multiplication: \(P_{ij}=Q_{ij}^2\), <em>not</em> matrix multiplication \(Q^2\). Write \(\mathcal O_n\) for the resulting set of matrices. Orthogonality provides the normalization: \(\sum_j Q_{ij}^2=\sum_i Q_{ij}^2=1\). Consequently,</p>
+<p>where \(\odot\) denotes <em>entrywise</em> multiplication: \(P_{ij}=Q_{ij}^2\). The ordinary matrix square \(Q^2\) would take dot products of rows with columns. Write \(\mathcal O_n\) for the resulting set of matrices. Orthogonality provides the normalization: \(\sum_j Q_{ij}^2=\sum_i Q_{ij}^2=1\). Consequently,</p>
 
 $$
  \mathcal O_n\subseteq\mathcal B_n.
@@ -135,7 +135,7 @@ $$
  P=\frac12\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}
 $$
 
-<p>is the average of the two cyclic permutation matrices. But the first two rows of any signed entrywise square root overlap in exactly one nonzero coordinate; their inner product can only be \(\pm1/2\), never zero. Thus \(P\notin\mathcal O_3\). A block diagonal copy of this example proves strict inclusion and nonconvexity for every \(n\ge3\).</p>
+<p>is the average of the two cyclic permutation matrices. For any choice of signs in the entrywise square root, the first two rows overlap in just one nonzero coordinate. Their inner product is therefore \(\pm1/2\), so they cannot be orthogonal. Thus \(P\notin\mathcal O_3\). A block diagonal copy of this example proves strict inclusion and nonconvexity for every \(n\ge3\).</p>
 
 ## The signed square-root characterization
 
@@ -159,7 +159,7 @@ $$
 
 </details>
 
-<p>This is a finite exact test, not an efficient recognition algorithm: searching all signs quickly becomes expensive. Allowing a different sign assignment for each pair of rows is only a necessary test in general; the signs must work together. Polynomial descriptions in higher dimensions become substantially more intricate <a href="#ref-chen">[3]</a>.</p>
+<p>Checking every sign pattern gives an exact, finite test, though the search quickly becomes expensive. Allowing a different sign assignment for each pair of rows is only a necessary test in general; the signs must work together. Polynomial descriptions in higher dimensions become substantially more intricate <a href="#ref-chen">[3]</a>.</p>
 <p>In dimension three the criterion reduces to a condition on three lengths.</p>
 <p id="theorem-3"><strong>Theorem 3 (the three-by-three criterion).</strong> For \(P\in\mathcal B_3\), set \(\ell_j=\sqrt{P_{1j}P_{2j}}\). Then \(P\) is orthostochastic if and only if the three lengths form a <em>degenerate triangle</em>:</p>
 
@@ -189,7 +189,7 @@ $$
 
 </details>
 
-<p>For comparison, complex phases can close any triangle, not just a degenerate one: the three-by-three <em>unistochastic</em> criterion is the ordinary triangle inequality for these lengths <a href="#ref-bengtsson">[2]</a>. The flat matrix \(P_{ij}=1/3\) is unistochastic but not orthostochastic: three signed terms of magnitude \(1/3\) cannot sum to zero.</p>
+<p>With complex phases we can close any triangle, including a nondegenerate one. Thus the three-by-three <em>unistochastic</em> criterion reduces to the usual triangle inequality for these lengths <a href="#ref-bengtsson">[2]</a>. The flat matrix \(P_{ij}=1/3\) passes this test. It fails the orthostochastic criterion because three signed terms of magnitude \(1/3\) cannot sum to zero.</p>
 
 ## Equivalence for uniform discrete optimal transport
 
@@ -228,7 +228,7 @@ $$
 
 </details>
 
-<p>The feasible sets, and in the presence of ties the sets of minimizers, are <em>not</em> identical. When \(C=0\), every bistochastic matrix is optimal, including matrices with no orthogonal lift. The argument relies on a linear objective and two uniform clouds of the same cardinality; it is not a statement about entropically regularized transport or arbitrary masses. Nor does it make nonconvex optimization easier than the classical assignment problem, which already has efficient algorithms such as the Hungarian method <a href="#ref-kuhn">[5]</a>.</p>
+<p>The feasible sets, and in the presence of ties the sets of minimizers, are <em>not</em> identical. When \(C=0\), every bistochastic matrix is optimal, including matrices with no orthogonal lift. The argument uses a linear objective and equal numbers of uniformly weighted points in the two clouds. It does not cover entropic regularization or arbitrary masses. Nor does it make nonconvex optimization easier than the classical assignment problem, which already has efficient algorithms such as the Hungarian method <a href="#ref-kuhn">[5]</a>.</p>
 
 ## Projected descent and an orthogonal gradient flow
 
@@ -286,13 +286,13 @@ $$
  \qquad \Omega=\operatorname{skew}(Q^\top G).
 $$
 
-<p>The Cayley factor is orthogonal because \(\Omega\) is skew-symmetric. An Armijo backtracking test accepts only sufficient energy decrease. Finite steps approximate the continuous flow; they are not its exact solution.</p>
+<p>The Cayley factor is orthogonal because \(\Omega\) is skew-symmetric. An Armijo backtracking test accepts only sufficient energy decrease. The resulting discrete trajectory approximates the continuous flow.</p>
 
 ## Suboptimal local minima for squared Euclidean costs
 
 <p>Equality of global minima does not imply that a gradient flow reaches them. In fact, <em>every signed permutation is stationary</em>: at such a \(Q\), the matrix \(Q^\top G\) is diagonal. Initializing at the identity would therefore prevent any motion, even if its matching has a large cost.</p>
-<p>There are also strict suboptimal local minima, not just unstable stationary points. Here is an explicit planar example.</p>
-<p id="proposition-2"><strong>Proposition 2 (a three-point local minimum).</strong> Let \(x_i\) be the vertices of a unit equilateral triangle and let \(y_i=R_\theta x_i\), where \(R_\theta\) is planar rotation and \(\theta=75^\circ\). For \(C_{ij}=\|x_i-y_j\|^2\), the matrix \(Q=I\) is a strict local minimum of \(E\), but it is not globally optimal.</p>
+<p>Some stationary points are strict suboptimal local minima. Here is an explicit planar example.</p>
+<p id="proposition-2"><strong>Proposition 2 (a three-point local minimum).</strong> Let \(x_i\) be the vertices of a unit equilateral triangle and let \(y_i=R_\theta x_i\), where \(R_\theta\) is planar rotation and \(\theta=75^\circ\). For \(C_{ij}=\|x_i-y_j\|^2\), the matrix \(Q=I\) is a strict local minimum of \(E\). A cyclic assignment has lower cost.</p>
 
 <details class="blog-proof">
 
@@ -320,7 +320,7 @@ $$
 
 <p>Use the time control to follow one orthogonal descent trajectory. The left panel shows blue source points, rust target points, and the current coupling \(\pi_t=Q_t\odot Q_t/n\). Dashed segments show an exact Kantorovich assignment, computed independently by the Hungarian algorithm. On the right, the solid curve is \(E(Q_t)\); the dashed horizontal line is the certified assignment cost.</p>
 <iframe class="idea-experiment" data-experiment="orthostochastic-ot" src="{{ '/blog/preparations/assets/orthostochastic-ot/index.html' | relative_url }}" title="Orthostochastic transport gradient flow: current coupling, exact Kantorovich matching, and transport energy over time" loading="lazy" style="width:100%;height:850px;border:0"></iframe>
-<p class="caption">Change the number of points in <em>each</em> cloud or move the target cloud to restart the solve. Playback starts paused. The local-minimum preset uses Proposition 2 with an initialization close to, but not exactly at, the identity: its persistent gap is real, not a plotting artifact. The regular cloud preset starts from a dense orthogonal matrix. Line opacity represents coupling mass; very small segments may be omitted from drawing, never from the energy or marginal computations. Time selects saved orthogonal iterates, without linearly blending matrices or couplings. The reported orthogonality residual checks numerical feasibility; the cost gap checks optimality. A small residual does not imply a small gap.</p>
+<p class="caption">Change the number of points in <em>each</em> cloud or move the target cloud to restart the solve. Playback starts paused. The local-minimum preset starts from a small nonzero perturbation of the identity. Proposition 2 explains why the cost gap persists. The regular cloud preset starts from a dense orthogonal matrix. Line opacity indicates coupling mass. The plot may hide segments carrying very little mass, while the energy and marginal calculations include every entry. Time selects saved orthogonal iterates, without linearly blending matrices or couplings. The reported orthogonality residual checks numerical feasibility; the cost gap checks optimality. A small residual does not imply a small gap.</p>
 
 ## Bibliography
 

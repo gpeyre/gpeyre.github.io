@@ -139,7 +139,7 @@
         $("eigenvalue-value").textContent = result.eigenvalues.map(x => x.toFixed(3)).join(", ");
         $("support-value").textContent = String(edges.length);
         let status = n + " × " + n + " coupling; p = " + (p === Infinity ? "∞" : p.toFixed(2)) + ". ";
-        if (p < 1) status += "Nonconvex local candidate — not a certified optimum.";
+        if (p < 1) status += "Nonconvex problem: local candidate, global optimality unknown.";
         else if (Number.isFinite(result.gap)) status += "Numerical cost-gap bound γₚ(Sπ) − min γₚ(S) ≤ " + (result.gap < .001 ? result.gap.toExponential(2) : result.gap.toFixed(4)) + (p === Infinity ? " (including smoothing error)." : ".");
         else status += "Numerical candidate; no optimality certificate available.";
         if (Number.isFinite(result.iterations)) status += " " + result.iterations + " solver iterations.";

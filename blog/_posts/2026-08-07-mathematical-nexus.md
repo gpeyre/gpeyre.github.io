@@ -30,7 +30,7 @@ keywords:
 
 The [Mathematical Nexus](https://www.gpeyre.com/mathematical-nexus/) brings together **800 animated vignettes and 140 accompanying Python notebooks**, encompassing most of the mathematical content I have shared on social media.
 
-I wanted to give these posts a permanent home, with their explanations and code together rather than scattered across social media.
+I wanted a permanent home for the posts I had scattered across social media, somewhere I could keep each explanation with its code.
 
 <!--more-->
 

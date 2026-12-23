@@ -79,7 +79,7 @@ A\#B=A^{1/2}\big(A^{-1/2}BA^{-1/2}\big)^{1/2}A^{1/2}.
 $$
 
 <p>It first turns \(A\) into the identity, takes a square root in these relative coordinates, then transforms back. For commuting matrices it equals \((AB)^{1/2}\); for general matrices \(AB\) is not even symmetric, so taking an entrywise or naive product square root misses the point.</p>
-<p>Pusz and Woronowicz introduced this operator geometric mean in 1975 <a href="#ref-pusz">[6]</a>. Fumio Kubo and Tsuyoshi Ando subsequently placed it within an axiomatic theory of operator means, based on positivity, monotonicity, compatibility with congruences, and continuity from above <a href="#ref-kubo">[7]</a>. Their theory applies to operators as well as finite matrices; the geometric mean is one distinguished example, not the only Kubo–Ando mean.</p>
+<p>Pusz and Woronowicz introduced this operator geometric mean in 1975 <a href="#ref-pusz">[6]</a>. Fumio Kubo and Tsuyoshi Ando subsequently placed it within an axiomatic theory of operator means, based on positivity, monotonicity, compatibility with congruences, and continuity from above <a href="#ref-kubo">[7]</a>. Their theory covers operators as well as finite matrices and includes a whole family of means, among them the geometric mean.</p>
 <figure class="portrait-single"><img src="{{ '/blog/imgs/ando-mfo.jpg' | relative_url }}" alt="Tsuyoshi Ando, photographed by Konrad Jacobs in Erlangen in 1976" width="282" height="400" loading="lazy"><figcaption>Tsuyoshi Ando, Erlangen, 1976. Konrad Jacobs, Archives of the Mathematisches Forschungsinstitut Oberwolfach; <a href="https://opc.mfo.de/detail?photo_id=73">photo 73</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 Germany</a>. The archive’s watermarked image is reproduced unmodified. An official biography and portrait of Fumio Kubo are available in the <a href="https://www3.u-toyama.ac.jp/alumni4/bulletin/50th_Anniversary_Bulletin_Hyojun_16.pdf">University of Toyama’s anniversary bulletin</a>, printed p. 29.</figcaption></figure>
 
 <p id="proposition-1"><strong>Proposition 1 (a square-root equation).</strong> The midpoint \(A\#B\) is the unique positive definite solution \(X\) of</p>
@@ -99,7 +99,7 @@ $$
 
 </details>
 
-<p>To interpolate rather than just take a midpoint, replace the relative square root by a power:</p>
+<p>Replacing the relative square root by a variable power extends this midpoint to an interpolation:</p>
 
 $$
 A\#_tB=A^{1/2}C^tA^{1/2},\qquad 0\le t\le1,
@@ -174,7 +174,7 @@ $$
 A!_tB\preceq A\#_tB\preceq A\nabla_tB.
 $$
 
-<p>For \(0&lt;t&lt;1\), equality of either pair of matrices holds exactly when \(A=B\). Thus Kubo–Ando geometry retains the scalar harmonic–geometric–arithmetic ordering in every direction. This statement is about \(\#_t\), not a claimed order sandwich for \(E_t\).</p>
+<p>For \(0&lt;t&lt;1\), equality of either pair of matrices holds exactly when \(A=B\). Thus Kubo–Ando geometry retains the scalar harmonic–geometric–arithmetic ordering in every direction. The bounds here apply to \(\#_t\). The theorem makes no corresponding assertion for \(E_t\).</p>
 
 <details class="blog-proof">
 
@@ -246,7 +246,7 @@ $$
 
 ### Relation to log-Euclidean geometry {#a-genuine-bridge-to-log-euclidean-geometry}
 
-<p>There is nevertheless a simple limiting connection—not by averaging time, but by shrinking matrix powers toward the identity.</p>
+<p>At a fixed time, take the same small power of both matrices, interpolate with the geometric mean, and undo the power. The result tends to the log-Euclidean interpolation as the exponent tends to zero.</p>
 <p id="proposition-2"><strong>Proposition 2 (small-power limit).</strong> For fixed positive definite \(A,B\) and \(t\in[0,1]\),</p>
 
 $$
@@ -277,8 +277,8 @@ $$
 ## Axiomatic characterizations {#which-axioms-select-the-mean}
 
 <p>The formulas above are natural, but do their properties <em>force</em> them? There are two distinct questions: what counts as a matrix mean, and which additional principles distinguish one mean from another?</p>
-<p>For this discussion, a <em>matrix mean</em> is a map \(M:\mathbb P_d\times\mathbb P_d\to\mathbb P_d\), where \(\mathbb P_d=\mathbb S_{++}^d\), which is normalized by \(M(A,A)=A\) and jointly monotone in the Löwner order. If \(A\preceq B\), these conditions imply \(A\preceq M(A,B)\preceq B\). They do not impose symmetry, which would exclude weighted means. This is a convenient working definition, not the full Kubo–Ando axiomatization: that theory additionally uses a transformer inequality and continuity from above on positive semidefinite operators <a href="#ref-kubo">[7]</a>, <a href="#ref-connections">[10]</a>.</p>
-<p>In particular, <em>Kubo–Ando mean</em> names a whole class, not just the geometric mean. Arithmetic, harmonic, geometric, and logarithmic means all satisfy congruence equivariance. Coordinate invariance alone cannot choose between them.</p>
+<p>For this discussion, a <em>matrix mean</em> is a map \(M:\mathbb P_d\times\mathbb P_d\to\mathbb P_d\), where \(\mathbb P_d=\mathbb S_{++}^d\), which is normalized by \(M(A,A)=A\) and jointly monotone in the Löwner order. If \(A\preceq B\), these conditions imply \(A\preceq M(A,B)\preceq B\). They do not impose symmetry, which would exclude weighted means. The full Kubo–Ando theory goes beyond this working definition. It also requires a transformer inequality and continuity from above on positive semidefinite operators <a href="#ref-kubo">[7]</a>, <a href="#ref-connections">[10]</a>.</p>
+<p>The geometric mean is one example of a <em>Kubo–Ando mean</em>. Arithmetic, harmonic, geometric, and logarithmic means all satisfy congruence equivariance. Coordinate invariance alone cannot choose between them.</p>
 
 ### Characterization of the geometric midpoint {#the-geometric-midpoint-three-invariances-suffice}
 
@@ -323,7 +323,7 @@ $$
 
 </details>
 
-<p>Full congruence equivariance matters: the log-Euclidean midpoint has symmetry and inverse compatibility, but not equivariance under every invertible change of coordinates. Conversely, the arithmetic midpoint is symmetric and congruence-equivariant, but fails inverse compatibility. Another standard characterization uses congruence equivariance together with agreement with the scalar geometric mean on diagonal matrices <a href="#ref-bini-iannazzo">[11]</a>.</p>
+<p>The log-Euclidean midpoint is symmetric and compatible with inversion. Equivariance can fail for some invertible changes of coordinates. Conversely, the arithmetic midpoint is symmetric and congruence-equivariant, but fails inverse compatibility. Another standard characterization uses congruence equivariance together with agreement with the scalar geometric mean on diagonal matrices <a href="#ref-bini-iannazzo">[11]</a>.</p>
 
 ### Midpoint consistency and geometric interpolation {#the-interpolation-make-midpoints-consistent}
 
@@ -446,14 +446,14 @@ $$
 
 </details>
 
-<p>Notice the roles: \(A^{-1}\#B\) is a <em>map</em>, whereas \(A\#B\) is an averaged covariance. The Bures covariance path \(((1-t)I+tT)A((1-t)I+tT)\) is yet another interpolation. Even for scalar variances \(a,b\), it is \(((1-t)\sqrt a+t\sqrt b)^2\), not \(a^{1-t}b^t\).</p>
+<p>Notice the roles: \(A^{-1}\#B\) is a <em>map</em>, whereas \(A\#B\) is an averaged covariance. The Bures covariance path \(((1-t)I+tT)A((1-t)I+tT)\) is yet another interpolation. For scalar variances \(a,b\), the Bures path interpolates standard deviations linearly and then squares the result, giving \(((1-t)\sqrt a+t\sqrt b)^2\). Geometric interpolation gives \(a^{1-t}b^t\).</p>
 
 ## Numerical experimentation
 
 <p>Compare log-Euclidean and Kubo–Ando interpolation between two covariance ellipses. Both panels share endpoints, time, axes, and scale; blue to red is linear in \(t\). The rotation slider turns the red covariance relative to the fixed blue axes. The anisotropy slider changes their common major-to-minor radius ratio while preserving each endpoint’s area; ratio one gives circles. Relative overall size is set by the preset, and the time slider remains independent. With common axes, the two geometric paths agree—but the logarithmic mean remains a different object.</p>
 <p>Enable the teal logarithmic-mean overlay to see \(\mathcal L(A,B)\), the <em>fixed time-average</em> of the Kubo–Ando path. The scalar preset uses \(A=I,B=4I\): at \(t=1/2\), both geometric paths give \(2I\), while the overlay is \((3/\log4)I\). Covariance eigenvalues are squared radii, so the ellipse radii are their square roots.</p>
 <iframe class="idea-experiment" data-experiment="positive-matrix-means" src="{{ '/blog/preparations/assets/positive-matrix-means/index.html' | relative_url }}" title="Compare log-Euclidean and Kubo–Ando covariance interpolations, with a fixed logarithmic-mean overlay" loading="lazy" style="height:1250px"></iframe>
-<p class="caption">The figures evaluate the spectral formulas, not fitted approximations. Every control keeps both endpoints strictly positive definite. The two moving matrices have the same determinant \((\det A)^{1-t}(\det B)^t\); the logarithmic time-average generally does not. Equal determinant fixes ellipse area, not orientation or anisotropy.</p>
+<p class="caption">The plots use the spectral formulas directly. Every control keeps both endpoints strictly positive definite. The two moving matrices share the determinant \((\det A)^{1-t}(\det B)^t\). The determinant of the logarithmic time-average generally differs. The moving ellipses therefore have equal areas, even when their orientations and aspect ratios differ.</p>
 
 ## Bibliography
 

@@ -274,7 +274,7 @@ $$
   \bigl(x,s_{i-1}+a_i\sigma(\langle w_i,x\rangle+b_i)\bigr).
 $$
 
-After $$n$$ residual blocks, $$s_n=f_n(x)$$. Instead of $$n$$ parallel nonlinear units, each block needs only one; the carried state consists of the $$d$$ input coordinates and one scalar accumulator. Thus the state width is $$d+1$$, independent of the desired accuracy, while the number of blocks grows with $$n$$. Keeping the input is essential: the next feature depends on $$x$$, not just on the previous partial sum.
+After $$n$$ residual blocks, $$s_n=f_n(x)$$. We evaluate the $$n$$ nonlinear units in sequence, one per block. Each block passes on the $$d$$ input coordinates and one scalar accumulator. Thus the state width is $$d+1$$, independent of the desired accuracy, while the number of blocks grows with $$n$$. To evaluate the next feature we need $$x$$ as well: the partial sum alone generally loses information about the input.
 
 ### Sequential accumulation in a convolutional network {#then-the-same-construction-with-convolution}
 
@@ -294,7 +294,7 @@ B_i(x,s)=
   \bigl(x,\ s+\sigma(u_i*x+b_i\mathbf1)*v_i\bigr).
 $$
 
-Each residual branch computes one nonlinear feature, convolves it with $$v_i$$, and adds the result to the second channel. The correction to the first channel is zero. There is no activation after the addition, so signed values survive. Filters and biases may differ between blocks: this is a fixed-width construction, not a claim about sharing the same parameters across depth.
+Each residual branch computes one nonlinear feature, convolves it with $$v_i$$, and adds the result to the second channel. The correction to the first channel is zero. There is no activation after the addition, so signed values survive. The width stays fixed across the blocks, each of which can have its own filters and biases.
 
 <span id="proposition-3"></span>
 
@@ -325,7 +325,7 @@ For $$k=n$$, this is exactly $$F_n(x)$$. Choose the shallow approximant supplied
 
 ### Implementation without skip connections {#removing-the-skip-connections}
 
-For ReLU, skip connections are convenient but not essential. A standard feedforward ConvNet with at most five hidden channels can perform the same computation by storing a signed quantity as the difference of its positive and negative parts: both parts pass through ReLU unchanged.
+With ReLU we can dispense with the skip connections. A standard feedforward ConvNet with at most five hidden channels can perform the same computation by storing a signed quantity as the difference of its positive and negative parts: both parts pass through ReLU unchanged.
 
 <details class="blog-proof">
 
@@ -373,11 +373,11 @@ The counts for these explicit realizations are:
 </table>
 </div>
 
-The final linear readout is not counted as a hidden layer. These are sufficient widths, not optimal-width claims. The channel bounds for the two deep constructions are independent of the approximation tolerance and of $$d$$; each channel still contains $$d$$ spatial values. The conversion retains full-support filters and does not reduce the order of the parameter count. It exchanges parallel computation for sequential computation, without asserting that training the resulting deep network will be easier.
+The final linear readout is not counted as a hidden layer. The table gives upper bounds on the widths needed for these constructions. Smaller widths may suffice. The channel bounds for the two deep constructions are independent of the approximation tolerance and of $$d$$; each channel still contains $$d$$ spatial values. The conversion retains full-support filters and does not reduce the order of the parameter count. It exchanges parallel computation for sequential computation, without asserting that training the resulting deep network will be easier.
 
 ## Local filters and receptive fields {#what-about-small-filters}
 
-Our short proofs allow filters with full circular support. Width counts channels, not spatial positions or filter coefficients. With small filters and fixed depth, the receptive field may exclude part of the input; such a network cannot approximate every equivariant map. For instance, changing a coordinate outside that receptive field leaves its output at the origin unchanged, whereas the target $$F(x)_j=\sum_k x_k$$ changes.
+Our short proofs allow filters with full circular support. Width is the number of channels, regardless of how many spatial positions or filter coefficients we use. With small filters and fixed depth, the receptive field may exclude part of the input; such a network cannot approximate every equivariant map. For instance, changing a coordinate outside that receptive field leaves its output at the origin unchanged, whereas the target $$F(x)_j=\sum_k x_k$$ changes.
 
 Growing depth can overcome this locality constraint. Li, Lin, and Shen prove universality for deep fully convolutional ReLU networks with small kernels and constant channel width, including residual architectures and nonresidual variants <a href="#ref-li">[8]</a>. In their architecture, one intermediate feature channel per residual block suffices, and two suffice without residual connections, with kernel size at least two. Their approximation statements use $$L^p$$ norms, $$1\le p<\infty$$, with respect to Lebesgue measure on compact sets. They should not be read as uniform-norm versions of the same minimal-width claims.
 

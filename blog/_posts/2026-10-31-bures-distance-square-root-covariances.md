@@ -48,7 +48,7 @@ If $$S\succeq0$$ and $$S^2=A$$, then $$SA=AS$$, so $$S$$ preserves every eigensp
 
 </details>
 
-In particular, if $$Z\sim\mathcal N(0,I)$$, then $$A^{1/2}Z\sim\mu_A$$. The covariance records <em>squared</em> lengths; its square root acts on lengths themselves. This is why square roots, not raw covariances, are the natural objects below.
+In particular, if $$Z\sim\mathcal N(0,I)$$, then $$A^{1/2}Z\sim\mu_A$$. The covariance records <em>squared</em> lengths; its square root acts on lengths themselves. We will therefore compare covariances through their square roots.
 
 ## Bures distance and optimal alignment {#bures-geometry-choose-the-best-alignment}
 
@@ -153,7 +153,7 @@ $$
  =\|m_r-m_g\|^2+d_{\mathrm B}(C_r,C_g)^2.
 $$
 
-Bures geometry supplies exactly the covariance term. Despite its name, the conventional score is a <em>squared</em> Wasserstein distance. It is exact optimal transport between the fitted feature Gaussians—not between the original image distributions. A lower score means closer first two feature moments; matching those moments alone does not imply matching the entire feature distribution.
+Bures geometry supplies exactly the covariance term. Despite its name, the conventional score is a <em>squared</em> Wasserstein distance. We first replace the original image distributions by Gaussian fits in feature space, then solve the transport problem between those Gaussians exactly. A lower score means closer first two feature moments; matching those moments alone does not imply matching the entire feature distribution.
 
 ### Bures distance for density matrices {#a-quantum-connection}
 
@@ -167,7 +167,7 @@ F_{\mathrm{root}}(\rho,\sigma)
  \qquad d_{\mathrm B}(\rho,\sigma)^2=2(1-F_{\mathrm{root}}).
 $$
 
-Some conventions call $$F_{\mathrm{root}}^2$$ the fidelity. For commuting diagonal states, Bures reduces to the square-root distance between probability vectors, closely related to Hellinger distance. Our interpolations below live on the <em>whole covariance cone</em>; they are not constrained to remain trace-one quantum states.
+Some conventions call $$F_{\mathrm{root}}^2$$ the fidelity. For commuting diagonal states, Bures reduces to the square-root distance between probability vectors, closely related to Hellinger distance. In the interpolations below we allow the trace to vary, working on the <em>whole covariance cone</em>.
 
 ## Linear optimal transport with an isotropic reference {#fix-the-alignment-linear-optimal-transport}
 
@@ -177,7 +177,7 @@ $$
 d_{\mathrm{root}}(A,B)=\|A^{1/2}-B^{1/2}\|_{\mathrm F}.
 $$
 
-<p>The distinction is already visible in one dimension: comparing variances \(a,b\), transport costs \(|\sqrt a-\sqrt b|\), not \(|a-b|\). Scaling both covariance matrices by \(c\) scales the first distance by \(\sqrt c\), and the raw Frobenius distance by \(c\).</p>
+<p>In one dimension, for variances \(a,b\), transport measures the difference \(|\sqrt a-\sqrt b|\) between standard deviations. Comparing the variances directly gives \(|a-b|\). Scaling both covariance matrices by \(c\) scales the first distance by \(\sqrt c\), and the raw Frobenius distance by \(c\).</p>
 
 <span id="proposition-1"></span>
 
@@ -313,7 +313,7 @@ $$
  W_2^2((\nabla\varphi_0)_\#\rho,(\nabla\varphi_1)_\#\rho).
 $$
 
-The pushforward $$T_\#\rho$$ is the law of $$T(X)$$ for $$X\sim\rho$$. This controls <em>Brenier potentials</em>, not an unrestricted $$L^2$$ distance between their gradients.
+The pushforward $$T_\#\rho$$ is the law of $$T(X)$$ for $$X\sim\rho$$. The estimate controls <em>Brenier potentials</em>. An unrestricted $$L^2$$ estimate for the difference of their gradients would require a separate argument.
 
 For the standard Gaussian, $$\kappa=1$$. Take $$\varphi_A(z)=z^\top Pz/2$$, so $$(\nabla\varphi_A)_\#\gamma=\mu_A$$. Gaussian fourth moments yield
 
@@ -399,11 +399,11 @@ When $$A,B$$ commute the two paths coincide. Neither is, in general, the arithme
 
 <iframe class="idea-experiment" data-experiment="bures-covariances" src="{{ '/blog/preparations/assets/bures-covariances/index.html' | relative_url }}" title="Square-root and Bures covariance interpolations" loading="lazy" style="width:100%;height:1200px;border:0" allowfullscreen></iframe>
 
-Start with <em>Commuting axes</em>: the paths and distances agree. Switch to <em>Rotated axes</em>, then vary orientation and anisotropy to see the two midpoints separate. <em>Nearly rank one</em> emphasizes thin clouds. The displayed ratio is $$d_{\mathrm{root}}/d_{\mathrm B}$$, so it lies between $$1$$ and $$\sqrt2$$; when both covariances coincide, the ratio is undefined rather than a numerical failure.
+Start with <em>Commuting axes</em>: the paths and distances agree. Switch to <em>Rotated axes</em>, then vary orientation and anisotropy to see the two midpoints separate. <em>Nearly rank one</em> emphasizes thin clouds. For distinct covariances the ratio $$d_{\mathrm{root}}/d_{\mathrm B}$$ lies between $$1$$ and $$\sqrt2$$. When the covariances coincide, both distances vanish and the ratio is undefined.
 
 The two shape sliders separate <em>relative rotation</em> from <em>anisotropy</em>. Rotation turns the red covariance relative to the fixed blue axes. Anisotropy changes the common major-to-minor radius ratio of both endpoint ellipses, keeping their areas fixed; at ratio one both are circles. The relative overall size is fixed. The time slider independently selects a point on each interpolation path.
 
-The controls keep both endpoints positive definite, though the theorems include singular matrices. The experiment evaluates the closed matrix formulas, not a discretized transport solver. Axis ratio means the ratio of ellipse radii, hence the square root of the covariance eigenvalue ratio.
+The controls keep both endpoints positive definite, though the theorems include singular matrices. We evaluate the closed matrix formulas directly, without discretizing the transport problem. Axis ratio means the ratio of ellipse radii, hence the square root of the covariance eigenvalue ratio.
 
 ## References
 

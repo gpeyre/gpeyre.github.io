@@ -73,7 +73,7 @@ $$
 
 Thus we retain the first two moments and replace everything else by a Gaussian law. Singular covariances are allowed, so this is defined on all of $$\mathcal P_2$$. The nondegenerate Gaussians form the Gaussian manifold; including the degenerate ones gives its closure.
 
-This is a projection in the sense that $$\mathsf G(\mathsf G\alpha)=\mathsf G\alpha$$. It is a *moment-matching* projection, not a claim that this Gaussian is the nearest one to $$\alpha$$ in Wasserstein distance.
+This is a projection in the sense that $$\mathsf G(\mathsf G\alpha)=\mathsf G\alpha$$. We choose the Gaussian by *moment matching*. Whether it is closest to $$\alpha$$ in Wasserstein distance is a separate question.
 
 ## Gelbrich's contraction theorem
 
@@ -89,7 +89,7 @@ W_2(\mathsf G\alpha,\mathsf G\beta)
 }
 $$
 
-“Contraction” here means **1-Lipschitz**, or nonexpansive, not a strict decrease. In particular, if $$\gamma$$ is already Gaussian,
+Here “contraction” means **1-Lipschitz** (nonexpansive), so equality is allowed. In particular, if $$\gamma$$ is already Gaussian,
 
 $$
 W_2(\mathsf G\alpha,\gamma)\leq W_2(\alpha,\gamma).
@@ -184,7 +184,7 @@ Starting from a Gaussian, we can consequently choose a Gaussian at every JKO ste
 
 These existence, convergence, and uniqueness assumptions matter for the continuous-time conclusion; the energy inequality alone is not a well-posedness theorem for an arbitrary $$f$$. They hold for the entropy and quadratic-confinement examples below.
 
-The point is that the minimization takes place over **all** probability measures. Gaussianity is an exact invariance property, not an approximation obtained by restricting the optimization to Gaussians.
+The point is that the minimization takes place over **all** probability measures. Whenever a JKO minimizer exists for Gaussian input, a Gaussian attains the same minimum over this full class.
 
 ## Relative entropy to a Gaussian satisfies the criterion
 
@@ -277,7 +277,7 @@ $$
 }
 $$
 
-This is the **Ornstein–Uhlenbeck equation**: heat diffusion plus a linear restoring drift. It is not the pure heat equation. Hugo's criterion proves that its solutions starting from a Gaussian remain Gaussian.
+Adding a linear restoring drift to the heat equation gives the **Ornstein–Uhlenbeck equation**. Hugo's criterion proves that its solutions starting from a Gaussian remain Gaussian.
 
 Their parameters satisfy the finite-dimensional equations
 
@@ -335,7 +335,7 @@ $$
 =\int\rho\log\rho\,\mathrm dx,
 $$
 
-extended by $$+\infty$$ to measures without a density. This is entropy relative to Lebesgue measure, not relative entropy to a fixed Gaussian probability measure.
+extended by $$+\infty$$ to measures without a density. Here the reference measure is Lebesgue measure. Choosing a fixed Gaussian as reference would add a quadratic confinement term and a constant.
 
 <span id="proposition-2"></span>
 **Proposition 2 (entropy and Gaussian projection).** For finite entropy, the same moment-matching argument gives
@@ -409,4 +409,4 @@ A linear change of variables gives the same statement for any positive definite 
 
 Characteristic functions would prove Gaussian convolution closure directly in a few lines. Here we took a longer route through a contraction theorem, a variational time discretization, an entropy identity, and a PDE.
 
-It is admittedly an excessive proof of this elementary fact. I like it because the same preservation principle applies to other energies and flows, not just Gaussian convolution.
+It is admittedly an excessive proof of this elementary fact. What I like about this proof is that the same argument works for other energies and flows.

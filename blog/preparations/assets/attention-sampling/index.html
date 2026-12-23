@@ -44,7 +44,7 @@
         <div class="norms" id="norms">
           <p class="draw-0"><span>Draw 1</span><output>—</output></p><p class="draw-1"><span>Draw 2</span><output>—</output></p><p class="draw-2"><span>Draw 3</span><output>—</output></p><p class="draw-3"><span>Draw 4</span><output>—</output></p><p class="draw-4"><span>Draw 5</span><output>—</output></p>
         </div>
-        <p class="caveat">Finite-window quadrature: [∫<sub>−8</sub><sup>8</sup> |T<sub>n</sub>(x) − τx|² φ(x) dx]<sup>1/2</sup>, using composite Simpson quadrature with 256 intervals. These are five realized errors, <em>not</em> an expectation over token samples or a confidence bound.</p>
+        <p class="caveat">Finite-window quadrature: [∫<sub>−8</sub><sup>8</sup> |T<sub>n</sub>(x) − τx|² φ(x) dx]<sup>1/2</sup>, using composite Simpson quadrature with 256 intervals. Each of the five errors comes from one draw of the tokens. The plot gives neither the mean over draws nor a confidence bound.</p>
       </section>
     </div>
     <p id="status" class="status" role="status" aria-live="polite">Computing five independent draws…</p>

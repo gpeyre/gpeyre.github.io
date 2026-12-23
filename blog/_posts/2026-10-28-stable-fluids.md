@@ -118,7 +118,7 @@ so the unique minimum occurs at $$z=\mathsf Pw$$. $$\square$$
 
 </details>
 
-This is the Helmholtz–Hodge decomposition, or Leray projection. Harlow and Welch’s MAC method (1965) already used staggered velocities and a pressure Poisson equation to enforce incompressibility <a href="#ref-harlow-welch">[6]</a>. Chorin and Temam developed the projection/fractional-step approach <a href="#ref-chorin">[2]</a>, <a href="#ref-temam">[3]</a>; Chorin’s 1968 paper also uses implicit alternating-direction schemes, not merely explicit Euler. Stam explicitly follows Chorin and Marsden’s book for the decomposition <a href="#ref-chorin-marsden">[7]</a>.
+This is the Helmholtz–Hodge decomposition, or Leray projection. Harlow and Welch’s MAC method (1965) already used staggered velocities and a pressure Poisson equation to enforce incompressibility <a href="#ref-harlow-welch">[6]</a>. Chorin and Temam developed the projection and fractional-step methods <a href="#ref-chorin">[2]</a>, <a href="#ref-temam">[3]</a>. Chorin’s 1968 paper treats implicit alternating-direction schemes alongside explicit Euler. Stam explicitly follows Chorin and Marsden’s book for the decomposition <a href="#ref-chorin-marsden">[7]</a>.
 
 ## Operator splitting for one time step {#one-time-step-four-operations}
 
@@ -137,7 +137,7 @@ Here $$\mathcal I$$ is periodic bilinear interpolation of the grid values. The p
 
 *Why trace backwards?* To fill a grid point at the next time, ask where the arriving fluid came from. The first-order answer is $$x-hw_1(x)$$. Interpolate the old field there. Forward tracing would leave the grid and create a separate problem of depositing particles back onto it.
 
-Dye is advected by the resulting projected velocity, with the same backward-tracing operation, then optionally diffused. A mouse drag supplies a localized velocity impulse and a positive dye source. This is an externally forced simulation, not an unforced energy-decay experiment.
+Dye is advected by the resulting projected velocity, with the same backward-tracing operation, then optionally diffused. A mouse drag supplies a localized velocity impulse and a positive dye source. This external forcing affects the energy balance, so the simulation cannot directly test energy decay in an unforced flow.
 
 ## Characteristic and semi-Lagrangian antecedents {#earlier-characteristic-methods}
 
@@ -145,7 +145,7 @@ Backward tracing also has a substantial pre-1999 history. Robert (1982) combined
 
 An especially close antecedent is Pironneau’s transport–diffusion algorithm (1982) <a href="#ref-pironneau">[10, §3]</a>. It transports the **evolving velocity itself** along backward characteristics, then performs an implicit incompressible Stokes solve. On our periodic domain with constant viscosity, that latter solve is equivalent, before spatial discretization, to implicit diffusion followed by pressure projection: the two operators commute. The distinction is in the realization—Pironneau’s variational finite-element formulation versus Stam’s grid interpolation and separate diffusion/projection steps. Pironneau proves an unconditional energy estimate for his analyzed schemes; it should not be transferred uncritically to the interpolated scheme below.
 
-Graphics had its own predecessors: Kass and Miller (1990) used an implicit solver for a shallow-water approximation <a href="#ref-kass-miller">[11]</a>, while Foster and Metaxas (1997) supplied Stam’s explicit three-dimensional gas-simulation baseline <a href="#ref-foster-metaxas">[12]</a>. Stam’s contribution is the simple, robust combination that makes volumetric fluid animation interactive, accepting numerical dissipation. He cites these graphics works and Harlow–Welch; Robert, Pironneau, and Staniforth–Côté are historical comparisons here, not sources cited in his paper.
+Graphics had its own predecessors: Kass and Miller (1990) used an implicit solver for a shallow-water approximation <a href="#ref-kass-miller">[11]</a>, while Foster and Metaxas (1997) supplied Stam’s explicit three-dimensional gas-simulation baseline <a href="#ref-foster-metaxas">[12]</a>. Stam’s contribution is the simple, robust combination that makes volumetric fluid animation interactive, accepting numerical dissipation. Stam cites these graphics papers and Harlow–Welch. The comparisons with Robert, Pironneau, and Staniforth–Côté are my own additions to the historical account.
 
 ## Fourier representation of the projection {#fourier-projection-one-small-matrix-per-wave}
 
@@ -187,7 +187,7 @@ In practice, transform the two velocity components, apply these multipliers, and
 
 <aside class="note" markdown="1">
 
-**Why an odd grid?** Spectral differentiation must preserve conjugate symmetry so that real fields stay real. On an even grid, the Nyquist modes need a special consistent convention. An odd grid avoids that issue: every nonzero wave number has a distinct opposite. The divergence diagnostic below uses exactly the same Fourier derivative as the projection—not an incompatible finite-difference derivative.
+**Why an odd grid?** Spectral differentiation must preserve conjugate symmetry so that real fields stay real. On an even grid, the Nyquist modes need a special consistent convention. An odd grid avoids that issue: every nonzero wave number has a distinct opposite. We measure divergence with the same Fourier derivative used in the projection. A finite difference would test the projected field against a different operator.
 
 </aside>
 
@@ -223,7 +223,7 @@ The maximum-principle argument is elementary: at a negative minimum of a hypothe
 
 ## Numerical experimentation
 
-Paint and stir, adjust the brush radius and stirring strength, compare viscosity levels, and increase the time step. Zero stirring strength paints without pushing. Every stroke is a discrete impulse, and its actual grid-integrated dye increment is recorded: the reference mass is the initial mass plus all these increments. The signed difference from that reference exposes the advection error. Turn projection off to see what is lost, then turn it back on and take one step: the spectral divergence falls back to roundoff. This is an educational low-resolution periodic solver, not a turbulence benchmark.
+Paint and stir, adjust the brush radius and stirring strength, compare viscosity levels, and increase the time step. Zero stirring strength paints without pushing. Every stroke is a discrete impulse, and its actual grid-integrated dye increment is recorded: the reference mass is the initial mass plus all these increments. The signed difference from that reference exposes the advection error. Turn projection off to see what is lost, then turn it back on and take one step: the spectral divergence falls back to roundoff. Here we use a coarse periodic grid to illustrate the method. The example is too simple to serve as a turbulence benchmark.
 
 <iframe class="idea-experiment" data-experiment="fluids" src="{{ '/blog/preparations/assets/new-dynamics/index.html' | relative_url }}?topic=fluids" title="Interactive periodic Stable Fluids with dye injection, viscosity, and pressure projection" loading="lazy" style="height:1100px"></iframe>
 

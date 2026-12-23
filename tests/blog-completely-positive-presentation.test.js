@@ -29,7 +29,7 @@ assert.match(html,/data-experiment="kernel-sketches"/);
 const experiment=html.match(/<iframe\b[^>]*\bsrc="([^"]+)"/)[1];
 assert.equal(localAsset(experiment,article).file,path.join(root,"blog/preparations/assets/kernel-sketches/index.html"));
 assert.match(html,/same number.*scalar features/);
-assert.match(html,/saturation is reported/);
+assert.match(html,/reports color saturation and keeps the full numerical values/);
 assert.match(html,/need not improve either realization monotonically/);
 const heads=[...html.matchAll(/<h2(?: [^>]+)?>(.*?)<\/h2>/g)].map(m=>m[1]);assert.equal(heads.at(-3),"Completely positive kernels");assert.equal(heads.at(-2),"Numerical experiment: positive and Fourier sketches");assert.equal(heads.at(-1),"Bibliography");
 const picture=fs.readFileSync(path.join(root,"blog/preparations/assets/cp-matrices/five-cycle.svg"),"utf8");assert.match(picture,/aria-labelledby="title desc"/);assert.equal((picture.match(/<circle /g)||[]).length,5);assert.match(picture,/10t/);

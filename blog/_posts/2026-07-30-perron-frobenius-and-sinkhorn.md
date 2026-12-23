@@ -38,7 +38,7 @@ figure: sinkhorn
 
 A positive Markov matrix repeatedly mixes probability vectors until they approach a single stationary distribution. Sinkhorn’s algorithm behaves similarly: repeated application of a nonlinear map brings positive scaling vectors toward a distinguished ray.
 
-We can compare the two iterations on the simplex of probability vectors with three entries—a triangle. Linear mixing keeps the triangle's sides straight; Sinkhorn generally curves them. Its contraction is measured in a projective metric rather than the usual Euclidean distance.
+We can compare the two iterations on the simplex of probability vectors with three entries—a triangle. Linear mixing keeps the triangle's sides straight; Sinkhorn generally curves them. We measure Sinkhorn’s contraction in a projective metric on the rays through the simplex.
 
 <!--more-->
 
@@ -94,7 +94,7 @@ The factors are only defined up to $$u\mapsto c^{-1}u$$, $$v\mapsto cv$$. To dra
 
 {% include blog-figure.html kind="sinkhorn" %}
 
-The lower panel displays **scaling vectors**, not transport plans or transported probability distributions. At each step, the displayed marginal residual is computed from the corresponding matrix $$\Gamma$$; it measures how far the current scaling is from satisfying both constraints.
+Each point in the lower panel represents a normalized **scaling vector**. At each step, the displayed marginal residual is computed from the corresponding matrix $$\Gamma$$; it measures how far the current scaling is from satisfying both constraints.
 
 To make the curved triangle images visible over many iterations, the example uses equal marginals $$a=b=(1/3,1/3,1/3)$$ and a cost of zero on the diagonal and one off the diagonal. Thus
 
@@ -122,6 +122,6 @@ $$
 
 It ignores an overall scale. Multiplication by a fixed positive vector and componentwise inversion preserve this distance, while a strictly positive matrix contracts it. Composing these operations explains the contraction of Sinkhorn’s map and convergence to its unique fixed ray.
 
-This is not a claim that every visible Euclidean distance decreases at every step: the contraction is in a different geometry. Also, convergence solves the **regularized** transport problem; it approximates unregularized optimal transport as the regularization tends to zero.
+The contraction gives no guarantee that every Euclidean distance in the figure decreases at each step. Also, convergence solves the **regularized** transport problem; it approximates unregularized optimal transport as the regularization tends to zero.
 
 For the scaling formulation and its projective geometry, see the [computational optimal transport book with Marco Cuturi](https://arxiv.org/abs/1803.00567).

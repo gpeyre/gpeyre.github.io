@@ -205,6 +205,6 @@ Here $$L=0$$ and $$A_X=b\pi^2$$. The error bound is explicit, and lowering $$b$$
 
 ## Euler discretization in flow matching {#the-connection-to-flow-matching}
 
-This estimate explains a numerical motivation for [rectified flow](https://arxiv.org/abs/2209.03003): trajectories with small material acceleration have small local Euler defects. It does not, by itself, bound statistical error, velocity-estimation error, or the discrepancy between a learned model and the target distribution. It isolates the discretization error for a given velocity field.
+This estimate explains a numerical motivation for [rectified flow](https://arxiv.org/abs/2209.03003): trajectories with small material acceleration have small local Euler defects. The estimate isolates the discretization error for a given velocity field. Bounding the statistical error, the error in estimating the velocity, or the discrepancy between the learned and target distributions requires additional information.
 
 Reducing acceleration helps, but a large spatial Lipschitz constant can still amplify the remaining error.

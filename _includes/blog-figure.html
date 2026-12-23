@@ -26,7 +26,7 @@
     </div>
   </div>
   <p class="figure-legend">Red to blue: successive images of the triangle. Thick blue boundary: the current image. Dark outlined dot: the limiting fixed point. The Markov matrix stays fixed as ε changes.</p>
-  <figcaption>Use Step or slow playback to inspect the curved Sinkhorn triangles. Each outline is a full, unmodified iteration. Smaller ε gives slower contraction. The lower triangle parametrizes scaling vectors, not transport plans.</figcaption>
+  <figcaption>Use Step or slow playback to inspect the curved Sinkhorn triangles. Each outline is a full, unmodified iteration. Smaller ε gives slower contraction. Each point in the lower triangle represents a scaling vector.</figcaption>
 {% when 'gaussian' %}
   <h3 id="figure-gaussian-title">Gaussian KL barycenter interpolation</h3>
   <canvas width="840" height="530" role="img" aria-label="Two input Gaussian ellipses and their reverse-KL barycenter. Changing the weight moves and reshapes the barycenter by averaging precision matrices."></canvas>
@@ -37,7 +37,7 @@
     <button type="button" data-reset>Reset</button>
   </div>
   <p class="figure-legend">Blue: Gaussian 1. Orange: Gaussian 2. Solid teal: KL barycenter. Dotted teal: path of its mean. Gray dashed: straight segment between input means.</p>
-  <figcaption>Ellipses are contours at Mahalanobis radius 2, not density-height contours. The weights are (1 − λ, λ).</figcaption>
+  <figcaption>The ellipses have Mahalanobis radius 2. The density at that radius can differ from one Gaussian to another. The weights are (1 − λ, λ).</figcaption>
 {% when 'gaussian-flow' %}
   <h3 id="figure-gaussian-flow-title">Gaussian Wasserstein gradient flow of KL</h3>
   <canvas width="840" height="560" role="img" aria-label="A solid teal ellipse evolves from the dotted gray initial Gaussian toward the dashed blue target Gaussian. Change the target orientation and axis ratio, then play the exact Wasserstein KL flow."></canvas>
@@ -86,7 +86,7 @@
     </div>
   </div>
   <p class="figure-legend diffusion-legend"><span><i class="mode-a" aria-hidden="true"></i>A · blue</span><span><i class="mode-b" aria-hidden="true"></i>B · cyan</span><span><i class="mode-c" aria-hidden="true"></i>C · brown</span></p>
-  <figcaption>Colors follow the destination, not the starting particle. Pale lines show the complete routes; dots show the current positions. Black dots mark the three means. Set σ = 0 for the three-Dirac limit, or highlight particles whose destination mode changes between the maps. Playback takes 10 seconds.</figcaption>
+  <figcaption>Each particle takes its color from its destination. Pale lines show the complete routes; dots show the current positions. Black dots mark the three means. Set σ = 0 for the three-Dirac limit, or highlight particles whose destination mode changes between the maps. Playback takes 10 seconds.</figcaption>
 {% when 'inverse' %}
   <h3 id="figure-inverse-title">Inverse transport between Gaussian mixtures</h3>
   <div class="inverse-panels">
@@ -159,7 +159,7 @@
       <p class="icnn-error" data-error="one"></p>
     </div>
   </div>
-  <figcaption>Change the width, then add one hidden layer: both planar errors and the diagonal discrepancy vanish on unchanged scales. Function values remain available in the view selector. Colors use the displayed fixed ranges; any saturation is reported, not hidden by automatic rescaling. Planar maximum errors are computed over the whole square using linear programs and cell vertices, to numerical precision, for these stored fits—not as lower bounds over all ICNNs. The 1D control is a separate interpolation example.</figcaption>
+  <figcaption>Change the width, then add one hidden layer: both planar errors and the diagonal discrepancy vanish on unchanged scales. Function values remain available in the view selector. The color ranges stay fixed. The display flags any values that saturate the scale. For each stored fit, we compute the maximum error over the whole square to numerical precision using linear programs and cell vertices. This calculation gives no lower bound on the error achievable by other ICNNs. The 1D control is a separate interpolation example.</figcaption>
 {% endcase %}
   <p class="figure-status" data-status aria-live="off"></p>
 {% if include.kind == 'diffusion' %}

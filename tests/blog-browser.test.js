@@ -177,7 +177,7 @@ const publishedRecords = Array.from(catalogue.window.BLOG_SEARCH_RECORDS).filter
                     assert.equal(await page.locator("article a[href='" + source + "']").count(), 1);
                 }
                 const prose = await page.locator("article").textContent();
-                for (const phrase of ["16.5", "Ornstein–Uhlenbeck", "not the pure heat equation", "finite entropy"]) {
+                for (const phrase of ["16.5", "Ornstein–Uhlenbeck", "Adding a linear restoring drift to the heat equation", "finite entropy"]) {
                     assert.ok(prose.includes(phrase), "Missing qualification: " + phrase);
                 }
                 assert.ok(await page.locator("article h2").count() >= 7);
@@ -254,9 +254,9 @@ const publishedRecords = Array.from(catalogue.window.BLOG_SEARCH_RECORDS).filter
                     "weak OT", "log-sum-exp", "three quarters", "finite second moments",
                     "For an arbitrary coupling", "sufficient conditions", "optimal quadratic Kantorovich coupling",
                     "solution of the quadratic entropic OT problem", "Corollary 1 (entropic OT)",
-                    "not merely positivity or the marginal constraints", "Projection onto deterministic couplings",
+                    "Positivity and the marginal constraints alone would be insufficient", "Projection onto deterministic couplings",
                     "fiberwise Wasserstein distance", "unique nearest deterministic coupling", "Pythagorean identity",
-                    "every coupling", "not ordinary Wasserstein distance on the product space"]) {
+                    "every coupling", "ordinary Wasserstein distance on the product space allows it to move"]) {
                     assert.ok(prose.includes(phrase), "Missing barycentric qualification: " + phrase);
                 }
                 const opening = await page.locator(".blog-prose > p").nth(1).textContent();

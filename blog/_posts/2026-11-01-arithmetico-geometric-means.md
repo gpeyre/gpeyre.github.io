@@ -34,7 +34,7 @@ $$
 
 ## Quasi-arithmetic means {#change-coordinates-quasi-arithmetic-means}
 
-<p>Let \(I\subset\mathbb R\) be a nonempty open interval and \(f:I\to\mathbb R\) be <em>continuous and strictly monotone</em>. The function \(f\) is a generator, not itself a mean. Define</p>
+<p>Let \(I\subset\mathbb R\) be a nonempty open interval and \(f:I\to\mathbb R\) be <em>continuous and strictly monotone</em>. The function \(f\) supplies the change of coordinates that generates the mean. Define</p>
 
 $$
 m_f(x,y)=f^{-1}\!\left(\frac{f(x)+f(y)}2\right),
@@ -151,7 +151,7 @@ $$
 
 </details>
 
-<p>The convergence, continuity, internality, and uniqueness argument works for any two continuous symmetric strict means, not just quasi-arithmetic ones. Monotonicity of the limit additionally uses monotonicity of the input means. Without strictness, convergence can fail: iterating \((\min,\max)\) leaves a distinct pair unchanged.</p>
+<p>The proof of convergence, continuity, internality, and uniqueness applies beyond the quasi-arithmetic case to any pair of continuous symmetric strict means. Monotonicity of the limit additionally uses monotonicity of the input means. Without strictness, convergence can fail: iterating \((\min,\max)\) leaves a distinct pair unchanged.</p>
 <p>The first-step sandwich is especially useful:</p>
 
 $$
@@ -344,7 +344,7 @@ $$
 
 <p>The first slider explores \(P_p(x,y)\), including harmonic, geometric, and arithmetic averaging. Together with the second slider it chooses the pair \(P_p,P_q\) whose Gauss composition is displayed alongside it. Select a point in a heatmap to follow the shrinking bracket; both coordinates are updated simultaneously. Try the arithmetic–geometric and arithmetic–harmonic presets, or \(p=q\), when the limit is reached after one step.</p>
 <iframe class="idea-experiment" data-experiment="generalized-means" src="{{ '/blog/preparations/assets/generalized-means/index.html' | relative_url }}" title="Interactive power means and their Gauss compositions, with a shrinking-interval convergence trace" loading="lazy" style="height:1100px"></iframe>
-<p class="caption">The plots evaluate actual power means and their numerical iterates, not a fitted approximation. Positive inputs avoid singularities at zero. The final bracket supplies an exact-arithmetic error bound; ordinary floating-point computations are not interval arithmetic. The panel distinguishes tolerance, roundoff, and an iteration cap. Its design is inspired by <a href="https://www.gpeyre.com/mathematical-nexus/vignettes/319-arith-geom.jpeg">my arithmetic–geometric vignette</a> and its <a href="https://github.com/gpeyre/mathematical-nexus/blob/main/python/arithmetico-geometric/arithmetico-geometric.ipynb">companion notebook</a>.</p>
+<p class="caption">The plots show the power means computed directly from their formulas, together with the successive iterates. Positive inputs avoid singularities at zero. In exact arithmetic the final bracket bounds the error. The endpoints shown here are computed in ordinary floating point, without the rounding guarantees of interval arithmetic. The panel distinguishes tolerance, roundoff, and an iteration cap. Its design is inspired by <a href="https://www.gpeyre.com/mathematical-nexus/vignettes/319-arith-geom.jpeg">my arithmetic–geometric vignette</a> and its <a href="https://github.com/gpeyre/mathematical-nexus/blob/main/python/arithmetico-geometric/arithmetico-geometric.ipynb">companion notebook</a>.</p>
 
 ## References
 

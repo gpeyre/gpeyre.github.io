@@ -44,11 +44,11 @@ embedded_experiment: true
 ---
 
 <p>A convex function can be assembled from affine supporting functions. Optimal transport replaces affine supports by translated profiles of a cost. This construction gives <em>cost-concave potentials</em>, the functions appearing in the Kantorovich dual problem <a href="#ref-book">[1]</a>, <a href="#ref-villani">[6]</a>.</p>
-<p>Is the average of two cost-concave functions still cost-concave? For quadratic cost in Euclidean space, yes. For most other power costs, no—even on an interval. Squared geodesic distance on a round sphere provides another positive example. Throughout, “average” means an arithmetic average of <em>functions</em>, not a Wasserstein barycenter of measures.</p>
+<p>Is the average of two cost-concave functions still cost-concave? For quadratic cost in Euclidean space, yes. For most other power costs, no—even on an interval. Squared geodesic distance on a round sphere provides another positive example. Here we average the values of the two <em>functions</em> point by point. Taking a Wasserstein barycenter would mean averaging measures.</p>
 
 <!--more-->
 
-<figure class="portrait-single"><img src="{{ '/blog/preparations/assets/transport-geometry/legendre-fourier-1820.jpg' | relative_url }}" width="691" height="563" alt="Watercolor caricatures of Adrien-Marie Legendre and Joseph Fourier by Julien-Léopold Boilly" loading="lazy"><figcaption>Adrien-Marie Legendre and Joseph Fourier, by Julien-Léopold Boilly, 1820. Bibliothèque de l’Institut de France; <a href="https://commons.wikimedia.org/wiki/File:Legendre_and_Fourier_(1820).jpg">source and public-domain record</a>. This is the historical Legendre portrait, not the frequently misidentified portrait of the politician Louis Legendre.</figcaption></figure>
+<figure class="portrait-single"><img src="{{ '/blog/preparations/assets/transport-geometry/legendre-fourier-1820.jpg' | relative_url }}" width="691" height="563" alt="Watercolor caricatures of Adrien-Marie Legendre and Joseph Fourier by Julien-Léopold Boilly" loading="lazy"><figcaption>Adrien-Marie Legendre and Joseph Fourier, by Julien-Léopold Boilly, 1820. Bibliothèque de l’Institut de France; <a href="https://commons.wikimedia.org/wiki/File:Legendre_and_Fourier_(1820).jpg">source and public-domain record</a>. A portrait of the politician Louis Legendre is often mistaken for one of the mathematician.</figcaption></figure>
 
 <h2>Definition of the c-transform</h2>
 <p>Let \(X,Y\) be compact spaces and \(c:X\times Y\to\mathbb R\) continuous. Initially take a finite continuous \(f\). A feasible dual pair satisfies \(f(x)+g(y)\le c(x,y)\). For fixed \(f\), its largest feasible partner is</p>
@@ -165,7 +165,7 @@ $$
  \le (1-t)f_0(x_0)+tf_1(x_0)+q_t(x).
 $$
 
-<p>Equality holds at \(x_0\). Thus the average has a cost-profile support at every point. Taking the lower envelope of all these supports recovers the average, proving c-concavity. The geometric inequality itself is the substantive theorem of Kim and McCann; it is not proved by this elementary envelope argument. \(\square\)</p>
+<p>Equality holds at \(x_0\). Thus the average has a cost-profile support at every point. Taking the lower envelope of all these supports recovers the average, proving c-concavity. Here we used the geometric inequality of Kim and McCann as an input. Their theorem supplies the part of the proof that goes beyond the elementary envelope argument. \(\square\)</p>
 </div></details>
 <p>For smooth costs on bounded Euclidean domains, Figalli, Kim, and McCann characterize this convexity of the potential class by <em>nonnegative cross-curvature</em>, under bi-twist, nondegeneracy, and convexity of the cost-gradient images <a href="#ref-fkm">[5]</a>. This condition is stronger than weak Ma–Trudinger–Wang. The power-cost counterexamples above show why additional hypotheses are needed.</p>
 

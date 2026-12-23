@@ -28,7 +28,7 @@ $$
 g_{a,s}(x)=\exp\!\left(-\frac{|x-a|^2}{2s^2}\right).
 $$
 
-These Gaussians have *peak height one*, not integral one. This convention is essential: a narrow hump and a broad hump have the same amplitude. We use isotropic Gaussians, with a single scale in every direction.
+We normalize the Gaussians to have *peak height one*. Their integrals vary with the scale. This convention is essential: a narrow hump and a broad hump have the same amplitude. We use isotropic Gaussians, with a single scale in every direction.
 
 <span id="proposition-1"></span>
 
@@ -111,7 +111,7 @@ $$
        f=\sum_{j=1}^{\infty}c_jg_{a_j,s_j}\right\}.
 $$
 
-The infimum runs over *all* absolutely summable representations, including when $$f$$ happens to be a finite mixture. A particular list of coefficients gives an upper bound, not necessarily the norm. This formulation is Meyer's hump algebra; a general treatment of such atomic spaces is given by Feichtinger and Zimmermann <a href="#ref-feichtinger">[2]</a>.
+The infimum runs over *all* absolutely summable representations, including when $$f$$ happens to be a finite mixture. For any particular representation, the sum of the absolute coefficients bounds the norm from above, possibly strictly. This formulation is Meyer's hump algebra; a general treatment of such atomic spaces is given by Feichtinger and Zimmermann <a href="#ref-feichtinger">[2]</a>.
 
 <span id="theorem-2"></span>
 
@@ -230,7 +230,7 @@ $$
 
 <p>This explains the requirement \(q&gt;d\). Translation and dilation invariance give the same bound for every Gaussian atom. The triangle inequality and Fatou's lemma then yield \(N_q(f)\le C\|f\|_{\mathcal H}\).</p>
 
-*The reverse inequality uses atomic decomposition.* It asserts that finite multiscale variation can be reorganized into a Gaussian series with controlled total coefficients. This is the substantive part of Meyer's characterization; it is not a consequence of the product formula alone. We invoke that theorem rather than reproduce its wavelet decomposition argument here. Brandolese's discussion explicitly recalls the identification in arbitrary dimension <a href="#ref-brandolese">[3]</a>.
+*The reverse inequality uses atomic decomposition.* It asserts that finite multiscale variation can be reorganized into a Gaussian series with controlled total coefficients. This is the main step in Meyer's characterization, and it requires more than the Gaussian product formula. We use the theorem here without going through the wavelet decomposition in its proof. Brandolese's discussion explicitly recalls the identification in arbitrary dimension <a href="#ref-brandolese">[3]</a>.
 
 </div>
 
@@ -267,10 +267,10 @@ The equivalent Besov norms need not have multiplication constant exactly one. Th
 
 ## Numerical experimentation
 
-Move the two families of humps and watch their product. Each input has $$n$$ positive humps with coefficients summing to one, while the product is evaluated both pointwise and through its exact $$n^2$$-term Gaussian expansion. The displayed discrepancy checks the identity numerically; it is not an approximation error from fitting a new mixture.
+Move the two families of humps and watch their product. Each input has $$n$$ positive humps with coefficients summing to one, while the product is evaluated both pointwise and through its exact $$n^2$$-term Gaussian expansion. The displayed discrepancy measures roundoff in the two evaluations of the same product. The expansion gives all the parameters directly, without fitting a mixture.
 
 <iframe class="idea-experiment" data-experiment="hump-algebra" src="{{ '/blog/preparations/assets/hump-algebra/index.html' | relative_url }}" title="Two moving Gaussian mixtures and their exact product" loading="lazy" style="height:1000px"></iframe>
-<p class="blog-figure-caption">The three panels share the same spatial coordinates. By default, each panel uses its own explicitly labelled colour range to make the product's smaller features visible; switch to the common scale to compare amplitudes directly. Contours and colours are sampled on a finite grid, but the functions and product parameters use the exact formulas above. Playback starts paused. The displayed coefficients give norm upper bounds, not a computation of the optimal atomic norm.</p>
+<p class="blog-figure-caption">The three panels share the same spatial coordinates. By default, each panel uses its own explicitly labelled colour range to make the product's smaller features visible; switch to the common scale to compare amplitudes directly. Contours and colours are sampled on a finite grid, but the functions and product parameters use the exact formulas above. Playback starts paused. The sum of the absolute values of the displayed coefficients gives an upper bound on the atomic norm. A different representation might give a smaller bound.</p>
 
 ## References
 

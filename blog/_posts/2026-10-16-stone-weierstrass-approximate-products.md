@@ -44,7 +44,7 @@ proofs: true
 
 The Stone–Weierstrass theorem gives a general criterion for a family of functions to approximate every continuous function on a compact space. It applies to polynomials and Fourier modes, and can also be used to prove universality of neural networks, including two-layer networks. We use it in our recent work with Takashi Furuya and Maarten de Hoop on attention universality over an infinite-dimensional space of contexts [[3]](#ref-attention).
 
-The hypothesis that often looks most restrictive is **stability under products**. Multiplying two polynomials gives another polynomial, but multiplying two ReLU networks generally does not give a ReLU network. We do not need exact multiplication, though: it is enough that products belong to the **uniform closure** of the class. This follows directly from the usual theorem.
+The hypothesis that often looks most restrictive is **stability under products**. Multiplying two polynomials gives another polynomial, but multiplying two ReLU networks generally does not give a ReLU network. It suffices, though, for each product to belong to the **uniform closure** of the class. This follows directly from the usual theorem.
 
 <!--more-->
 
@@ -87,7 +87,7 @@ Here and below, the bar means closure for $$\|\cdot\|_\infty$$. Thus, for every 
 Three familiar examples illustrate the hypotheses:
 
 - **Polynomials.** On any compact $$K\subset\mathbb R^d$$, restrictions of real polynomials form a unital algebra. Coordinate functions separate points, so polynomials are dense in $$C(K,\mathbb R)$$.
-- **Fourier approximation.** On the torus $$\mathbb T^d$$, real trigonometric polynomials form a unital algebra and separate points. They therefore approximate every continuous periodic function uniformly. This is a density statement, not a claim that the ordinary Fourier partial sums of every continuous function converge uniformly.
+- **Fourier approximation.** On the torus $$\mathbb T^d$$, real trigonometric polynomials form a unital algebra and separate points. They therefore approximate every continuous periodic function uniformly. Density leaves us free to choose the approximating polynomials. Uniform convergence of the ordinary Fourier partial sums would be a stronger assertion.
 - **Exponential networks.** On a compact $$K\subset\mathbb R^d$$, the finite real linear combinations of $$x\mapsto e^{w\cdot x}$$ form a unital algebra: $$w=0$$ gives constants, and $$e^{u\cdot x}e^{v\cdot x}=e^{(u+v)\cdot x}$$. They separate points because the exponential is injective and linear forms separate points. Thus one-hidden-layer networks with exponential activation are uniformly dense in $$C(K,\mathbb R)$$.
 
 ## Approximate closure under multiplication {#an-algebra-only-in-the-closure}
@@ -134,11 +134,11 @@ $$
 
 ## Universality for ReLU networks
 
-Theorem 2 gives a simple proof of universality for deep ReLU networks: instead of requiring the network class to be stable under products, we only need to approximate those products. The construction reduces to one-dimensional interpolation of the square function.
+To apply Theorem 2 to deep ReLU networks, we need to show that they can approximate products of two such networks. The construction reduces to one-dimensional interpolation of the square function.
 
 Let $$K\subset\mathbb R^d$$ be compact and write $$\sigma(t)=\max(t,0)$$. Consider the class $$\mathcal N$$ of scalar-valued, finite feed-forward ReLU networks, with biases and an affine output layer. For now, both width and depth may be any finite size.
 
-These networks are continuous and piecewise affine. On $$K=[-1,1]$$, for example, the identity function is a ReLU network, but its square is not: no finite piecewise-affine function agrees with $$x^2$$ on an interval. So $$\mathcal N$$ is not, in general, an algebra.
+These networks are continuous and piecewise affine. On $$K=[-1,1]$$, for example, a ReLU network can represent the identity exactly. Squaring it takes us outside the class, since no finite piecewise-affine function agrees with $$x^2$$ on an interval. So $$\mathcal N$$ is not, in general, an algebra.
 
 The proof of universality nevertheless has a simple plan. A one-dimensional linear spline approximates the square function. ReLU represents such splines exactly. Polarization then produces an approximate multiplier, which we can append to any two networks. This puts their product in the closure, where Stone–Weierstrass applies. No neural-network universality theorem is needed as an input to this argument.
 

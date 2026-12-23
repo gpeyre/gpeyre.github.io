@@ -369,7 +369,7 @@ $$
 
 ## Related constructions and limitations
 
-<p>The pushed measure \(P_f(\mu)\) records where the population ends up, but it does not retain every pointwise correspondence. For a distribution symmetric about the origin, the identity and reflection \(x\mapsto-x\) give the same updated measure while moving a tagged query differently. This is why the measure–point lift contains more information than the measure update alone.</p>
+<p>The pushforward \(P_f(\mu)\) gives the final distribution of the population. Different pointwise assignments can lead to that same distribution. For a distribution symmetric about the origin, the identity and reflection \(x\mapsto-x\) give the same updated measure while moving a tagged query differently. This is why the measure–point lift contains more information than the measure update alone.</p>
 
 <p>Architectures acting compositionally on distributions also appear in our earlier <em>Stochastic Deep Networks</em> with Gwendoline de Bie and Marco Cuturi <a href="#ref-stochastic">[7]</a>. Here we track both the tagged point and the updated distribution.</p>
 

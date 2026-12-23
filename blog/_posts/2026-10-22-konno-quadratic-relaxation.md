@@ -123,7 +123,7 @@ Each diagonal value is at least $$p$$, so both must equal $$p$$.
 
 This proof also gives a practical rounding rule: for *any* feasible pair, at least one of $$x$$ and $$y$$ has original energy no larger than $$F(x,y)$$. A globally near-optimal pair therefore yields a near-optimal original solution simply by choosing the better component.
 
-Nothing in the argument uses finite dimension. Replace $$x^{\mathsf T}Qy$$ by any finite symmetric bilinear form on a real vector space, with the same sign condition on feasible differences. The conclusion is unchanged. This is useful when the unknown is a measure rather than a vector; continuity and compactness enter only if one wants to establish existence of minimizers.
+Nothing in the argument uses finite dimension. Replace $$x^{\mathsf T}Qy$$ by any finite symmetric bilinear form on a real vector space, with the same sign condition on feasible differences. The conclusion is unchanged. We can therefore apply the argument when the unknown is a measure. Continuity and compactness become relevant if we also want to prove that minimizers exist.
 
 <span id="corollary-1"></span>
 
@@ -151,7 +151,7 @@ The distinction between the two conclusions matters: exactness of the optimal *v
 
 Take $$C=[-1,1]$$, $$Q=2$$, and $$r=0$$. The original energy is $$E(x)=x^2$$, with minimum $$0$$. Its split version is $$F(x,y)=xy$$, with minimum $$-1$$, attained at $$(1,-1)$$ and $$(-1,1)$$. The new freedom really changes the answer.
 
-The sign condition is sufficient, not necessary: on $$C=[0,1]$$, the same two objectives both have minimum zero. What the theorem provides is a guarantee that works for *every* additional term $$r$$, rather than an exact characterization for each individual objective.
+Equality of the minima can hold even when the sign condition fails. For instance, on $$C=[0,1]$$ the same two objectives both have minimum zero. The advantage of the sign condition is that it guarantees equality for *every* additional term $$r$$.
 
 There is also a quantitative version. Suppose $$p$$ is finite, $$C$$ has finite diameter $$D$$, and
 
@@ -275,11 +275,11 @@ Thus the quadratic distortion is nonpositive on feasible differences. Apply Theo
 </div>
 </details>
 
-The transport polytope is compact and these objectives are continuous, so the minima here are attained. The entropy forces agreement between the two copies at a global optimum; it does not establish uniqueness of the original transport plan or convexity of the joint objective.
+The transport polytope is compact and these objectives are continuous, so the minima here are attained. Entropy forces the two copies to agree at a global optimum. Uniqueness of the original transport plan and convexity of the joint objective remain separate questions.
 
 ## Unbalanced Gromov–Wasserstein transport {#what-changes-when-mass-is-unbalanced}
 
-In unbalanced transport the marginal constraints are penalized rather than imposed. For arbitrary nonnegative masses $$u$$ and a strictly positive reference $$v$$, the appropriate KL divergence includes the mass corrections:
+Unbalanced transport allows the marginals to deviate from their prescribed values at a cost. For arbitrary nonnegative masses $$u$$ and a strictly positive reference $$v$$, the appropriate KL divergence includes the mass corrections:
 
 $$
 \mathrm{KL}(u\mid v)

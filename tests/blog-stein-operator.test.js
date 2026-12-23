@@ -54,5 +54,5 @@ for (const theta of [-1, 0, 1]) for (const position of [-1, 0, 1]) for (const wi
 V.drawSummary(ctx, 1200, 630, M.state(1,-.4));
 const html = fs.readFileSync(path.join(folder, "index.html"), "utf8"), app = fs.readFileSync(path.join(folder, "app.js"), "utf8");
 assert.equal((html.match(/type="range"/g)||[]).length,2); assert.match(html,/id="position"/); assert.match(html,/id="residuals"/); assert.doesNotMatch(html,/id="function"/);
-assert.match(html, /not a characterization/); assert.match(html,/fixed per-test divisors/); assert.match(app, /topic: "stein"/); assert.doesNotMatch(html, /site-analytics|https?:\/\//);
+assert.match(html, /pass all six tests and still differ from the reference Gaussian/); assert.match(html,/fixed per-test divisors/); assert.match(app, /topic: "stein"/); assert.doesNotMatch(html, /site-analytics|https?:\/\//);
 console.log(`Stein mixture tests passed: ${checks} mathematical checks, exact quadrature, fixed scale coverage, and centered bar geometry.`);

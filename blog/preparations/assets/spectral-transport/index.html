@@ -39,7 +39,7 @@
     <section class="panel" aria-labelledby="covariance-title">
       <h3 id="covariance-title">Displacement second moment S</h3>
       <canvas id="covariance-plot" role="img" aria-label="Ellipse for the displacement second moment, and its two eigenvalues."></canvas>
-      <p class="caption">Ellipse semiaxes: √λ₁ and √λ₂. This is the uncentered second moment of displacement, not a centered covariance. Its scale stays fixed when p changes; the two plots use independent spatial scales.</p>
+      <p class="caption">Ellipse semiaxes: √λ₁ and √λ₂. We compute S from the displacements themselves. Subtracting their mean first would give the covariance. The plot shows the uncentered second moment. Its scale stays fixed when p changes; the two plots use independent spatial scales.</p>
     </section>
   </div>
   <dl class="metrics">
@@ -49,7 +49,7 @@
     <div><dt>Nonzero transport edges</dt><dd id="support-value">—</dd></div>
   </dl>
   <p id="status" class="status" role="status" aria-live="polite" data-state="busy">Computing the transport coupling…</p>
-  <p class="caveat">No entropic regularization is added. For p ≥ 1, the displayed gap bounds the remaining error in the objective, not in the coupling; these bounds are evaluated in floating-point arithmetic. For ½ ≤ p &lt; 1, the displayed value is only a numerical upper bound on the minimum: local search is not a global certificate. The time slider only moves particles; it does not solve a new transport problem.</p>
+  <p class="caveat">No entropic regularization is added. For p ≥ 1 the displayed gap bounds the error in the objective value. It gives no corresponding bound on the coupling. The calculation uses floating-point arithmetic. For ½ ≤ p &lt; 1, the displayed value is only a numerical upper bound on the minimum: local search is not a global certificate. The time slider moves the particles along the same precomputed coupling.</p>
   <noscript>Enable JavaScript to change the point count, spectral exponent, and transport interpolation.</noscript>
 </main>
 <script src="core.js"></script>

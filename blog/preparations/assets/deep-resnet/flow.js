@@ -34,7 +34,7 @@
     document.querySelectorAll("[data-modes]").forEach(node => { node.hidden = !node.dataset.modes.split(" ").includes(params.mode); });
     $("flow-accuracy-title").textContent = params.mode === "strain" ? "RK4 step-halving difference" : "Solution method";
     $("flow-method").textContent = params.mode === "strain"
-      ? "Smooth flow: fourth-order Runge–Kutta (RK4), maximum step Δt = 1/120. The displayed step-halving difference is ‖ΦΔt − ΦΔt/2‖F; it is a convergence diagnostic, not a rigorous error bound. Trajectories are sampled every 1/120 time unit."
+      ? "Smooth flow: fourth-order Runge–Kutta (RK4), maximum step Δt = 1/120. We use ‖ΦΔt − ΦΔt/2‖F to check convergence when we halve the step. A rigorous error bound would require further analysis. Trajectories are sampled every 1/120 time unit."
       : params.mode === "shears"
         ? "Piecewise flow: exact ordered products of shear exponentials; the switch at t = 1 is handled exactly. Since H² = V² = 0, exp(sκH) = I + sκH and likewise for V. Trajectories are sampled every 1/120 time unit."
         : "Constant flow: an analytic 2 × 2 matrix exponential, including repeated-eigenvalue and pure-rotation cases. Trajectories are sampled every 1/120 time unit; the displayed map is evaluated directly at the selected time.";

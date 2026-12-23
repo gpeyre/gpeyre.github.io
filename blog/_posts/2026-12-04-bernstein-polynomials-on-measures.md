@@ -67,7 +67,7 @@ $$
                          d\mu(x_1)\cdots d\mu(x_m).
 $$
 
-<p>The order counts particles, not powers of their coordinates. For instance, the mean is order one and a pair interaction is order two. Along a mixture \(\mu_t=(1-t)\mu+t\nu\), expanding the \(m\) factors shows that \(P_\varphi(\mu_t)\) is an ordinary polynomial in \(t\), of degree at most \(m\). This is a statement about mixtures, not about Wasserstein geodesics.</p>
+<p>The order counts how many particles enter the kernel, whatever powers of their coordinates we use. For instance, the mean is order one and a pair interaction is order two. Along a mixture \(\mu_t=(1-t)\mu+t\nu\), expanding the \(m\) factors shows that \(P_\varphi(\mu_t)\) is an ordinary polynomial in \(t\), of degree at most \(m\). The expansion uses the linear dependence of the mixture on its weight. Along a Wasserstein geodesic the particles themselves can move.</p>
 <p>Products stay in the class: multiply the two kernels on separate groups of variables. Sums do too: add unused variables to a lower-order kernel, then add the kernels. Constants belong to it, and order-one observables \(\int\phi\,d\mu\) separate measures. These functions form an algebra, so Stone–Weierstrass proves density, as in Cardaliaguet’s mean field game notes <a href="#ref-cardaliaguet">[4]</a>. The following operator gives a particular approximating sequence.</p>
 
 <h2>The Bernstein approximation operator</h2>
@@ -157,7 +157,7 @@ $$
  \end{cases}
 $$
 
-<p>These are general upper bounds over all laws on \(K\), of the type developed by Fournier and Guillin <a href="#ref-fournier">[5]</a>. A particular law or functional can converge faster. The critical logarithm is part of this bound, not a claim of optimality for every setting.</p>
+<p>These are general upper bounds over all laws on \(K\), of the type developed by Fournier and Guillin <a href="#ref-fournier">[5]</a>. A particular law or functional can converge faster. In the critical case the upper bound contains a logarithm. Whether one needs this factor can depend on the setting.</p>
 <details class="blog-proof">
 <summary>Proof: Hölder continuity followed by a multiscale histogram estimate</summary>
 <div class="blog-proof-body" markdown="1">
@@ -204,7 +204,7 @@ $$
 <p>Split at \(J=\lfloor(\log_2 n)/d\rfloor\). The coarse-scale sum is \(n^{-1/2}\sum_{j\le J}2^{j(d/2-p)}\); the fine-scale tail is at most \(C2^{-pJ}\). The coarse sum is bounded, grows like \(J\), or is dominated by its last term according as \(d&lt;2p\), \(d=2p\), or \(d&gt;2p\). These are exactly the three displayed rates for \(\mathbb E W_p^p\), followed by the exponent \(\eta/p\). \(\square\)</p>
 </div>
 </details>
-<p>The threshold \(d=2p\) compares two effects: the \(n^{-1/2}\) fluctuations of the mass in a coarse cell, and the spatial resolution needed to locate many particles in high dimension. Finer results can exploit the intrinsic geometry of the law rather than just its ambient dimension <a href="#ref-weed">[6]</a>.</p>
+<p>The threshold \(d=2p\) compares two effects: the \(n^{-1/2}\) fluctuations of the mass in a coarse cell, and the spatial resolution needed to locate many particles in high dimension. The intrinsic geometry of the law can give finer estimates than the ambient dimension alone <a href="#ref-weed">[6]</a>.</p>
 <p>The low-dimensional exponent can already be attained on a <em>two-point space</em>. Put \(K=\{0,1\}\), \(\mu_*=(\delta_0+\delta_1)/2\), and \(F(\mu)=W_p(\mu,\mu_*)^\eta\). This is an \(\eta\)-Hölder functional with constant one. At \(\mu_*\), its Bernstein error is of order \(n^{-\eta/(2p)}\), exactly the first rate in Theorem 2.</p>
 <details class="blog-proof">
 <summary>Why two atoms can attain this rate</summary>
@@ -223,7 +223,7 @@ $$
  \longrightarrow\mathbb E|Z/2|^{\eta/p}\gt 0.
 $$
 
-<p>The obstruction is random mass imbalance, not spatial dimension. This concerns the Bernstein sampling operator; it is not a lower bound for every possible polynomial approximation.</p>
+<p>Even on two points, the random imbalance between the sampled masses produces this error. The lower bound applies specifically to Bernstein sampling. Other polynomial approximations may do better.</p>
 </div></details>
 
 <h2>The classical Bernstein formula</h2>
@@ -250,10 +250,10 @@ $$
  \sim \frac1{\sqrt{2\pi n}}.
 $$
 
-<p>Thus the \(n^{-1/2}\) fluctuation scale is genuinely visible at a nonsmooth observable, even on a two-point space. It is the error of this particular operator; it does not rule out better polynomial approximations chosen by another method.</p>
+<p>Thus the \(n^{-1/2}\) fluctuation scale is genuinely visible at a nonsmooth observable, even on a two-point space. A different choice of approximating polynomial could reduce this error.</p>
 
 <h2 id="quantile-experiment">Numerical experiment: quantiles of Gaussian mixtures</h2>
-<p>Take \(F_t(\mu)=Q_\mu(t)\), the \(t\)-quantile of a one-dimensional law, with \(0&lt;t&lt;1\). The level \(t=0.5\) gives the median. For Gaussian mixtures, the endpoint quantiles are not finite, so the figure uses interior levels only. This functional is not a polynomial of the measure: on \((1-a)\delta_0+a\delta_1\), it jumps from zero to one when \(a\) crosses \(1-t\). The example below evaluates the sampling operator on a smooth family, not the uniform approximation theorem on a compact space.</p>
+<p>Take \(F_t(\mu)=Q_\mu(t)\), the \(t\)-quantile of a one-dimensional law, with \(0&lt;t&lt;1\). The level \(t=0.5\) gives the median. For Gaussian mixtures, the endpoint quantiles are not finite, so the figure uses interior levels only. This functional is not a polynomial of the measure: on \((1-a)\delta_0+a\delta_1\), it jumps from zero to one when \(a\) crosses \(1-t\). Here we can still evaluate the sampling operator on a smooth family of laws. The uniform approximation theorem on compact spaces requires continuity of the functional.</p>
 <p>Let \(X_{(k)}\) denote the \(k\)-th smallest of \(n\) independent samples from \(\mu\). With the left-inverse convention for quantiles, the empirical \(t\)-quantile is \(X_{(k)}\) for \(k=\lceil nt\rceil\). Therefore</p>
 
 $$
@@ -267,15 +267,15 @@ $$
 $$
 
 <p>Indeed, one sample lies near \(x\), with \(k-1\) samples below it and \(n-k\) above. We integrate \(x\) against this density by quadrature, with negligible Gaussian tails outside the integration window. This avoids Monte Carlo noise. The rank \(\lceil nt\rceil\) changes in jumps, so the errors need not decrease at every integer \(n\).</p>
-<p>To compare rates, the log–log plot uses sample sizes from \(20\) to \(20{,}000\), all multiples of \(20\). This makes \(nt\) an integer for each displayed level and avoids oscillations from rounding the rank. The dashed guide has slope \(-1\), corresponding to \(1/n\) decay; it is not a fit. For these smooth mixtures, expanding the population quantile around \(t\) explains that scale: the mean shift and variance of the uniform order statistic both have order \(1/n\). The leading bias can cancel or take a while to dominate, especially near a low-density valley between the peaks.</p>
+<p>To compare rates, the log–log plot uses sample sizes from \(20\) to \(20{,}000\), all multiples of \(20\). This makes \(nt\) an integer for each displayed level and avoids oscillations from rounding the rank. The dashed line has a prescribed slope of \(-1\), for comparison with \(1/n\) decay. For these smooth mixtures, expanding the population quantile around \(t\) explains that scale: the mean shift and variance of the uniform order statistic both have order \(1/n\). The leading bias can cancel or take a while to dominate, especially near a low-density valley between the peaks.</p>
 <figure>
   <iframe class="idea-experiment" data-experiment="bernstein" title="Gaussian mixture densities and Bernstein errors for five quantiles" src="{{ '/blog/preparations/assets/ot-lab/index.html' | relative_url }}?topic=bernstein" loading="lazy"></iframe>
-  <figcaption>The slider changes the two Gaussian centers and their weights, shifting the mixture and changing the heights of its peaks. The left panel marks the population quantiles; the matching colors on the right show \(|B_nF_t(\mu)-F_t(\mu)|\) against \(n\) on log–log axes. This is the absolute bias of the Bernstein operator, not the expected absolute error of one empirical quantile.</figcaption>
+  <figcaption>The slider changes the two Gaussian centers and their weights, shifting the mixture and changing the heights of its peaks. The left panel marks the population quantiles; the matching colors on the right show \(|B_nF_t(\mu)-F_t(\mu)|\) against \(n\) on log–log axes. This is the absolute bias: we average the sample quantile before taking the absolute error. Reversing these operations would give the expected absolute error of one empirical quantile.</figcaption>
 </figure>
 
 <h2>Interaction order and representation complexity</h2>
-<p>The construction is explicit, but the kernel \(\varphi_n\) lives on \(K^n\), a space of dimension \(dn\) in Euclidean coordinates. Representing a completely general kernel can be expensive. The rate in \(n\) is therefore a rate in <em>interaction order</em>, not automatically a rate in the number of network parameters or operations.</p>
-<p>There are two separate approximations if one evaluates \(B_nF\) by averaging \(R\) independent empirical clouds. The bias is \(B_nF-F\), studied above. The additional Monte Carlo fluctuation has root-mean-square size at most \(\|F\|_\infty/\sqrt R\). Increasing \(R\) reduces the second error, but does not remove the first.</p>
+<p>The construction is explicit, but the kernel \(\varphi_n\) lives on \(K^n\), a space of dimension \(dn\) in Euclidean coordinates. Representing a completely general kernel can be expensive. The rate in \(n\) describes how the error varies with <em>interaction order</em>. Translating it into a rate in network parameters or operations requires a separate estimate of the cost of representing the kernel.</p>
+<p>There are two separate approximations if one evaluates \(B_nF\) by averaging \(R\) independent empirical clouds. The bias is \(B_nF-F\), studied above. The additional Monte Carlo fluctuation has root-mean-square size at most \(\|F\|_\infty/\sqrt R\). Increasing \(R\) reduces the Monte Carlo error and leaves the Bernstein approximation error unchanged.</p>
 <p>To reduce this cost, an architecture can use low-order interactions, a small family of features, or compositions of simpler operations on the law. Examples include <em>Stochastic Deep Networks</em> <a href="#ref-debie">[7]</a> and the pooling constructions in the <a href="{{ '/blog/2026/11/16/wasserstein-polynomials/' | relative_url }}">companion post</a>. Their representation cost can be compared with that of the Bernstein operator.</p>
 
 <h2>References</h2>

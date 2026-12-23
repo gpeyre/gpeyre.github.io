@@ -33,7 +33,7 @@
     $("ka-determinant-error").textContent = Math.abs(M.logDet(kaMean) - logDet).toExponential(1);
     $("average-midpoint-gap").textContent = M.norm(M.logarithmic(A, B).map((v, i) => v - M.logEuclidean(A, B, .5)[i])).toFixed(4);
     $("commutator").textContent = commutator < 1e-12 ? "0" : commutator.toFixed(4);
-    $("status").textContent = commutator < 1e-12 ? "The endpoints commute: the two geometric interpolation paths agree (up to rounding). The logarithmic mean is their fixed time-average, not generally their midpoint. For A = I and B = 4I: midpoint 2I; time-average (3/log 4)I ≈ 2.1640I." : "The endpoints do not commute: the paths generally differ. They have the same determinant, so their ellipses have the same area at each time—not generally the same shape. The dotted logarithmic mean is a fixed time-average, independent of the time slider.";
+    $("status").textContent = commutator < 1e-12 ? "The endpoints commute: the two geometric interpolation paths agree (up to rounding). The logarithmic mean averages the common path over time and generally differs from its midpoint. For A = I and B = 4I: midpoint 2I; time-average (3/log 4)I ≈ 2.1640I." : "The endpoints do not commute: the paths generally differ. At each time their determinants agree, so the two ellipses have equal areas even when their shapes differ. The dotted logarithmic mean is a fixed time-average, independent of the time slider.";
     for (const [name, preset] of Object.entries(M.presets)) $("preset-" + name).setAttribute("aria-pressed", Object.keys(preset).filter(key => key !== "t").every(key => Math.abs(parameters[key] - preset[key]) < 1e-10) ? "true" : "false");
     render();
   }

@@ -191,7 +191,7 @@ The initial condition is $$T_0(x)=x$$, proving the claim. $$\square$$
 
 </details>
 
-The endpoint $$F_1^{-1}\circ F_0$$ is the monotone optimal map for quadratic transport in one dimension. The *path* is nevertheless generally not the Wasserstein geodesic: a geodesic interpolates quantiles linearly, whereas we interpolate densities linearly.
+The endpoint $$F_1^{-1}\circ F_0$$ is the monotone optimal map for quadratic transport in one dimension. The *path* usually differs from the Wasserstein geodesic. Here we interpolate the densities linearly, whereas the geodesic interpolates the quantiles linearly.
 
 ## Comparison with optimal transport {#a-constructive-transport-not-generally-an-optimal-one}
 
@@ -202,7 +202,7 @@ $$
  =\int_0^1\int\frac{|j_t|^2}{\rho_t}\,dx\,dt,
 $$
 
-over *both* density paths and fluxes with the given endpoints [[4]](#ref-bb). Even with the path fixed, minimizing this weighted norm gives $$j_t=\rho_t\nabla\phi_t$$, with $$\nabla\cdot(\rho_t\nabla\phi_t)=-\partial_t\rho_t$$, not in general the unweighted Poisson flux. Moser’s construction trades optimality for simplicity.
+over *both* density paths and fluxes with the given endpoints [[4]](#ref-bb). Even if we fix the density path, minimizing the weighted norm gives $$j_t=\rho_t\nabla\phi_t$$, where $$\nabla\cdot(\rho_t\nabla\phi_t)=-\partial_t\rho_t$$. This flux generally differs from the one obtained by solving the unweighted Poisson equation. Moser’s construction trades optimality for simplicity.
 
 The same idea works for a smooth positive density path beyond a linear blend: solve $$\Delta u_t=-\partial_t\rho_t$$, then set $$v_t=\nabla u_t/\rho_t$$. Usually one Poisson solve is needed at each time. A linear blend is special because its flux can be chosen once and for all; see also the discussion in my book [[5]](#ref-book). This viewpoint is useful in transport-based generative modeling: flow matching learns velocity fields from a chosen probability path [[6]](#ref-flow).
 
@@ -212,7 +212,7 @@ Three periodic Gaussian bumps and a positive uniform background define each endp
 
 <iframe class="idea-experiment" data-experiment="moser" src="{{ '/blog/preparations/assets/new-dynamics/index.html' | relative_url }}?topic=moser" title="Periodic Moser interpolation with density, speed, and moving particles" loading="lazy" style="height:1000px"></iframe>
 
-The density is prescribed analytically and sampled on a periodic grid; the particle picture is a finite numerical approximation. Exact mass of the prescribed density does not mean the finite particle histogram must agree pointwise. Spatial interpolation, ODE error, and ordinary sampling fluctuations remain visible. The same Poisson machinery reappears in [incompressible fluid projection]({{ '/blog/preparations/stable-fluids.html' | relative_url }}), but there it removes the compressible part of a velocity rather than constructing a prescribed density change.
+The density is prescribed analytically and sampled on a periodic grid; the particle picture is a finite numerical approximation. Exact mass of the prescribed density does not mean the finite particle histogram must agree pointwise. Spatial interpolation, ODE error, and ordinary sampling fluctuations remain visible. Here we solve a Poisson equation to produce a prescribed change in density. In [incompressible fluid projection]({{ '/blog/preparations/stable-fluids.html' | relative_url }}), we solve one to remove the compressible part of a velocity field.
 
 ## Bibliography
 

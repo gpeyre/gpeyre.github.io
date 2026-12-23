@@ -56,8 +56,8 @@ $$
  K(\theta)=D\phi(\theta)D\phi(\theta)^*.
 $$
 
-<p>The star denotes the Euclidean adjoint. The operator \(K\) is a <em>mobility</em>: it converts a loss gradient into a model velocity. A closed equation for \(z\) requires recovering \(K(\theta)\) from \(z\), possibly together with quantities fixed at initialization. The equation must hold for all smooth losses \(F\), rather than describe only one particular trajectory.</p>
-<p>The distinction matters for implicit bias. A reparameterized Euclidean flow generally is not Euclidean gradient flow in model space; the induced mobility records the geometry of the parameterization <a href="#ref-arora">[2]</a>, <a href="#ref-bah">[3]</a>. We should not call \(K\) itself a metric: where invertible on the relevant tangent space, it is the <em>inverse</em> metric.</p>
+<p>The star denotes the Euclidean adjoint. The operator \(K\) is a <em>mobility</em>: it converts a loss gradient into a model velocity. A closed equation for \(z\) requires recovering \(K(\theta)\) from \(z\), possibly together with quantities fixed at initialization. The same equation must describe every trajectory for every smooth loss \(F\).</p>
+<p>The distinction matters for implicit bias. A reparameterized Euclidean flow generally is not Euclidean gradient flow in model space; the induced mobility records the geometry of the parameterization <a href="#ref-arora">[2]</a>, <a href="#ref-bah">[3]</a>. Wherever \(K\) is invertible on the relevant tangent space, it represents the <em>inverse</em> of the metric.</p>
 
 ## Scalar factorization and conserved imbalance
 
@@ -80,7 +80,7 @@ $$
  \dot z=-\sqrt{\lambda^2+4z^2}\,F'(z).
 $$
 
-<p>All dependence on the factors has collapsed into one number \(\lambda\). For the square loss \(F(z)=\tfrac12(z-z_*)^2\), the represented model relaxes toward its target with a state-dependent speed. Balanced initialization means \(\lambda=0\), with mobility \(2|z|\); a nonzero imbalance removes its degeneracy at \(z=0\). This last observation concerns the scalar equation; it does not remove the rank assumptions in the matrix theorem below.</p>
+<p>All dependence on the factors has collapsed into one number \(\lambda\). For the square loss \(F(z)=\tfrac12(z-z_*)^2\), the represented model relaxes toward its target with a state-dependent speed. Balanced initialization means \(\lambda=0\), with mobility \(2|z|\); a nonzero imbalance removes its degeneracy at \(z=0\). For matrices we still need the rank assumptions in the next theorem.</p>
 
 ## Balanced matrix factorizations
 
@@ -140,7 +140,7 @@ $$
  A^\top A-B^\top B=\lambda I_r.
 $$
 
-<p>This is <em>relaxed balancedness</em> in <a href="#ref-intrinsic">[1]</a>: an exact isotropic imbalance, not an arbitrary small departure from balance. Proposition 1 makes \(\lambda\) constant. Let \(P_Z\) be the orthogonal projector onto the column space of \(Z\), and \(P_{Z^\top}\) the projector onto its row space.</p>
+<p>This is <em>relaxed balancedness</em> in <a href="#ref-intrinsic">[1]</a>. The imbalance must be exactly isotropic, regardless of its size. Proposition 1 makes \(\lambda\) constant. Let \(P_Z\) be the orthogonal projector onto the column space of \(Z\), and \(P_{Z^\top}\) the projector onto its row space.</p>
 <p id="theorem-2"><strong>Theorem 2 (relaxed-balanced intrinsic flow).</strong> For as long as both factors have full column rank, define</p>
 
 $$
@@ -194,7 +194,7 @@ $$
 ## Dependence on initialization
 
 <p>Once the conserved initialization label is fixed, the model has an autonomous equation. Its dynamics still depend on initialization: different \(\lambda\)'s produce different mobilities. Nor do arbitrary matrix-valued imbalances automatically lead to such a simple closed product flow. Our paper analyzes precisely when conservation laws provide enough information, with further results for deeper linear networks and path-lifted ReLU networks <a href="#ref-intrinsic">[1]</a>.</p>
-<p>Factorization changes the geometry of the flow and can thereby change optimization and implicit regularization <a href="#ref-gunasekar">[6]</a>. The companion post <a href="{{ '/blog/preparations/balanced-low-rank-conditioning.html' | relative_url }}">One low-rank matrix, many optimization speeds</a> asks a complementary question: among representations of the same matrix, which are best conditioned? <a href="{{ '/blog/preparations/sign-gradient-descent-geometry.html' | relative_url }}">The geometry of sign gradient descent</a> then changes the optimizer rather than the representation.</p>
+<p>Factorization changes the geometry of the flow and can thereby change optimization and implicit regularization <a href="#ref-gunasekar">[6]</a>. The companion post <a href="{{ '/blog/preparations/balanced-low-rank-conditioning.html' | relative_url }}">One low-rank matrix, many optimization speeds</a> asks a complementary question: among representations of the same matrix, which are best conditioned? In <a href="{{ '/blog/preparations/sign-gradient-descent-geometry.html' | relative_url }}">The geometry of sign gradient descent</a>, we keep the representation fixed and change the optimizer.</p>
 
 ## Bibliography
 

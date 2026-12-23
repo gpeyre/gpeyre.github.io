@@ -57,7 +57,7 @@ f(x(t))-f_\star
 \leq e^{-2\mu t}\bigl(f(x(0))-f_\star\bigr).
 $$
 
-This is a statement about the **objective value**, not necessarily convergence to a unique minimizer.
+The estimate controls the **objective value**. It leaves open whether the trajectory converges to a unique minimizer.
 
 <details class="blog-proof">
 <summary>Proof: differentiate the energy</summary>

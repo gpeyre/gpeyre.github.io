@@ -109,7 +109,7 @@ $$
 \boxed{M(x+a,y+a)=e^{k\cdot a}M(x,y).}
 $$
 
-The functions $$f_a,g_a$$ depend on the translation but not on the marginals. No symmetry or convexity of $$c$$ is assumed. The sufficient condition works in every dimension, even for degenerate costs; the hypotheses above are needed for the general converse.
+For each translation, the same functions $$f_a,g_a$$ work for all pairs of marginals. No symmetry or convexity of $$c$$ is assumed. The sufficient condition works in every dimension, even for degenerate costs; the hypotheses above are needed for the general converse.
 
 <details class="blog-proof">
 <summary>Proof: two-point marginals and mixed-Hessian compatibility</summary>

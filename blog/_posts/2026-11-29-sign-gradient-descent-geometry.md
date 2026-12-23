@@ -101,7 +101,7 @@ $$
 $$
 
 <p>At nonsmooth endpoint norms the flow is a differential inclusion. The following discrete argument works for any selected minimizing direction.</p>
-<aside class="note"><p><strong>Scaled is essential.</strong> The update here is \(x^+=x-\eta\|g\|_1\operatorname{sign}(g)\), not \(x^+=x-\eta\operatorname{sign}(g)\). The latter has a different speed and can oscillate with a fixed step even on a scalar quadratic. Work on signSGD, including stochastic and communication-efficient variants <a href="#ref-signsgd">[3]</a>, should not be read as a theorem about precisely the same algorithm without checking its scaling and assumptions.</p></aside>
+<aside class="note"><p><strong>Scaled is essential.</strong> We use \(x^+=x-\eta\|g\|_1\operatorname{sign}(g)\). Dropping the gradient norm gives the unscaled update \(x^+=x-\eta\operatorname{sign}(g)\). The latter has a different speed and can oscillate with a fixed step even on a scalar quadratic. Work on signSGD, including stochastic and communication-efficient variants <a href="#ref-signsgd">[3]</a>, should not be read as a theorem about precisely the same algorithm without checking its scaling and assumptions.</p></aside>
 
 <h2>Convergence rates and condition numbers</h2>
 <p>Assume that \(f\) has finite minimum \(f_*\) and satisfies</p>
@@ -145,7 +145,7 @@ $$
 
 <p>Integrate this scalar inequality. \(\square\)</p>
 </div></details>
-<p>The constants are global when the assumptions are global, and local only when the assumptions and invariance of the neighborhood are local. A positive Hessian at an isolated minimizer yields nearby constants. With a manifold of minimizers, one needs an appropriate local P–L property—for example from a smooth Morse–Bott structure—not merely a list of positive eigenvalues with all zero directions ignored.</p>
+<p>The constants are global when the assumptions are global, and local only when the assumptions and invariance of the neighborhood are local. A positive Hessian at an isolated minimizer yields nearby constants. For a manifold of minimizers we need a local P–L inequality, as one obtains, for example, under smooth Morse–Bott assumptions. Simply discarding the zero eigenvalues of the Hessian leaves this inequality to be proved.</p>
 
 <h2>Matrix-norm formulas for quadratic objectives</h2>
 <p>Take \(f(x)=\tfrac12 x^\top Hx\), with \(H\succ0\). The sharp constants are</p>
@@ -163,7 +163,7 @@ $$
  \mu_p(H)^{-1}=\|H^{-1}\|_{q\to p}.
 $$
 
-<p>Consequently \(\kappa_p(H)=\|H\|_{p\to q}\|H^{-1}\|_{q\to p}\), <em>not</em> in general the same-norm product \(\|H\|_{p\to p}\|H^{-1}\|_{p\to p}\).</p>
+<p>Consequently \(\kappa_p(H)=\|H\|_{p\to q}\|H^{-1}\|_{q\to p}\). In general, using the same norm on both sides gives a different product, \(\|H\|_{p\to p}\|H^{-1}\|_{p\to p}\).</p>
 <details class="blog-proof"><summary>Proof: positive quadratic forms reduce the bilinear supremum</summary><div class="blog-proof-body" markdown="1">
 <p>By duality, \(\|H\|_{p\to q}\) is the supremum of \(v^\top Hu\) over \(\|u\|_p,\|v\|_p\leq1\). Cauchy–Schwarz for the positive form \(H\) gives</p>
 
@@ -231,8 +231,8 @@ $$
 
 <h2 id="descent-paths">Numerical experiment: descent paths in two dimensions</h2>
 <p>The left panel shows the quadratic \(f_0(x)=\tfrac12(0.16x_1^2+x_2^2)\). The right panel shows the same quadratic rotated by \(45^\circ\): \(f_\theta(x)=f_0(R_\theta^\top x)\), where \(R_\theta\) is the rotation matrix. Five runs start at different points, and each starting point is rotated by the same angle as the quadratic. Follow a single color across the panels to compare runs with the same starting loss.</p>
-<p>The geometry slider changes the norm \(\ell^p\) used to take a step, not the objective or its contours. At \(p=1\), greedy descent moves along one coordinate at a time. At \(p=2\), each path on the right is a rotated copy of its counterpart on the left. At \(p=\infty\), scaled sign descent moves along a diagonal whenever both gradient components are nonzero. At the default step size, start A zigzags near the horizontal axis on the left, but its first step on the right lands on the long axis of the ellipses.</p>
-<p>Each run uses \(x_{k+1}=x_k+\eta\,d_p(\nabla f_\theta(x_k))\). The step-size slider sets a multiplier \(s\) from \(0.1\) to \(1.9\), with actual step size \(\eta=s/B_p\), where \(B_p=\max(1,2^{1-2/p})\) and \(1/\infty=0\). This is a common smoothness bound for both orientations, not necessarily the sharp \(L_p\): the largest Hessian eigenvalue is \(1\) and \(\|v\|_2^2\leq B_p\|v\|_p^2\) in two dimensions. The Euclidean reference uses the same multiplier with \(B_2=1\).</p>
+<p>Move the geometry slider to change the norm \(\ell^p\) used for each step. The objective and its contours stay fixed. At \(p=1\), greedy descent moves along one coordinate at a time. At \(p=2\), each path on the right is a rotated copy of its counterpart on the left. At \(p=\infty\), scaled sign descent moves along a diagonal whenever both gradient components are nonzero. At the default step size, start A zigzags near the horizontal axis on the left, but its first step on the right lands on the long axis of the ellipses.</p>
+<p>Each run uses \(x_{k+1}=x_k+\eta\,d_p(\nabla f_\theta(x_k))\). The step-size slider sets a multiplier \(s\) from \(0.1\) to \(1.9\), with actual step size \(\eta=s/B_p\), where \(B_p=\max(1,2^{1-2/p})\) and \(1/\infty=0\). This common smoothness bound for the two orientations may exceed the sharp constant \(L_p\). It follows from two facts: the largest Hessian eigenvalue is \(1\) and \(\|v\|_2^2\leq B_p\|v\|_p^2\) in two dimensions. The Euclidean reference uses the same multiplier with \(B_2=1\).</p>
 <p>Try \(p=2\) with a multiplier above \(1\): the iterates can cross the long axis from one step to the next even as the loss falls. With \(g=\nabla f_\theta(x)\) and \(x^+=x+\eta d_p(g)\), the quadratic upper bound and the identities for \(d_p\) give</p>
 
 $$

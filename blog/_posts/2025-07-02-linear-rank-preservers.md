@@ -249,9 +249,9 @@ If $$m=1$$ or $$n=1$$, a nonzero matrix has rank one. Rank preservation is then 
 
 ## Field and linearity assumptions {#the-field-and-the-scope-of-the-statement}
 
-Over $$\mathbb C$$, linearity means **complex** linearity. The transpose in the theorem is the ordinary transpose, not the conjugate transpose. If we allowed real-linear operators on complex matrices, entrywise conjugation would be another rank-preserving operation.
+Over $$\mathbb C$$, linearity means **complex** linearity. The transpose in the theorem interchanges rows and columns without conjugating the entries. If we allowed real-linear operators on complex matrices, entrywise conjugation would be another rank-preserving operation.
 
-Finally, rank preservation does not imply preservation of singular values, determinants, or eigenvalues. For instance, $$X\mapsto2X$$ preserves all ranks. The rigidity concerns the *form of the operator*, not the numerical values attached to a matrix.
+Finally, rank preservation does not imply preservation of singular values, determinants, or eigenvalues. For instance, $$X\mapsto2X$$ preserves all ranks. The theorem thus restricts the *form of the operator* while allowing these quantities to change.
 
 ## Geometry of rank-one subspaces {#the-geometric-reason}
 

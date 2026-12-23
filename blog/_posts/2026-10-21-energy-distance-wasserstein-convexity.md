@@ -297,7 +297,7 @@ $$
    -2\int\frac{x-y}{|x-y|}\,d\beta(y).
 $$
 
-Empirical averages give a particle method, with the self-term omitted. The appropriate particle metric is $$n^{-1}\sum_i\lvert\dot x_i\rvert^2$$; this explains why the velocity is $$n$$ times the negative ordinary gradient with respect to a single particle. Energy descent is meaningful, but it is not a proof of displacement convexity or global convergence.
+Empirical averages give a particle method, with the self-term omitted. The appropriate particle metric is $$n^{-1}\sum_i\lvert\dot x_i\rvert^2$$; this explains why the velocity is $$n$$ times the negative ordinary gradient with respect to a single particle. Proving displacement convexity or global convergence requires more than a decrease in energy along the trajectory.
 
 ## Numerical experimentation
 

@@ -223,7 +223,7 @@ $$
  \end{aligned}
 $$
 
-<p>The time slider follows their Wasserstein geodesic, not their linear mixture. The bandwidth slider makes the Gaussian components narrower or broader. We invert the two Gaussian-mixture CDFs numerically, then evaluate the intermediate density using</p>
+<p>The time slider interpolates the quantiles linearly, tracing the Wasserstein geodesic between the two mixtures. The bandwidth slider makes the Gaussian components narrower or broader. We invert the two Gaussian-mixture CDFs numerically, then evaluate the intermediate density using</p>
 
 $$
  \rho_t(Q_t(r))=
@@ -241,7 +241,7 @@ $$
 $$
 
 <p>Each term is bounded by evaluating its Gaussian at the closest point of the cell to its center. Taking the largest cell bound gives a global cap; for a single Gaussian, its peak is known exactly. The figure recomputes this bound for both mixtures when their counts or bandwidth change. The density plot uses a tight vertical range starting at zero; the right panel shows the corresponding quantiles.</p>
-<figure><iframe class="idea-experiment" data-experiment="caps" title="Wasserstein interpolation between Gaussian mixtures with independently adjustable component counts and a certified density cap" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=caps' | relative_url }}" loading="lazy"></iframe><figcaption>Source density in red, target in blue, and the interpolated density in teal. Both endpoint laws live on the whole real line; the plotted rank interval omits only \(2\times10^{-9}\) of the mass, without renormalization. The bound follows from the harmonic-density formula, rather than from a constraint imposed by a solver.</figcaption></figure>
+<figure><iframe class="idea-experiment" data-experiment="caps" title="Wasserstein interpolation between Gaussian mixtures with independently adjustable component counts and a certified density cap" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=caps' | relative_url }}" loading="lazy"></iframe><figcaption>Source density in red, target in blue, and the interpolated density in teal. Both endpoint laws live on the whole real line; the plotted rank interval omits only \(2\times10^{-9}\) of the mass, without renormalization. The harmonic-density formula gives the bound directly, with no constraint to enforce numerically.</figcaption></figure>
 
 ## References
 

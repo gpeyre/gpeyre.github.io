@@ -80,8 +80,8 @@
     <p id="flow-description">The instantaneous stretching axes turn in time. The matrices at different times generally do not commute, so the order of the small transformations matters.</p>
     <p class="definitions">I is the identity, J = [0, −1; 1, 0], H = [0, 1; 0, 0], V = [0, 0; 1, 0], D = diag(1, −1), and R(θ) is counterclockwise rotation by θ.</p>
   </section>
-  <p class="method" id="flow-method">Smooth flow: fourth-order Runge–Kutta (RK4), maximum step Δt = 1/120. The displayed step-halving difference compares Φ at Δt and Δt/2; it is a convergence diagnostic, not a rigorous error bound.</p>
-  <p class="method">The solid ellipse is the image of the unit circle, even when the particles start on a grid. The dashed amber ellipse uses exp(∫₀ᵗA(s) ds); it agrees for constant or pairwise-commuting A, but not in general. The matrix gap is ‖Φ − exp(∫A)‖<sub>F</sub>/‖Φ‖<sub>F</sub>. The determinant measures signed area, not the length of every vector.</p>
+  <p class="method" id="flow-method">Smooth flow: fourth-order Runge–Kutta (RK4), maximum step Δt = 1/120. Comparing Φ at Δt and Δt/2 helps us check convergence. A rigorous error bound would require further analysis.</p>
+  <p class="method">The solid ellipse is the image of the unit circle, even when the particles start on a grid. The dashed amber ellipse uses exp(∫₀ᵗA(s) ds). It agrees with the flow when A is constant or the matrices commute pairwise. Otherwise the two ellipses may differ. The matrix gap is ‖Φ − exp(∫A)‖<sub>F</sub>/‖Φ‖<sub>F</sub>. The determinant gives the signed area of the image of a unit square. Vectors in different directions can stretch by different amounts.</p>
   <noscript>Enable JavaScript to explore the linear flow and compare matrix schedules.</noscript>
 </main>
 <script src="flow-core.js"></script>

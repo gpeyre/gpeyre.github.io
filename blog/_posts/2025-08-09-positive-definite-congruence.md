@@ -131,7 +131,7 @@ We have proved both existence and uniqueness.
 
 *Step 2: show that the inverse is smooth*
 
-The forward map is polynomial, hence smooth. To prove smoothness of the inverse, we can examine its differential instead of differentiating an eigendecomposition.
+The forward map is polynomial, hence smooth. To prove smoothness of the inverse, we can differentiate the forward map directly, without having to differentiate an eigendecomposition.
 
 For a symmetric perturbation $$H$$,
 
@@ -163,7 +163,7 @@ The surrounding congruence transformations are invertible too, so $$D\Psi_Y(U)$$
 </div>
 </details>
 
-This argument also explains why repeated eigenvalues cause no problem: the relevant denominators are **sums** of positive eigenvalues, never their differences.
+Repeated eigenvalues cause no difficulty here. Each denominator is a **sum** of two positive eigenvalues, so it stays positive even when they coincide.
 
 ## A noncommuting example
 

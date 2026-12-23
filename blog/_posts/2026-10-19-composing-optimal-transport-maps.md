@@ -42,7 +42,7 @@ embedded_experiment: true
 
 Transport a distribution optimally to an intermediate distribution, then transport that one optimally to a final target. Is the resulting correspondence optimal between the original and final distributions? On the real line, yes: increasing maps compose into increasing maps. In higher dimensions, the answer is generally no.
 
-We compare the *direct endpoint displacement* of the composed map with the optimal cost, not the length of the route through the intermediate distribution. The composition may assign different endpoints from the optimal map. A two-dimensional Gaussian example shows why, and explains the distinction between monotone maps and gradients of convex functions. See [Remark 2.42 of my book](https://www.gpeyre.com/ot4ml/OT4ML/OT4ML.pdf#nameddest=thm.2.6.42) [[1]](#ref-book).
+We compare the cost of the *direct endpoint displacement* under the composed map with the optimal cost. The intermediate point enters only through the choice of endpoint. The composition may assign different endpoints from the optimal map. A two-dimensional Gaussian example shows why, and explains the distinction between monotone maps and gradients of convex functions. See [Remark 2.42 of my book](https://www.gpeyre.com/ot4ml/OT4ML/OT4ML.pdf#nameddest=thm.2.6.42) [[1]](#ref-book).
 
 <!--more-->
 
@@ -209,7 +209,7 @@ The following experiment fixes $$A=\operatorname{diag}(2,1)$$ and rotates the ei
 <iframe class="idea-experiment" data-experiment="composition" title="Composition of Gaussian optimal maps and its exact cost excess" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=composition' | relative_url }}" loading="lazy"></iframe>
 <figcaption markdown="1">
 
-Rotate the eigenbasis and watch the skew defect $$\|BA-(BA)^\top\|_{\mathrm F}$$, the exact expected Gaussian costs, and the cost-excess curve in the third panel. The plotted source points illustrate couplings of continuous Gaussian laws; the two finite displayed endpoint clouds need not coincide. The endpoints agree in distribution, not sample by sample.
+Rotate the eigenbasis and watch the skew defect $$\|BA-(BA)^\top\|_{\mathrm F}$$, the exact expected Gaussian costs, and the cost-excess curve in the third panel. The plotted source points illustrate couplings of continuous Gaussian laws; the two finite displayed endpoint clouds need not coincide. Both maps produce the same distribution of endpoints, although they may send a given source point to different locations.
 
 </figcaption>
 </figure>

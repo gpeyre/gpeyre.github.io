@@ -33,7 +33,7 @@ assert.match(article, /any 1-Lipschitz/);
 assert.match(article, /possibly unbounded/);
 assert.match(article, /including unbounded ones/);
 assert.match(article, /There is no bound on the amplitude/);
-assert.match(article, /upper bound, not an equality/);
+assert.match(article, /upper bound can be strict/);
 assert.ok(article.includes("|h(x)|\\le|x|"), "First moment justifies unbounded observable expectations");
 assert.ok(article.includes("W_1(Q,\\gamma)\\le S_\\gamma(Q)"), "Direct W1 bound has the correct direction");
 assert.ok(article.includes("\\inf_{\\pi\\in\\Pi(Q,\\gamma)}"), "W1 uses probability couplings");

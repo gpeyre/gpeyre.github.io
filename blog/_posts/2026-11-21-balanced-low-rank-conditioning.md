@@ -38,7 +38,7 @@ proofs: true
 embedded_experiment: true
 ---
 
-<p>Low-rank adaptation, or LoRA, trains a small matrix correction in factored form instead of updating every weight of a large model <a href="#ref-lora">[1]</a>. If this correction is \(AB\), replacing \((A,B)\) by \((sA,s^{-1}B)\) leaves it unchanged. However, its Euclidean optimization geometry depends on the factors.</p>
+<p>Low-rank adaptation, or LoRA, freezes the weights of a large model and trains the factors of a low-rank matrix correction <a href="#ref-lora">[1]</a>. If this correction is \(AB\), replacing \((A,B)\) by \((sA,s^{-1}B)\) leaves it unchanged. However, its Euclidean optimization geometry depends on the factors.</p>
 <p>Our work with Valérie Castin, Kimia Nadjahi, and Pierre Ablin <a href="#ref-balora">[2]</a> studies this redundancy through local conditioning and proposes a balancing method. For exact low-rank matrix recovery, every balanced factorization has the best possible positive Hessian condition number. The proof uses the Jacobian, a Sylvester operator, and two singular-value inequalities.</p>
 
 
@@ -54,14 +54,14 @@ f(A,B)=\tfrac12\|AB-Y\|_F^2,
 $$
 
 <p>We examine a minimizer satisfying \(AB=Y\); both factors necessarily have rank \(r\). For every invertible \(R\in\mathbb R^{r\times r}\), the pair \((AR,R^{-1}B)\) is another minimizer. Thus the Hessian has zero eigenvalues: moving along this factorization orbit changes the parameters without changing their product.</p>
-<p>The relevant Euclidean condition number uses the <em>positive</em> spectrum, not a ratio with a zero denominator:</p>
+<p>We therefore compute the Euclidean condition number on the <em>positive</em> spectrum, using the smallest positive eigenvalue in the denominator:</p>
 
 $$
 \kappa_+(H)=\frac{\lambda_{\max}(H)}{\lambda_{\min}^+(H)},
  \qquad H=\nabla^2 f(A,B).
 $$
 
-<p>This is a local quantity at an exact solution. It controls the quadratic behavior transverse to the minimizer manifold; it is not a statement that the nonconvex loss is globally strongly convex. Quotient and manifold viewpoints provide a broader language for handling these symmetries <a href="#ref-boumal">[3]</a>.</p>
+<p>This is a local quantity at an exact solution. It describes the quadratic behavior transverse to the minimizer manifold. Global strong convexity would preclude the multiple minimizers we just saw. Quotient and manifold viewpoints provide a broader language for handling these symmetries <a href="#ref-boumal">[3]</a>.</p>
 
 
 ## Hessian spectrum via a Sylvester operator
@@ -72,7 +72,7 @@ $$
 J(\Delta A,\Delta B)=\Delta A B+A\Delta B.
 $$
 
-<p>At an exact fit the residual vanishes, so the Hessian is simply \(H=J^*J\). Instead of writing its large block matrix, use the fact that \(J^*J\) and \(JJ^*\) have the same positive eigenvalues. The latter acts on a matrix \(E\) as</p>
+<p>At an exact fit the residual vanishes, so the Hessian is simply \(H=J^*J\). We can avoid forming the large block matrix because \(J^*J\) and \(JJ^*\) have the same positive eigenvalues. The latter acts on a matrix \(E\) as</p>
 
 $$
 JJ^*(E)=AA^\top E+E B^\top B.
@@ -183,7 +183,7 @@ $$
 
 <p>At an exact fit, \(2J^*J\) equals the true Hessian. Away from the solution, it is a positive-semidefinite local model: the true Hessian includes residual terms and can be indefinite. Balanced factors give condition number two throughout this experiment. Imbalanced factors approach a larger value.</p>
 <figure><iframe class="idea-experiment" data-experiment="lowrank" src="{{ '/blog/preparations/assets/optimization-geometry/index.html?topic=lowrank' | relative_url }}" title="Scalar factor gradient flow and ambient rank-one Gauss–Newton conditioning" loading="lazy" style="width:100%;height:1010px;border:0;"></iframe><figcaption>Colors match each trajectory to its spectral curves. In the singular-value plot, solid lines show \(\sigma_{\max}(J)\), dashed lines show \(\sigma_{\min}^+(J)\). Change the initial product or imbalance, then move the time slider or play the flow. The positive-factor branch is shown; exchanging the two factors reflects the trajectories.</figcaption></figure>
-<p>An imbalanced run can move faster along this scalar slice because its product has larger mobility \(2\sqrt{\lambda^2+4z^2}\). This does not contradict the conditioning result: the small singular values concern additional matrix directions, absent from the slice. Conditioning controls a worst-direction local comparison, not the speed ordering of these particular trajectories.</p>
+<p>An imbalanced run can move faster along this scalar slice because its product has larger mobility \(2\sqrt{\lambda^2+4z^2}\). This does not contradict the conditioning result: the small singular values concern additional matrix directions, absent from the slice. The condition number compares the largest and smallest positive curvatures of the local model. This ratio alone cannot rank the speeds of the scalar runs.</p>
 
 
 ## Balanced and hyperbalanced factorizations

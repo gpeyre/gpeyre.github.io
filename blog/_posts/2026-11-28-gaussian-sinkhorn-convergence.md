@@ -76,10 +76,10 @@ $$
  \end{aligned}
 $$
 
-<p>The associated density relative to \(\alpha\otimes\beta\) is \(e^{(f+g-c)/\varepsilon}\). The first update enforces the \(X\)-marginal; the second enforces the \(Y\)-marginal. Throughout this post, <em>one cycle means both updates</em>. After a full cycle, the second marginal is exactly \(\beta\), but the first generally is not yet \(\alpha\).</p>
+<p>The associated density relative to \(\alpha\otimes\beta\) is \(e^{(f+g-c)/\varepsilon}\). The first update enforces the \(X\)-marginal; the second enforces the \(Y\)-marginal. Throughout this post, <em>one cycle means both updates</em>. At the end of each cycle the second marginal is exactly \(\beta\). The second update generally moves the first marginal away from \(\alpha\) again.</p>
 
 <h2>Gaussian closure and the covariance recursion</h2>
-<p>Quadratic potentials whose Gibbs density is integrable produce Gaussian laws, and integrating a Gaussian produces another quadratic potential. Starting with an admissible centered Gaussian initialization therefore preserves centered Gaussian joint laws. The target covariances \(A,B\) do not evolve; the useful evolving quantities are the <em>conditional</em> covariances</p>
+<p>Quadratic potentials whose Gibbs density is integrable produce Gaussian laws, and integrating a Gaussian produces another quadratic potential. Starting with an admissible centered Gaussian initialization therefore preserves centered Gaussian joint laws. With the target covariances \(A,B\) fixed, we can follow the iteration through the <em>conditional</em> covariances</p>
 
 $$
  S_k=\operatorname{Cov}(X\mid Y),
@@ -133,7 +133,7 @@ $$
  -\tfrac12y^\top Q y\right).
 $$
 
-<p>Here \(P,Q\) are diagonal blocks of the joint <em>precision</em>, not marginal precisions. Completing the square gives \(S=P^{-1}\), \(R=Q^{-1}\). To make the \(X\)-marginal have covariance \(A\), its Schur complement must be \(A^{-1}\): thus \(P_{\rm new}=A^{-1}+\varepsilon^{-2}Q^{-1}\). The following \(Y\)-normalization similarly gives \(Q_{\rm new}=B^{-1}+\varepsilon^{-2}P_{\rm new}^{-1}\). This proves the recursion. Finally, total covariance applied to \(X=\varepsilon^{-1}S_kY+Z\), with independent \(Z\sim\mathcal N(0,S_k)\), gives \(\Sigma_k\).</p>
+<p>Here \(P,Q\) are the diagonal blocks of the joint <em>precision</em> matrix. Computing the marginal precisions requires a Schur complement. Completing the square gives \(S=P^{-1}\), \(R=Q^{-1}\). To make the \(X\)-marginal have covariance \(A\), its Schur complement must be \(A^{-1}\): thus \(P_{\rm new}=A^{-1}+\varepsilon^{-2}Q^{-1}\). The following \(Y\)-normalization similarly gives \(Q_{\rm new}=B^{-1}+\varepsilon^{-2}P_{\rm new}^{-1}\). This proves the recursion. Finally, total covariance applied to \(X=\varepsilon^{-1}S_kY+Z\), with independent \(Z\sim\mathcal N(0,S_k)\), gives \(\Sigma_k\).</p>
 <p><em>The fixed point.</em> Substituting the first update into the second shows that a fixed point satisfies \(S+\varepsilon^{-2}SBS=A\). Set</p>
 
 $$
@@ -188,7 +188,7 @@ $$
 </details>
 
 <h2>Fractional-linear iteration in one dimension</h2>
-<p>Now let \(\alpha=\mathcal N(0,a)\), \(\beta=\mathcal N(0,b)\), where \(a,b&gt;0\) are <em>variances</em>, not standard deviations. Write \(s_k&gt;0\) for the conditional variance. The two inversions collapse to</p>
+<p>In one dimension, take \(\alpha=\mathcal N(0,a)\) and \(\beta=\mathcal N(0,b)\), with <em>variances</em> \(a,b&gt;0\). Write \(s_k&gt;0\) for the conditional variance. The two inversions collapse to</p>
 
 $$
  s_{k+1}=F(s_k),\qquad
@@ -287,7 +287,7 @@ $$
 $$
 
 <p>This is a statement about <em>relative reduction of the cross-ratio error</em>. Other errors have the same asymptotic geometric factor, but their initial sizes and the requested absolute tolerance also affect iteration counts. At high temperature, \(q\sim\tau^{-4}\), so only a few cycles are needed.</p>
-<aside class="note"><p><strong>Which error, and which iterates?</strong> The factor \(q=\rho^4\) concerns centered Gaussian covariance errors per <em>full</em> cycle. The normalized dual objective gap is locally quadratic in this error, so its asymptotic factor is \(q^2=\rho^8=1-4\tau+O(\tau^2)\). Arbitrary noncentered Gaussian initializations can have slower mean modes, with factor \(\rho^2\). Centered marginals alone do not remove such modes; our centered quadratic initialization does.</p></aside>
+<aside class="note"><p><strong>Which error, and which iterates?</strong> The factor \(q=\rho^4\) concerns centered Gaussian covariance errors per <em>full</em> cycle. The normalized dual objective gap is locally quadratic in this error, so its asymptotic factor is \(q^2=\rho^8=1-4\tau+O(\tau^2)\). Arbitrary noncentered Gaussian initializations can have slower mean modes, with factor \(\rho^2\). These slower modes can persist even when both prescribed marginals are centered. Our choice of centered quadratic initialization eliminates them.</p></aside>
 <details class="blog-proof">
 <summary>Why the dual objective gap has the squared rate</summary>
 <div class="blog-proof-body" markdown="1">
@@ -323,7 +323,7 @@ $$
 </details>
 
 <h2>Numerical experiment: the coupling and its marginals</h2>
-<p>The experiment fixes \(\alpha=\beta=\mathcal N(0,1)\) and starts from \(s_0=2s_*\). In the left panel, the horizontal coordinate is \(x\) and the vertical coordinate is \(y\): the ellipse represents their <em>joint</em> Gaussian coupling, not a cloud of two-dimensional source or target points. The curve above it is the density of its \(x\)-marginal, on the same horizontal scale. The curve to its left is the density of its \(y\)-marginal, on the same vertical scale, drawn sideways. Solid teal is the current iterate; dashed gray is the exact entropic solution at the selected \(\varepsilon\).</p>
+<p>The experiment fixes \(\alpha=\beta=\mathcal N(0,1)\) and starts from \(s_0=2s_*\). The ellipse on the left is a contour of the <em>joint</em> Gaussian density. The horizontal axis shows the source coordinate \(x\) and the vertical axis the target coordinate \(y\). The curve above it is the density of its \(x\)-marginal, on the same horizontal scale. The curve to its left is the density of its \(y\)-marginal, on the same vertical scale, drawn sideways. Solid teal is the current iterate; dashed gray is the exact entropic solution at the selected \(\varepsilon\).</p>
 <p>Move the iteration slider through integer full cycles, each consisting of both marginal corrections. Because we observe just after the \(Y\)-normalization, the left-hand marginal already equals \(\beta\): its solid and dashed curves coincide. The top marginal generally differs from \(\alpha\), then approaches it. The right panel plots its variance error</p>
 
 $$
@@ -331,9 +331,9 @@ $$
  \qquad \widetilde a_k=s_k+s_k^2/\varepsilon^2,
 $$
 
-<p>on a logarithmic vertical scale, with a dot at the selected cycle. For these centered Gaussian marginals, \(E_k=0\) is equivalent to having the correct first marginal; it is a variance diagnostic, not a general distance between probability measures. Lowering \(\varepsilon\) makes the optimal ellipse thinner and the error decay slower. The displayed cycle range adapts to include a millionfold reduction of the cross-ratio error; its numerical tick labels give the actual number of cycles. This is not an identical tolerance on \(E_k\).</p>
+<p>on a logarithmic vertical scale, with a dot at the selected cycle. A centered Gaussian on the line is determined by its variance, so \(E_k=0\) exactly when the first marginal is correct. For general laws, different distributions can have the same variance. Lowering \(\varepsilon\) makes the optimal ellipse thinner and the error decay slower. The horizontal axis shows cycle counts. Its range adjusts to allow a millionfold decrease in the cross-ratio error. The corresponding decrease in \(E_k\) can be different.</p>
 <iframe class="idea-experiment" data-experiment="gaussian" src="{{ '/blog/preparations/assets/ot-lab/index.html' | relative_url }}?topic=gaussian" title="Gaussian Sinkhorn coupling with aligned one-dimensional marginals and marginal convergence error" loading="lazy"></iframe>
-<p class="caption">Both ellipses have Mahalanobis radius \(2\), enclosing \(1-e^{-2}\approx86.5\%\) of their respective joint laws. The spatial axes stay fixed at \([-4.5,4.5]\), with equal units in \(x\) and \(y\); the marginal-density scales also stay fixed. Tails outside this window are omitted without renormalization. The coupling, marginal densities and errors are evaluated from the exact Gaussian formulas, not from samples. Lines in the error plot connect integer-cycle values. Changing \(\varepsilon\) changes the initialization \(s_0=2s_*\), while retaining the selected cycle if it remains in range.</p>
+<p class="caption">Both ellipses have Mahalanobis radius \(2\), enclosing \(1-e^{-2}\approx86.5\%\) of their respective joint laws. The spatial axes stay fixed at \([-4.5,4.5]\), with equal units in \(x\) and \(y\); the marginal-density scales also stay fixed. Tails outside this window are omitted without renormalization. We compute the coupling, both marginal densities and the errors directly from the exact Gaussian formulas. Lines in the error plot connect integer-cycle values. Changing \(\varepsilon\) changes the initialization \(s_0=2s_*\), while retaining the selected cycle if it remains in range.</p>
 
 <h2>Comparison with worst-case contraction bounds</h2>
 <p>Classical Sinkhorn analysis uses the Hilbert projective metric <a href="#ref-franklin">[4]</a>, <a href="#ref-book">[5]</a>. For a bounded cost with oscillation \(C=\sup c-\inf c\), the kernel \(K=e^{-c/\varepsilon}\) has projective diameter at most \(2C/\varepsilon\). Birkhoff’s theorem then gives the full-cycle contraction bound</p>
@@ -344,12 +344,12 @@ $$
  1-\overline q_{\mathrm H}\sim4e^{-C/\varepsilon}.
 $$
 
-<p>The exponentially small quantity is the <em>improvement</em> \(1-\overline q_{\mathrm H}\), not the contraction factor itself: that factor approaches one. This elementary guarantee can lead to a cycle count of order \(e^{C/\varepsilon}\log(1/\eta)\). For half-squared distance on a common ball of radius \(R\), one can take \(C\le2R^2\).</p>
-<p>This is a worst-case bound, not a prediction that every instance is exponentially slow. It uses extreme kernel ratios and ignores the geometry of the marginals. Moreover, Gaussian supports are unbounded, so the bounded-cost estimate is actually vacuous for them. The Gaussian calculation instead uses the form of the marginals: its decay exponent is proportional to \(\varepsilon\), not exponentially small in \(1/\varepsilon\).</p>
+<p>The contraction factor approaches one. Its distance from one, \(1-\overline q_{\mathrm H}\), is exponentially small. This elementary guarantee can lead to a cycle count of order \(e^{C/\varepsilon}\log(1/\eta)\). For half-squared distance on a common ball of radius \(R\), one can take \(C\le2R^2\).</p>
+<p>Individual problems can converge much faster than this worst-case estimate suggests. It uses extreme kernel ratios and ignores the geometry of the marginals. Moreover, Gaussian supports are unbounded, so the bounded-cost estimate is actually vacuous for them. Using the Gaussian form of the marginals gives a decay exponent proportional to \(\varepsilon\), much larger than an exponentially small rate in \(1/\varepsilon\).</p>
 
 <h2>Convergence rates under structural assumptions on the marginals</h2>
 <p>Replacing \(\tfrac12|x-y|^2\) by \(-\langle x,y\rangle\) subtracts fixed marginal integrals, so it preserves the optimizer and the temperature. For this bilinear cost, Chizat, Delalande, and Vaškevičius <a href="#ref-chizat">[3, Theorems 1.1–1.2]</a> prove substantially sharper bounds. With compact supports, a convex source domain, and a log-concave source density, their dual-gap bound has a full-cycle factor of the form \(1-c_0\varepsilon\) at low temperature, where \(c_0&gt;0\) depends on the fixed problem geometry. The target marginal need not have a density.</p>
-<p>For a source density bounded above and below by positive constants on a compact convex domain, they obtain a global \(1-c_1\varepsilon^2\) factor, improving eventually to \(1-c_2\varepsilon\). These are structural assumptions, not a claim that smoothness alone always suffices. Their Gaussian example separately establishes the sharp linear dependence on temperature for the asymptotic dual-gap rate; it is not an application of their compact-support theorem.</p>
+<p>For a source density bounded above and below by positive constants on a compact convex domain, they obtain a global \(1-c_1\varepsilon^2\) factor, improving eventually to \(1-c_2\varepsilon\). Their argument uses these bounds on the density and the geometry of its support. Smoothness alone would leave both conditions open. In a separate calculation for Gaussians, outside the compact-support setting, they show that the linear dependence on temperature is sharp for the asymptotic dual-gap rate.</p>
 <p>For Gaussian marginals, the covariance recursion gives a better rate than the worst-case kernel estimate. The results above show how assumptions on other marginals can also improve that estimate.</p>
 
 <h2>References</h2>

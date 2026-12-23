@@ -163,7 +163,7 @@ $$
  =2\eta\sigma^2G+2\eta\mathcal T(\Sigma_\eta).
 $$
 
-<p>This is an exact <em>linear</em> matrix equation for \(\Sigma_\eta\). The step-size condition is sufficient, not asserted to be sharp for every feature distribution.</p>
+<p>This is an exact <em>linear</em> matrix equation for \(\Sigma_\eta\). The step-size condition suffices for this conclusion and may be conservative for some feature distributions.</p>
 
 <details class="blog-proof">
 
@@ -210,7 +210,7 @@ $$
  G\Sigma_\eta+\Sigma_\eta G\simeq2\eta\sigma^2G.
 $$
 
-<p>The solution is \(\eta\sigma^2I\). Both the restoring force and the injected-noise covariance contain the same \(G\), and they cancel in the stationary balance. This is a feature of this noise model, not a universal property of SGD.</p>
+<p>The solution is \(\eta\sigma^2I\). Both the restoring force and the injected-noise covariance contain the same \(G\), and they cancel in the stationary balance. With a different noise model, this cancellation can fail.</p>
 <p id="theorem-3"><strong>Theorem 3 (small-step covariance expansion).</strong> As \(\eta\to0\),</p>
 
 $$
@@ -249,7 +249,7 @@ $$
  \mathcal L(D)=2\sigma^2\mathcal T(I).
 $$
 
-<p>This proves the expansion and the entrywise expression. Repeated compositions of \(\mathcal T\) do not require higher moments of \(X\): they are compositions of an already defined linear operator, not higher powers of the same sampled feature.</p>
+<p>This proves the expansion and the entrywise expression. The coefficients of \(\mathcal T\) already include the expectation over \(X\). Repeated applications use those same averaged coefficients, so no higher moments are needed.</p>
 
 <details class="blog-proof">
 
@@ -337,7 +337,7 @@ $$
 </details>
 
 <p>The denominator shows a stability limit that the first-order approximation misses. As \(\eta\lambda(d+2)\) approaches one, the second moment blows up, even though the mean recursion may still be stable.</p>
-<aside class="note"><p><strong>Gaussian features do not imply Gaussian iterates.</strong> The update multiplies the current error by a random matrix and adds a random vector. These formulas describe its exact covariance, not an exact Gaussian invariant law. A covariance ellipse below is a second-moment summary, not a density contour or a claimed probability region.</p></aside>
+<aside class="note"><p><strong>Gaussian features do not imply Gaussian iterates.</strong> The update multiplies the current error by a random matrix and adds a random vector. The formulas give the exact covariance even when the invariant law is non-Gaussian. The ellipses below summarize second moments. Interpreting them as density contours or assigning a probability to their interiors would require further information about the law.</p></aside>
 
 ## Transient covariance and curvature dependence
 
@@ -386,9 +386,9 @@ $$
 
 ## Numerical experimentation
 
-<p>The figure uses two-dimensional Gaussian features with eigenvalues \(1\) and \(1/\kappa\), observation-noise variance \(\sigma^2=1\), and initialization \(\theta_*\). Vary the curvature ratio \(\kappa\), the safe step fraction \(\eta R\), and the number of iterations. The exact covariance is computed from the moment recursion, not estimated from Monte Carlo runs.</p>
+<p>The figure uses two-dimensional Gaussian features with eigenvalues \(1\) and \(1/\kappa\), observation-noise variance \(\sigma^2=1\), and initialization \(\theta_*\). Vary the curvature ratio \(\kappa\), the safe step fraction \(\eta R\), and the number of iterations. We compute the exact covariance directly from the moment recursion, without Monte Carlo sampling.</p>
 <iframe class="idea-experiment" data-experiment="sgd" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=sgd' | relative_url }}" title="Covariance of constant-step least-squares SGD" loading="lazy"></iframe>
-<p class="caption">All variances are divided by \(\eta\sigma^2\), so the first-order stationary approximation is the unit circle. Solid curves show exact moments; dashed curves show the first-order transient. The stationary comparison includes the second-order expansion, with relative errors measured in Frobenius norm. The safe bound \(\eta R&lt;1\) is sufficient, not necessarily the exact stability threshold for anisotropic features.</p>
+<p class="caption">All variances are divided by \(\eta\sigma^2\), so the first-order stationary approximation is the unit circle. Solid curves show exact moments; dashed curves show the first-order transient. The stationary comparison includes the second-order expansion, with relative errors measured in Frobenius norm. The bound \(\eta R&lt;1\) guarantees stability. For anisotropic features the actual threshold may be higher.</p>
 
 ## Extensions beyond homoscedastic least squares
 
@@ -402,7 +402,7 @@ $$
  GS+SG=2C,\qquad GD+DG=2\mathcal T(S).
 $$
 
-<p>The first term need not be isotropic. It is the alignment of \(C\) with \(G\), not quadraticity alone, that produced our cancellation.</p>
+<p>The first term need not be isotropic. The loss is still quadratic. The earlier cancellation relied on \(C\) being proportional to \(G\).</p>
 <p><em>Nonquadratic objectives.</em> Dieuleveut, Durmus, and Bach <a href="#ref-dieuleveut">[1, Proposition 2 and Theorem 4]</a> establish invariant-law convergence and small-step moment expansions under suitable strong-convexity, regularity, and noise assumptions. Their leading second moment solves a Lyapunov equation involving the Hessian and the gradient-noise covariance at the minimizer. Unlike least squares, nonlinear objectives generally also have a step-size-dependent stationary mean bias. Their theory is broader; the direct argument here needs only the stated least-squares moment assumptions.</p>
 <p><em>Averaging iterates is a different question.</em> We have studied the covariance of a single late iterate. The covariance of \(\bar\theta_n=n^{-1}\sum_{k=1}^n\theta_k\) also depends on correlations between times. In general, it is not \(\Sigma_\eta/n\). Precise least-squares averaging results appear in <a href="#ref-defossez">[2]</a>, and the general Markov-chain approach also analyzes this distinction <a href="#ref-dieuleveut">[1]</a>.</p>
 <p>These finite-step effects also motivate our work on diffusion discretization <a href="#ref-hurault">[5]</a>. The leading continuous approximation gives an isotropic noise floor. The finite-step correction accounts for its dependence on feature geometry.</p>

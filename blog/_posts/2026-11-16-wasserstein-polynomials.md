@@ -43,7 +43,7 @@ keywords:
 proofs: true
 ---
 
-<p>A probability measure is a convenient representation of a point cloud: its number of points may vary, and their ordering should not matter. In a mean field game, we likewise describe a population by the distribution of its states rather than a list of individuals. What should play the role of a polynomial when the input is a probability distribution?</p>
+<p>A probability measure is a convenient representation of a point cloud: its number of points may vary, and their ordering should not matter. In a mean field game, for instance, we summarize the states of all individuals by their distribution. What should play the role of a polynomial when the input is a probability distribution?</p>
 
 <p>We can take finite products and linear combinations of expectations of continuous features. On a compact ground space, these expressions approximate <em>every continuous functional of a probability measure</em>, uniformly over all measures. This follows directly from Stone–Weierstrass, and leads to approximation results for networks based on averaged features. The same material appears in the “Measure-to-Vector Maps on Wasserstein Space” section of my book <a href="#ref-book">[1]</a>.</p>
 
@@ -90,9 +90,9 @@ $$
 P_\Phi(\mu)=\int_{K^r}\Phi(x_1,\ldots,x_r)\,d\mu^{\otimes r}.
 $$
 
-<p>Equivalently, draw independent \(X_1,\ldots,X_r\) with law \(\mu\), and take \(\mathbb E\Phi(X_1,\ldots,X_r)\). The order counts how many particles interact; it does not count powers of their spatial coordinates. Symmetrizing \(\Phi\) leaves \(P_\Phi\) unchanged. Lower-order terms can be included by adding dummy variables, since \(\mu(K)=1\).</p>
+<p>Equivalently, draw independent \(X_1,\ldots,X_r\) with law \(\mu\), and take \(\mathbb E\Phi(X_1,\ldots,X_r)\). The order counts the particles in the interaction, regardless of the powers of their coordinates in the kernel. Symmetrizing \(\Phi\) leaves \(P_\Phi\) unchanged. Lower-order terms can be included by adding dummy variables, since \(\mu(K)=1\).</p>
 
-<p>Why call this a polynomial? Along a mixture \(\mu_t=(1-t)\mu+t\nu\), the value \(P_\Phi(\mu_t)\) is an ordinary polynomial in \(t\), of degree at most \(r\): simply expand the \(r\) factors of \(\mu_t^{\otimes r}\). This is a statement about <em>mixing measures</em>, not about moving their particles along a Wasserstein geodesic.</p>
+<p>Why call this a polynomial? Along a mixture \(\mu_t=(1-t)\mu+t\nu\), the value \(P_\Phi(\mu_t)\) is an ordinary polynomial in \(t\), of degree at most \(r\): simply expand the \(r\) factors of \(\mu_t^{\otimes r}\). The polynomial dependence comes from <em>mixing measures</em>; moving particles along a Wasserstein geodesic gives a different interpolation in general.</p>
 
 <p>Every moment monomial is such an interaction, with \(\Phi(x_1,\ldots,x_r)=\prod_j\phi_j(x_j)\). A general continuous kernel need not be an exact finite sum of these separated products. However, Stone–Weierstrass on \(K^r\) approximates it by such sums; integration preserves the uniform error. The two classes therefore have the same uniform closure.</p>
 

@@ -61,7 +61,7 @@ The interactive example uses weights $$(0.3,0.4,0.3)$$ and means $$m_1=(-3,-2.3)
 
 The two panels share their source points, target points, and spatial scale. **Blue, cyan, and brown encode the destination**, consistently in both panels. A particle can therefore change color between the two maps if it is assigned to a different mode. “Highlight mode changes” makes these particles stand out.
 
-For overlapping Gaussians, color means the most probable component given the endpoint—not an intrinsic, uniquely recoverable latent label. In the Dirac limit, it is exactly the identity of the destination atom.
+Where the Gaussians overlap, several components could have produced the same endpoint. Its color indicates the most probable component given that endpoint. In the Dirac limit, it is exactly the identity of the destination atom.
 
 ## The probability-flow ODE {#diffusion-reverse-a-deterministic-probability-flow}
 
@@ -202,7 +202,7 @@ $$
 \int\|T_{\mathrm{diff}}(x)-x\|^2\,\mathrm d\mu(x).
 $$
 
-There are special cases of equality—for example, transport between a standard Gaussian and a single isotropic Gaussian. The point is not that diffusion can never be optimal, but that its construction does not impose optimality.
+There are special cases of equality—for example, transport between a standard Gaussian and a single isotropic Gaussian. Diffusion can give the optimal map in these cases, although the construction itself imposes no optimality condition.
 
 ## Numerical discretization {#what-the-numerical-figure-computes}
 
@@ -217,8 +217,8 @@ $$
 \sum_i\|x_i-y_{\pi(i)}\|^2
 $$
 
-using the Hungarian algorithm, and draws the straight segments $$x_i\to y_{\pi^\star(i)}$$. It is exact OT **between these two empirical measures**, not a closed-form evaluation of the continuous Brenier map.
+using the Hungarian algorithm, and draws the straight segments $$x_i\to y_{\pi^\star(i)}$$. The algorithm solves OT exactly **between these two empirical measures**. Finding a closed formula for the continuous Brenier map is a separate problem.
 
 Reusing the same endpoints ensures that both panels have exactly the same empirical target, so the reported mean squared costs are directly comparable. The identity matching is feasible, hence the optimal-assignment cost cannot exceed the diffusion cost. In the Dirac limit, both panels also have identical counts at each atom; those finite-sample proportions approximate the prescribed weights.
 
-The difference comes from the assignment rule, rather than from the source or target measures.
+Both panels use the same source and target clouds. What changes is the assignment of endpoints.

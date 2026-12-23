@@ -73,7 +73,7 @@ $$
 $$
 
 
-<p>The same calculation applies to noncompactly supported functions when the terms are integrable and the boundary term vanishes. In particular it applies to polynomials under a Gaussian. Choosing \(f(x)=1,x,x^2,x^3\) gives, successively, its first four moment identities. For a general candidate law, the first two tests only check its mean and second moment; they do not characterize its shape.</p>
+<p>The same calculation applies to noncompactly supported functions when the terms are integrable and the boundary term vanishes. In particular it applies to polynomials under a Gaussian. Choosing \(f(x)=1,x,x^2,x^3\) gives, successively, its first four moment identities. Laws with very different shapes can agree in their mean and second moment and thus give the same results for the first two tests.</p>
 <p>For \(Z\sim\mathcal N(m,\sigma^2)\), with \(\sigma>0\), the corresponding identity is</p>
 
 
@@ -116,7 +116,7 @@ $$
 
 
 <p>Zero is at the vertical center: positive residuals extend upward, negative ones downward. A small sketch of \(f\) appears below each bar. To make every test's variation visible, its bar uses a separate fixed scale \(c_f\), calibrated over the full two-slider range, and displays \(R_f/c_f\). These scales do not change when a slider moves. Bar heights are therefore <em>not</em> directly comparable across tests; the numerical details give the unscaled expectations and scale factors. The function sketches also use their own vertical scales.</p>
-<figure><iframe class="idea-experiment" data-experiment="stein" title="Gaussian mixtures and signed Stein residuals with separation and position controls" src="{{ '/blog/preparations/assets/stein-operator/index.html' | relative_url }}" loading="lazy" style="width:100%;height:950px;border:0;"></iframe><figcaption>Move and separate the bumps, then reset to the standard Gaussian to see all bars return to zero. The plotted values are expectations of \(f'-xf\), not of \(f\) alone. Expectations are computed analytically from Gaussian moments and characteristic functions, rather than estimated from random samples.</figcaption></figure>
+<figure><iframe class="idea-experiment" data-experiment="stein" title="Gaussian mixtures and signed Stein residuals with separation and position controls" src="{{ '/blog/preparations/assets/stein-operator/index.html' | relative_url }}" loading="lazy" style="width:100%;height:950px;border:0;"></iframe><figcaption>Move and separate the bumps, then reset to the standard Gaussian to see all bars return to zero. Each bar shows the expectation of \(f'-xf\) on its own scale; the sketch underneath shows \(f\). We compute these expectations analytically from Gaussian moments and characteristic functions, without sampling.</figcaption></figure>
 <p>For example, the tests \(f=1\) and \(f=x\) have residuals \(-\mathbb E X\) and \(1-\mathbb E X^2\). The next two, \(f=x^2-1\) and \(f=x^3-3x\), give \(3\mathbb E X-\mathbb E X^3\) and \(6\mathbb E X^2-\mathbb E X^4-3\). They probe more than the mean and variance. A finite panel of tests is not a certificate that an arbitrary distribution is Gaussian; the following characterization requires an entire function class.</p>
 
 <h2 id="gaussian-characterization">Characterization of the Gaussian law</h2>
@@ -129,7 +129,7 @@ $$
 $$
 
 
-<p>No moment assumption on \(Q\) is needed in this statement: both \(f'\) and \(xf\) are bounded and compactly supported. The condition is an infinite family of identities, not a finite list of moment constraints.</p>
+<p>No moment assumption on \(Q\) is needed in this statement: both \(f'\) and \(xf\) are bounded and compactly supported. The characterization requires the identity for an infinite family of tests. Matching finitely many moments would leave other laws possible.</p>
 <details class="blog-proof">
 <summary>Proof: solve the first-order equation for centered tests</summary>
 <div class="blog-proof-body" markdown="1">
@@ -230,7 +230,7 @@ $$
 </div>
 </details>
 
-<p>The assumptions have a purpose. On a smooth bounded domain, test fields extending to the boundary produce the boundary term \(\int_{\partial\Omega}pf\cdot n\); it must vanish. On a disconnected support, local tests cannot determine how much probability lies in each component. For a singular or discrete target, \(\nabla\log p\) is not available in this form; other Stein operators are needed. For instance, the Poisson law with mean \(\lambda\) satisfies \(\mathbb E[\lambda f(N+1)-Nf(N)]=0\) for bounded \(f\), by shifting the summation index. The extension is to general distributions through suitable operators, not through a density formula that applies to every measure <a href="#ref-ley">[2]</a>.</p>
+<p>The assumptions have a purpose. On a smooth bounded domain, test fields extending to the boundary produce the boundary term \(\int_{\partial\Omega}pf\cdot n\); it must vanish. On a disconnected support, local tests cannot determine how much probability lies in each component. For a singular or discrete target, \(\nabla\log p\) is not available in this form; other Stein operators are needed. For instance, the Poisson law with mean \(\lambda\) satisfies \(\mathbb E[\lambda f(N+1)-Nf(N)]=0\) for bounded \(f\), by shifting the summation index. To extend Stein’s method to general distributions, one adapts the operator to the law. This avoids assuming a density formula valid for every measure <a href="#ref-ley">[2]</a>.</p>
 <p>For \(P=\mathcal N(m,\Sigma)\), with \(\Sigma\) positive definite, the formula specializes to</p>
 
 
@@ -351,7 +351,7 @@ $$
 $$
 
 
-<p>These estimates depend on the Lipschitz constant, not on \(\|h\|_\infty\). Thus \(f_h\) is admissible in \(S_\gamma\). Integrating its equation against the probability measure \(Q\) gives</p>
+<p>The Lipschitz constant alone controls these estimates, even when \(\|h\|_\infty\) is infinite. Thus \(f_h\) is admissible in \(S_\gamma\). Integrating its equation against the probability measure \(Q\) gives</p>
 
 
 $$
@@ -368,7 +368,7 @@ $$
 </div>
 </details>
 
-<p>The observable \(h\) and the Stein test function \(f\) play different roles: \(h\) is merely 1-Lipschitz, while both \(f\) and \(f'\) are bounded. The result is an upper bound, not an equality. For example, \(S_\gamma(\delta_0)=1\), attained by \(f(x)=\tanh x\), whereas \(W_1(\delta_0,\gamma)=\mathbb E_\gamma|X|=\sqrt{2/\pi}\).</p>
+<p>The observable \(h\) and the Stein test function \(f\) play different roles: \(h\) is merely 1-Lipschitz, while both \(f\) and \(f'\) are bounded. The upper bound can be strict. For example, \(S_\gamma(\delta_0)=1\), attained by \(f(x)=\tanh x\), whereas \(W_1(\delta_0,\gamma)=\mathbb E_\gamma|X|=\sqrt{2/\pi}\).</p>
 
 <h3 id="fisher-information">An L² unit ball: relative Fisher information</h3>
 <p>Suppose now that \(q,p\) are positive \(C^1\) densities on the same connected domain. Take the candidate-dependent unit ball</p>
@@ -400,7 +400,7 @@ $$
 </div>
 </details>
 
-<p>Thus Fisher information is the <em>square</em> of this Stein discrepancy, not the discrepancy itself. It measures the mismatch of the two scores, averaged under \(q\). For example,</p>
+<p>Thus relative Fisher information is the <em>square</em> of this Stein discrepancy. It measures the mismatch of the two scores, averaged under \(q\). For example,</p>
 
 
 $$
@@ -410,7 +410,7 @@ Q=\mathcal N(m,\sigma^2),\quad P=\mathcal N(0,1)
 $$
 
 
-<p>To check the formula, write \(X=m+\sigma Z\): then \(s_q(X)-s_p(X)=m+(\sigma-\sigma^{-1})Z\). More generally, using an \(L^r(q)\) unit ball, with \(1\lt r\lt\infty\), gives the \(L^{r'}(q)\) norm of the score difference, where \(1/r+1/r'=1\). These are score-based discrepancies, not generally Csiszár \(f\)-divergences.</p>
+<p>To check the formula, write \(X=m+\sigma Z\): then \(s_q(X)-s_p(X)=m+(\sigma-\sigma^{-1})Z\). More generally, using an \(L^r(q)\) unit ball, with \(1\lt r\lt\infty\), gives the \(L^{r'}(q)\) norm of the score difference, where \(1/r+1/r'=1\). These discrepancies compare scores and generally fall outside the class of Csiszár \(f\)-divergences.</p>
 <p>This also explains <em>score matching</em> <a href="#ref-score-matching">[4]</a>. Under sufficient regularity, integrability of the displayed terms, and vanishing boundary terms, expanding the square gives</p>
 
 
@@ -486,7 +486,7 @@ $$
 
 
 <p>It requires only the sample locations, the target score, and kernel derivatives. The diagonal terms are included, and the result is nonnegative. The off-diagonal unbiased estimator used in statistical testing is a different quantity and can be negative.</p>
-<p>A caution: not every kernel gives a separating discrepancy, and even separation does not imply that a vanishing discrepancy forces weak convergence. Gorham and Mackey give counterexamples for commonly used kernels and conditions under which other kernels do control convergence <a href="#ref-gorham">[7]</a>. The test space is a mathematical choice, not just a plotting parameter.</p>
+<p>A caution: not every kernel gives a separating discrepancy, and even separation does not imply that a vanishing discrepancy forces weak convergence. Gorham and Mackey give counterexamples for commonly used kernels and conditions under which other kernels do control convergence <a href="#ref-gorham">[7]</a>. What a small discrepancy tells us about the distribution therefore depends on the test space.</p>
 
 <h2 id="entropy-dissipation">Relative entropy and Langevin evolution</h2>
 <p>The Fisher example has a useful interpretation in optimal transport. For smooth positive densities on \(\mathbb R^d\) with finite \(\operatorname{KL}(q\mid p)\), let \(q_t=(\mathrm{Id}+tf)_\#q\) for a smooth compactly supported vector field \(f\). Differentiating relative entropy at \(t=0\) gives</p>

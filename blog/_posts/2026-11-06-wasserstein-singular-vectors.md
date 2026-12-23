@@ -74,7 +74,7 @@ $$
  \qquad \lambda,\mu>0.
 $$
 
-<p>One can fix scale by \(\|C\|_\infty=\|D\|_\infty=1\), where the norm is the <em>entrywise maximum</em>, not a matrix operator norm. These equations resemble left and right singular-vector equations, but the maps are nonlinear. The unknown vectors have become distance matrices.</p>
+<p>We can fix the scale by imposing \(\|C\|_\infty=\|D\|_\infty=1\). Here we use the <em>entrywise maximum</em>; a matrix operator norm would give a different convention. These equations resemble left and right singular-vector equations, but the maps are nonlinear. The unknown vectors have become distance matrices.</p>
 
 
 ## Monotonicity, homogeneity, and Lipschitz continuity {#three-simple-properties-do-much-of-the-work}
@@ -125,7 +125,7 @@ $$
  \qquad\tau>0,
 $$
 
-<p>where \(R\) is a norm; define \(\Phi_b^\tau\) similarly. This term separates distinct histograms even when the ground cost has zero directions. Its sup-norm Lipschitz bound is \(1+\tau\max_{i,j}R(a_i-a_j)\), rather than the raw constant one.</p>
+<p>where \(R\) is a norm; define \(\Phi_b^\tau\) similarly. This term separates distinct histograms even when the ground cost has zero directions. Adding the regularization term changes the sup-norm Lipschitz bound from one to \(1+\tau\max_{i,j}R(a_i-a_j)\).</p>
 <p id="theorem-1"><strong>Theorem 1 (regularized self-consistency).</strong> Assume the normalized rows are pairwise distinct and the normalized columns are pairwise distinct. For every \(\tau&gt;0\), there are genuine metric matrices \(C,D\), positive off the diagonal, and positive numbers \(\lambda,\mu\), such that</p>
 
 $$
@@ -183,7 +183,7 @@ $$
 
 ## Translation invariance and reference cost profiles {#translations-scales-and-an-exact-reference-geometry}
 
-<p>For periodic translated bumps, use \(X_{ik}=h((i-k)/N)\). With a translation-invariant initialization, the transforms stay circulant. A row of the learned cost matrix is then a cost profile versus circular displacement. The original paper explores this symmetry in its translated-histogram experiments <a href="#ref-wsv">[1]</a>. A distance-like profile is plausible; a quadratic profile should be tested rather than assumed.</p>
+<p>For periodic translated bumps, use \(X_{ik}=h((i-k)/N)\). With a translation-invariant initialization, the transforms stay circulant. A row of the learned cost matrix is then a cost profile versus circular displacement. The original paper explores this symmetry in its translated-histogram experiments <a href="#ref-wsv">[1]</a>. One might expect a profile resembling a distance. How well does a quadratic fit it?</p>
 <p>A second family varies both location and scale. Let \(h\) have mean zero and variance one, and set \(\rho_{m,s}(x)=s^{-1}h((x-m)/s)\), for \(s&gt;0\). Its quantile is \(m+sQ_h\), so the one-dimensional quantile formula gives</p>
 
 $$
@@ -204,8 +204,8 @@ $$
 
 </details>
 
-<p>The experiment compares learned sample costs to both this squared cost and its square root, after fitting one positive scale factor. A learned metric need not equal either. In particular, squared Euclidean cost generally violates the triangle inequality, while our iterates satisfy it. The paper’s debiased entropic variant has a separate large-regularization, PCA-related squared-cost limit; it is not the raw transform simulated here.</p>
-<figure><iframe class="idea-experiment" data-experiment="wasserstein-vectors" title="Interactive Wasserstein singular vectors for translated and rescaled histograms" src="{{ '/blog/preparations/assets/transport-geometry/wasserstein-vectors.html' | relative_url }}" loading="lazy"></iframe><figcaption>The first family has 12 circular translations; the second has nine Gaussian location–scale samples over 17 feature bins on [−4.8,4.8]. Discrete transport is solved by minimum-cost flow, with checked marginal residuals. Computation runs in a worker and history playback starts paused. The plotted Hilbert distance is between successive iterates, not a certified error to a known limiting metric.</figcaption></figure>
+<p>The experiment compares learned sample costs to both this squared cost and its square root, after fitting one positive scale factor. A learned metric need not equal either. In particular, squared Euclidean cost generally violates the triangle inequality, while our iterates satisfy it. Here we simulate the raw transform. The paper also studies a debiased entropic variant whose large-regularization limit gives a squared cost related to PCA.</p>
+<figure><iframe class="idea-experiment" data-experiment="wasserstein-vectors" title="Interactive Wasserstein singular vectors for translated and rescaled histograms" src="{{ '/blog/preparations/assets/transport-geometry/wasserstein-vectors.html' | relative_url }}" loading="lazy"></iframe><figcaption>The first family has 12 circular translations; the second has nine Gaussian location–scale samples over 17 feature bins on [−4.8,4.8]. Discrete transport is solved by minimum-cost flow, with checked marginal residuals. Computation runs in a worker and history playback starts paused. The plotted Hilbert distance measures how much the metric changes from one iterate to the next. To bound the error relative to a limiting metric we would need a separate estimate.</figcaption></figure>
 
 
 ## References

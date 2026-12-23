@@ -71,7 +71,7 @@ $$
  \end{aligned}
 $$
 
-<p>The second is the quadratic barycentric weak transport cost. We write \(V\), rather than a distance symbol, because it is generally asymmetric and can vanish for different measures.</p>
+<p>The second is the quadratic barycentric weak transport cost. We use the symbol \(V\) for this cost because it lacks two properties of a distance: it is generally asymmetric and can vanish for distinct measures.</p>
 <p>Conditional expectation is an orthogonal projection in \(L^2\). Expanding around \(T_\pi(X)\) gives</p>
 
 $$
@@ -134,7 +134,7 @@ $$
 
 </details>
 
-<p>Equal mean and a larger covariance are necessary for convex order, but are not sufficient for general distributions. For Gaussian laws with the same mean they are sufficient: adding an independent centered Gaussian with the covariance difference constructs the required martingale coupling. Counting target particles, or merely looking at the size of a cloud, is not a test for convex order.</p>
+<p>For laws with finite second moments, convex order requires equal means and a target covariance at least as large in every direction. Two laws can satisfy both conditions and still fail to be ordered. For Gaussian laws with the same mean they are sufficient: adding an independent centered Gaussian with the covariance difference constructs the required martingale coupling. Counting target particles, or merely looking at the size of a cloud, is not a test for convex order.</p>
 
 ## A Wasserstein projection onto a convex-order constraint
 
@@ -283,7 +283,7 @@ $$
  \mathcal F(P)=\sum_i a_i|x_i-z_i(P)|^2.
 $$
 
-<p>The map \(P\mapsto z(P)\) is linear, so \(\mathcal F\) is convex quadratic. It need not be strictly convex in \(P\), but it is strictly convex in the vector of barycenters. This explains how several plans can give the same unique minimizing map.</p>
+<p>The map \(P\mapsto z(P)\) is linear, so \(\mathcal F\) is convex quadratic. Strict convexity holds in the vector of barycenters and can be lost when we pass back to \(P\). This explains how several plans can give the same unique minimizing map.</p>
 <p>Frank–Wolfe solves a succession of ordinary linear transport problems <a href="#ref-jaggi">[6]</a>. At a feasible \(P\), its linearized cost is</p>
 
 $$
@@ -335,7 +335,7 @@ $$
 
 <figure>
   <iframe class="idea-experiment" data-experiment="weak" title="Ordinary transport, its barycentric projection, and the weak optimal transport map" src="{{ '/blog/preparations/assets/ot-lab/index.html?topic=weak' | relative_url }}" loading="lazy"></iframe>
-  <figcaption>Drag red source points or blue target points, and change the two cloud sizes. The left panel shows an ordinary quadratic OT plan; the center shows its conditional means; the right recomputes the weak optimal barycentric map. Diamonds are mean destinations, not selected target atoms. The displayed weak gap bounds objective error and squared RMS endpoint error; use “Refine weak solution” to reduce it. Uniform masses are recomputed when cardinalities change.</figcaption>
+  <figcaption>Drag red source points or blue target points, and change the two cloud sizes. The left panel shows an ordinary quadratic OT plan; the center shows its conditional means; the right recomputes the weak optimal barycentric map. Each diamond marks the mean destination of a source point. This average may lie between target atoms. The displayed weak gap bounds objective error and squared RMS endpoint error; use “Refine weak solution” to reduce it. Uniform masses are recomputed when cardinalities change.</figcaption>
 </figure>
 <p>The ordinary problem uses a minimum-cost-flow solver. The weak problem uses feasible Frank–Wolfe steps, including away steps to remove obsolete components from its current mixture of plans. The ordinary Frank–Wolfe gap remains the certificate. The solver runs for a limited number of iterations, especially while dragging, so the displayed iterate may still have a nonzero gap. It is not necessarily the exact optimizer.</p>
 <p>A useful check is the lower bound</p>
